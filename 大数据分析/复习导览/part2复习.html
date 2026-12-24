@@ -1,0 +1,3154 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>part2复习</title><style>body{max-width:1100px;margin:auto;padding:24px;font:16px/1.8 "Microsoft YaHei",sans-serif;color:#253344}h1,h2,h3{line-height:1.4}h2{border-bottom:1px solid #ccd7e0;padding-bottom:6px}table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}th,td{border:1px solid #ccd7e0;padding:8px}th{background:#edf4f8}pre{background:#f4f7f9;padding:15px;overflow:auto}blockquote{border-left:4px solid #9bbbd0;margin-left:0;padding-left:16px;color:#526678}img{max-width:100%}code{font-family:Consolas,monospace}a{color:#176793}</style><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true});</script></head><body><h1>大数据分析 · Part2 期末复习总纲（刘盛华部分）</h1>
+<blockquote>
+<p><strong>编写依据</strong>：以《112-课程总复习-Part2(20261124).pdf》和《112-刘盛华-复习课转写(20261124).txt》为核心；以【教师课件】中原版课堂 PDF 为页码溯源与内容支撑；《大数据分析期末复习笔记v2.pdf》为往年学长整理，主线与 2026 课件基本一致，但其章节/页码属旧版，<strong>不能直接当作 2026 课件页码使用</strong>，本文仅在概念上参考，不用于页码溯源。</p>
+<p><strong>页码约定</strong>：本文所有“P几”均指<strong>原版课堂课件 PDF 阅读器显示的页码</strong>，不是复习串讲 PDF 的页码。PPT 导出的 PDF 往往一页排 2～4 张幻灯片，因此同一 PDF 页可能同时包含相邻几个小知识点；请按“PDF 页码 + 该页标题/关键词”定位。</p>
+<p><strong>课件简写</strong>：
+<code>021</code>=021distributed-2026-v2.pptx.pdf；<code>030</code>=030statistics-correlation.pptx.pdf；<code>031</code>=031statistics_lsh_cms-2026.pptx.pdf；<code>032</code>=032linearalg.pptx.pdf；<code>033</code>=033statistics&amp;ML-reg-2026.pptx.pdf；<code>041</code>=041scalableMLdimred-2026.pptx.pdf；<code>042</code>=042scalableML-dt-2026.pptx.pdf；<code>043</code>=043scalableMLDL-2026.pptx.pdf；<code>091</code>=091LinkAnalysis.pdf；<code>101</code>=101AdversarySecurity.pptx.pdf；<code>801</code>=801BGM-pattern-denseI.pdf；<code>802</code>=802BGM-denseII-ch.pdf；<code>111</code>=111-大数据分析应用(20261124).pdf；<code>012</code>=012-大数据与大数据分析(20260908).pdf。</p>
+<p><strong>诚实标注</strong>：若某考点在现有【教师课件】中确实找不到对应页，正文会写 <strong>【原版课件位置未查到】</strong>，并只做概念性解释，绝不编造页码或冒充课件原文。</p>
+</blockquote>
+<h3>阅读路线（时间紧时这样看）</h3>
+<ol>
+<li><strong>先建立骨架</strong>：看 §0.2 总框架图 + §10 的“30 秒回忆版”，知道 Part2 的技术主线与应用落点。</li>
+<li><strong>再按模块刷</strong>：§1→§8，每节先看表格和“通俗理解”，再看公式；重点标记“易错点”。</li>
+<li><strong>做自我检测</strong>：§9.5 的 5 道计算 + 5 道简答，能独立写出再回去补漏。</li>
+<li><strong>按页对照</strong>：老师提到“串讲第 X 页”时，用附录 C 定位；需要看原图/原公式时，用附录 B 找原版 PDF 页码。</li>
+<li><strong>考前一晚</strong>：只看 §9.3 必背公式 + §9.4 高频易错 20 条 + §10 速记十问。</li>
+</ol>
+<hr />
+<h2>0. 一页看懂 Part2：这门课在下半学期讲了什么</h2>
+<h3>0.1 Part2 的学科定位</h3>
+<p>老师在复习课开场明确说：大数据分析是<strong>数据挖掘、机器学习、统计、人工智能的交叉</strong>，但它区别于普通机器学习的核心是两个字——<strong>scalability（可扩展性）</strong>，也就是算法要能在“上百万、上亿规模”的数据上跑得动，并且要结合 <strong>computing architecture（计算架构）</strong> 与自动化方法。<br />
+【溯源：复习课转写 00:35；021 P1–P7】</p>
+<p>一句话概括 Part2 的主线：</p>
+<blockquote>
+<p><strong>先把“算不动”变成“算得动”（scalable 算法 + 分布式系统），再用统计学找关系、用线性代数换坐标、用机器学习建模型、用图挖掘找结构，最后讨论模型是否安全、公平、可信。</strong></p>
+</blockquote>
+<h3>0.1.1 与 Part1 的分工（避免复习范围混淆）</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>主讲</th>
+<th>主要内容</th>
+<th>对应材料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Part1</strong></td>
+<td>靳小龙</td>
+<td>大数据概念与特征、四类分析、数据驱动 NLP、文本大数据、知识图谱与知识计算</td>
+<td>112-课程总复习-Part1；051/061/071</td>
+</tr>
+<tr>
+<td><strong>Part2（本文）</strong></td>
+<td>刘盛华</td>
+<td>技术与系统、统计分析、线性代数/降维、机器学习、大图分析、数据与算法安全、应用</td>
+<td>112-课程总复习-Part2；021/030/031/032/033/041/042/043/091/101/801/802/111</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>因此：NLP 的分词/LSTM/Word2Vec/BERT/知识图谱等内容不在本文展开，请配合 Part1 材料复习；本文只在与 Part2 技术衔接处（如微博向量化）做必要提示。</p>
+</blockquote>
+<h3>0.2 总框架图</h3>
+<pre class="mermaid">flowchart TB
+    A[&quot;Part2 大数据分析&lt;br/&gt;Scalability + Computing Architecture&quot;] --&gt; B[&quot;① 技术与系统&quot;]
+    A --&gt; C[&quot;② 统计分析&quot;]
+    A --&gt; D[&quot;③ 线性代数与降维&quot;]
+    A --&gt; E[&quot;④ 机器学习&quot;]
+    A --&gt; F[&quot;⑤ 大图分析&quot;]
+    A --&gt; G[&quot;⑥ 数据与算法安全&quot;]
+
+    B --&gt; B1[&quot;N² 算法为何不可行&quot;]
+    B --&gt; B2[&quot;Scalable 算法定义&quot;]
+    B --&gt; B3[&quot;同步/异步/BSP/SSP&quot;]
+    B --&gt; B4[&quot;MapReduce + 代价模型&quot;]
+
+    C --&gt; C1[&quot;Pearson / Spearman / Kendall&quot;]
+    C --&gt; C2[&quot;AI-ready 数据&quot;]
+    C --&gt; C3[&quot;Shingling + MinHash + LSH&quot;]
+    C --&gt; C4[&quot;Count-Min Sketch&quot;]
+
+    D --&gt; D1[&quot;向量空间 / 基 / 秩&quot;]
+    D --&gt; D2[&quot;最小二乘回归&quot;]
+    D --&gt; D3[&quot;换基 = 降维&quot;]
+    D --&gt; D4[&quot;SVD / 截断 SVD / 低秩近似&quot;]
+
+    E --&gt; E1[&quot;决策树 / 熵 / 信息增益&quot;]
+    E --&gt; E2[&quot;随机森林（Bagging）&quot;]
+    E --&gt; E3[&quot;GBDT（Boosting）&quot;]
+    E --&gt; E4[&quot;深度网络与训练技巧&quot;]
+
+    F --&gt; F1[&quot;真实网络四大规律&quot;]
+    F --&gt; F2[&quot;静态密集子图 / M1 / Fraudar&quot;]
+    F --&gt; F3[&quot;张量 / D-Cube / 流式 / SMF&quot;]
+    F --&gt; F4[&quot;PageRank / SimRank&quot;]
+
+    G --&gt; G1[&quot;对抗样本 / 攻防&quot;]
+    G --&gt; G2[&quot;认证鲁棒性&quot;]
+    G --&gt; G3[&quot;公平性 / Fairness-aware PageRank&quot;]
+    G --&gt; G4[&quot;可信 AI&quot;]
+</pre>
+<h3>0.3 模块—课件—复习串讲页对照</h3>
+<blockquote>
+<p>下表中的“重要度”是依据老师在复习课中的强调程度、串讲页密度与作业覆盖情况做的<strong>复习优先级估计</strong>，不是官方分值承诺。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>核心问题</th>
+<th>原版课件</th>
+<th>串讲 PDF 页</th>
+<th>重要度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 技术与系统</td>
+<td>大数据的算法与计算架构如何扩展</td>
+<td>021（全 24 页）</td>
+<td>第 1–4 页</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>② 统计分析</td>
+<td>如何度量关系、去重、近似计数</td>
+<td>030、031</td>
+<td>第 5–7 页</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>③ 线性代数与降维</td>
+<td>如何换坐标、压缩维度、做低秩近似</td>
+<td>032、033、041</td>
+<td>第 8–10 页</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>④ 机器学习</td>
+<td>树模型、集成学习、神经网络怎么工作</td>
+<td>033、042、043</td>
+<td>第 10–14 页</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>⑤ 大图分析</td>
+<td>图有什么规律、如何找密集结构、如何排序</td>
+<td>801、802、091</td>
+<td>第 14–17 页</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>⑥ 数据与算法安全</td>
+<td>模型为何会被攻击、如何度量鲁棒与公平</td>
+<td>101</td>
+<td>第 18–22 页</td>
+<td>★★★★☆</td>
+</tr>
+<tr>
+<td>⑦ 应用案例</td>
+<td>技术如何在行业中落地</td>
+<td>111</td>
+<td>第 23–25 页</td>
+<td>★★★☆☆</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>复习策略（来自老师原话）</strong>：绝大多数考题都出自课上讲过、尤其是复习 slide 中圈出的内容；因此应“以串讲定范围，以原版课件补细节”。<br />
+【溯源：复习课转写 00:00–00:35】</p>
+</blockquote>
+<hr />
+<h2>1. 大数据分析技术与系统</h2>
+<h3>1.1 为什么必须抛弃 N² 算法</h3>
+<p>老师用“十亿级数据 + 两两比较”开场：如果算法复杂度是 $O(N^2)$，当 $N$ 从百万涨到十亿，计算量会膨胀到无法接受；更糟的是，很多 $O(N^2)$ 问题<strong>不存在精确的线性时间算法</strong>，所以必须换思路——要么设计可扩展算法，要么用近似。<br />
+【溯源：021 P2（百万/十亿级样本对比）、P6（“O(N²) algorithms are intractable”）】</p>
+<p>复习串讲进一步指出：大数据分析的现实价值，很大程度上取决于“<strong>从数据到洞察的时间/空间成本</strong>”——例如图像检索、邻近检测、蜂窝塔定位等空间关系问题，如果算法不可扩展，就无法在可接受时间内给出结果。<br />
+【溯源：复习串讲 Part2 第 1、2 页；021 P4（图/空间关系数据与分析任务）】</p>
+<pre><code class="language-text">数据量 N ↑↑↑
+   │
+   ├── O(N²) 精确算法：两两比较 → 爆炸，不可行
+   │
+   └── 可扩展思路：
+         ├── 抽样/分块（MapReduce）
+         ├── 近似（MinHash、CMS、Sketching）
+         └── 线性/次线性算法（如 O(E log V) 的贪心）
+</code></pre>
+<p><strong>通俗理解</strong>：$N^2$ 就像“给全班每个人两两握手”，人一多就握不完；大数据要的是“每个人只和少数代表握手，再汇总”。</p>
+<h3>1.2 Scalable Algorithm 的形式化定义（必考）</h3>
+<p>设问题的输入规模为 $N$，算法运行时间为 $T(N)$。定义<strong>可扩展比率</strong>：</p>
+<p>$$
+\rho(N)=\frac{T(N)}{N}
+$$</p>
+<p>若存在常数 $c\ge 0$，使得</p>
+<p>$$
+\rho(N)=O\big((\log N)^c\big),
+$$</p>
+<p>则称该算法是 <strong>scalable（可扩展的）</strong>。按 $c$ 的取值分三档：</p>
+<table>
+<thead>
+<tr>
+<th>档位</th>
+<th>条件</th>
+<th>名称</th>
+<th>直观含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>线性可扩展</td>
+<td>$c=0$，即 $\rho=O(1)$</td>
+<td><strong>Linear Scalable</strong></td>
+<td>数据翻倍，时间也大致翻倍</td>
+</tr>
+<tr>
+<td>超可扩展</td>
+<td>$\rho=o(1)$，例如 $1/\log N$</td>
+<td><strong>Super Scalable</strong></td>
+<td>数据翻倍，单位数据的处理时间反而更短；计数草图是典型</td>
+</tr>
+<tr>
+<td>一般可扩展</td>
+<td>$c=1,2,3,\dots$</td>
+<td><strong>Scalable</strong></td>
+<td>时间比线性多一个对数多项式因子，仍可接受</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：021 P7（scalable 定义与三档）；复习课转写 01:43–03:08】</p>
+<p><strong>易错点</strong>：
+- $\rho$ 的分子是<strong>算法复杂度</strong>，分母是<strong>输入规模</strong>，不是“数据量除以机器数”。
+- “超可扩展”不是说算法比 $O(1)$ 还快，而是说<strong>单位数据成本</strong>随 $N$ 增大而下降。
+- 老师特别强调：不要设计 $O(N^2)$ 算法去处理 million 级以上的数据。<br />
+  【溯源：复习课转写 01:02–01:43】</p>
+<h3>1.3 传统算法 vs 数据分析算法</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>传统算法（如排序）</th>
+<th>数据分析/数值优化算法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正确性要求</td>
+<td>每一步都必须严格正确，一步错则结果错</td>
+<td>允许“大致朝正确方向走”</td>
+</tr>
+<tr>
+<td>典型方法</td>
+<td>精确排序、精确查找</td>
+<td>梯度下降、迭代逼近</td>
+</tr>
+<tr>
+<td>结果</td>
+<td>精确解</td>
+<td>全局最优或局部最优（local optimum）</td>
+</tr>
+<tr>
+<td>评价</td>
+<td>时间复杂度、正确性</td>
+<td>收敛性、近似比、可扩展性</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：021 P18（“从优化的角度看”）；复习课转写 03:08–03:50】</p>
+<p><strong>通俗理解</strong>：排序像“必须把每张牌放到唯一正确的位置”；而训练模型像“下山”，不必每一步都踩在最优路径上，只要总体往低处走，最终能到谷底或一个足够好的局部谷底。</p>
+<h3>1.4 分布式计算模型：数据并行、模型并行、同步与异步</h3>
+<h4>（1）两种并行粒度</h4>
+<pre><code class="language-text">数据并行（Data Parallelism）
+  同一份模型  ──复制──&gt;  机器1、机器2、机器3……
+  每台机器处理不同数据分片，再汇总梯度/参数
+
+模型并行（Model Parallelism）
+  同一个模型  ──切分──&gt;  机器1 存左半层，机器2 存右半层……
+  一台机器装不下整个模型时使用
+</code></pre>
+<p>也可以把两者<strong>组合</strong>：既切数据又切模型。<br />
+【溯源：021 P20（数据并行、模型并行、混合并行）】</p>
+<h4>（2）同步更新与异步更新</h4>
+<table>
+<thead>
+<tr>
+<th>更新方式</th>
+<th>机制</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>同步（BSP, Bulk Synchronous Parallel）</strong></td>
+<td>每一轮（super-step）所有 worker 计算完，统一同步参数后再进入下一轮</td>
+<td>收敛行为清楚、易复现</td>
+<td>木桶效应：最慢的 worker 拖住所有人</td>
+</tr>
+<tr>
+<td><strong>异步（Asynchronous）</strong></td>
+<td>各 worker 独立更新参数，不互相等待</td>
+<td>吞吐高、避免等待</td>
+<td>参数陈旧（stale），收敛性可能变差</td>
+</tr>
+<tr>
+<td><strong>SSP（Stale Synchronous Parallel）</strong></td>
+<td>允许一定程度的“落后”，但设一个 stale 上限</td>
+<td>在速度与收敛之间折中</td>
+<td>需要调参控制滞后程度</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：021 P20–P21（BSP、同步瓶颈、异步、SSP）；复习课转写 03:50–04:49】</p>
+<h4>（3）BSP 模型</h4>
+<p>BSP 把一轮计算拆成：<strong>本地计算 → 通信 → 栅栏同步（barrier）</strong>。老师用它将“同步”形式化：所有节点在同一 super-step 内完成计算，再统一交换。<br />
+【溯源：021 P20】</p>
+<p><strong>通俗理解</strong>：同步像“小组讨论必须等所有人到齐才进入下一题”；异步像“谁先做完谁先做下一题”；SSP 像“允许你落后一题，但不能落后太多”。</p>
+<h3>1.5 MapReduce：必须会写 map / reduce 函数</h3>
+<p>老师明确要求：<strong>MapReduce 要牢牢掌握，要会写 map 和 reduce 函数</strong>，并且要分清上下两层的 key/value 含义。<br />
+【溯源：复习课转写 04:49–05:30；021 P11–P12】</p>
+<h4>（1）编程模型</h4>
+<pre><code class="language-text">输入：一组 (key, value) 对
+        │
+        ▼
+   Map(k1, v1) → list(k2, v2)        逐个输入记录处理，产出中间键值对
+        │
+        ▼
+   Shuffle / Group：把所有相同 k2 的 v2 聚到一起
+        │
+        ▼
+   Reduce(k2, list(v2)) → list(k3, v3)   按 key 汇总
+</code></pre>
+<ul>
+<li><strong>Map 层</strong>的 key 通常是“文档 ID / 行号 / 分片 ID”，value 是整条记录；</li>
+<li><strong>Reduce 层</strong>的 key 是“你要统计的东西”，例如 Word Count 中的<strong>单词</strong>；</li>
+<li>如果做 bigram/trigram，key 就变成“相邻词对/三元组”。<br />
+  【溯源：021 P11–P12；复习课转写 05:30–05:51】</li>
+</ul>
+<h4>（2）Word Count 例子</h4>
+<pre><code class="language-text">Map:    文档 &quot;a b a&quot; →
+        (a,1), (b,1), (a,1)
+
+Shuffle: a → [1,1]
+         b → [1]
+
+Reduce: (a, [1,1]) → (a,2)
+        (b, [1])   → (b,1)
+</code></pre>
+<p><strong>关键点</strong>：Map 输出的 value 通常记为 1（每出现一次记一次），Reduce 再把同一个 key 的 1 相加。<br />
+【溯源：021 P11–P12】</p>
+<h4>（3）MapReduce 执行流程</h4>
+<pre class="mermaid">flowchart LR
+    A[&quot;输入分片&lt;br/&gt;Input Split&quot;] --&gt; B[&quot;Map 任务&quot;]
+    B --&gt; C[&quot;中间结果&lt;br/&gt;(k2,v2)&quot;]
+    C --&gt; D[&quot;Shuffle / Group&lt;br/&gt;按 key 分组&quot;]
+    D --&gt; E[&quot;Reduce 任务&quot;]
+    E --&gt; F[&quot;输出结果&quot;]
+</pre>
+<ul>
+<li>输入被切成大小相近的 split，交给不同 Map 任务；</li>
+<li>Shuffle 负责“把相同 key 搬到同一台 reducer”；</li>
+<li>系统会自动处理任务调度、失败重试、数据本地性。<br />
+  【溯源：021 P11–P14（数据流、失败处理、任务粒度）】</li>
+</ul>
+<p><strong>老师强调的工程点</strong>：MapReduce 的价值不只是“并行”，而是把<strong>数据流、失败恢复、任务调度</strong>都封装掉，让程序员只写 map/reduce。<br />
+【溯源：021 P13–P14；复习课转写 04:49】</p>
+<h3>1.6 MapReduce 代价模型（必考计算）</h3>
+<p>课件给出两个指标，用来判断“算法在集群上到底贵不贵”：
+【溯源：021 P17（cost measures）；复习课转写 05:51–07:16】</p>
+<h4>（1）总通信代价（Total Communication Cost）</h4>
+<p>设：</p>
+<ul>
+<li>输入文件总大小 = $M$；</li>
+<li>Map 输出总大小 = $R$。</li>
+</ul>
+<p>则课件给出的核心形式是：</p>
+<p>$$
+\text{cost} = 2M + R
+$$</p>
+<p><strong>为什么有“2M”</strong>：输入数据要先从存储读到 Map（一次 I/O），Map 处理后再写回/传给下一阶段（又一次 I/O），所以输入侧被计两次；再加上 Map 输出 $R$。老师课上专门提醒“为什么有两倍，回去看”。<br />
+【溯源：021 P17；复习课转写 06:52】</p>
+<h4>（2）最长单机路径代价（Elapsed / Wall-clock Communication Cost）</h4>
+<p>总代价看“所有机器加起来搬了多少数据”，但用户真正关心的是“最慢的那条路径要多久”。课件把它形式化为：</p>
+<p>$$
+\max_{B}\Big(B\cdot \text{time}(block) + B\cdot \text{time}(R)\Big)
+$$</p>
+<p>其中 $B$ 是并行度（机器/任务数），$\text{time}(block)$ 是处理一个输入块的时间，$R$ 是 Map 输出（即 Reduce 输入）。老师口语上也会把 Reduce 输出纳入“最长路径”的直观解释；考试按课件公式写即可。<br />
+【溯源：021 P17；复习课转写 06:52–07:16】</p>
+<p><strong>通俗理解</strong>：
+- <strong>总代价</strong>像“全组一共搬了多少箱货”；
+- <strong>elapsed 代价</strong>像“搬得最慢的那个人花了多久”，决定整体完成时间。</p>
+<p><strong>易错点</strong>：
+- 不要把 $M$ 与 $R$ 混淆：$M$ 是输入文件总大小，$R$ 是 Map 输出（Reduce 输入）；
+- 不要漏掉“2 倍输入”，也不要把它解释成“两份副本”；老师要的是 I/O 读写各一次。</p>
+<h3>1.7 大数据系统栈</h3>
+<p>课件把支撑大数据的系统分成四层：</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>作用</th>
+<th>代表技术</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>存储与基础设施</td>
+<td>分布式存储、HDFS、对象存储</td>
+<td>HDFS、S3、DFS</td>
+</tr>
+<tr>
+<td>计算引擎</td>
+<td>离线批处理、内存计算、流计算</td>
+<td>Hadoop MapReduce、Spark、Flink</td>
+</tr>
+<tr>
+<td>机器学习框架</td>
+<td>分布式训练、参数服务器、模型并行</td>
+<td>PyTorch FSDP、DeepSpeed、Megatron</td>
+</tr>
+<tr>
+<td>应用与工具</td>
+<td>数据处理流水线、LLM 训练数据管线</td>
+<td>DataTrove 等</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：021 P9–P10、P22–P23】</p>
+<p><strong>老师点名的趋势</strong>：从 Hadoop 到 Spark 再到 Flink，计算从“磁盘批处理”走向“内存迭代”和“流式实时”；大模型时代又出现 FSDP、DeepSpeed、Megatron 等分布式训练系统。<br />
+【溯源：021 P22–P23；复习课转写 04:49】</p>
+<hr />
+<h2>2. 大数据统计分析</h2>
+<blockquote>
+<p>本模块解决三个问题：<strong>两个变量像不像有关？两条记录是不是重复？一个元素出现了多少次？</strong><br />
+对应技术：相关系数、MinHash+LSH、Count-Min Sketch。</p>
+</blockquote>
+<h3>2.1 相关系数：Pearson、Spearman、Kendall</h3>
+<h4>（1）三个系数的定义与直觉</h4>
+<table>
+<thead>
+<tr>
+<th>系数</th>
+<th>度量什么</th>
+<th>对数据的要求</th>
+<th>直觉</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pearson</strong> $r$</td>
+<td>线性相关程度</td>
+<td>数值型、近似正态、无极端异常值</td>
+<td>用“值和均值”的偏离方向是否一致</td>
+</tr>
+<tr>
+<td><strong>Spearman</strong> $\rho$</td>
+<td>单调相关程度</td>
+<td>至少有序（rank）</td>
+<td>先把值换成排名，再看排名是否同向</td>
+</tr>
+<tr>
+<td><strong>Kendall</strong> $\tau$</td>
+<td>序对一致程度</td>
+<td>有序</td>
+<td>数“同向序对”多还是“反向序对”多</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pearson 公式</strong>：</p>
+<p>$$
+r=\frac{\sum_i (x_i-\bar x)(y_i-\bar y)}
+{\sqrt{\sum_i (x_i-\bar x)^2}\sqrt{\sum_i (y_i-\bar y)^2}}
+$$</p>
+<p><strong>Spearman</strong>：对 $x,y$ 分别取秩 $rank(x),rank(y)$，再套用 Pearson 公式。</p>
+<p><strong>Kendall</strong>：</p>
+<p>$$
+\tau=\frac{\#\text{concordant pairs}-\#\text{discordant pairs}}{\#\text{all pairs}}
+$$</p>
+<p>其中“concordant（同向序对）”指 $x_i&lt;x_j$ 且 $y_i&lt;y_j$（或同时大于），“discordant（反向序对）”指一个升一个降。<br />
+【溯源：030 P2（Pearson、Spearman、Kendall 及对比表）】</p>
+<h4>（2）三种典型数据形态与系数选择</h4>
+<p>课件用 A/B/C 三组点说明：</p>
+<pre><code class="language-text">A. 近似直线、有噪声          → Pearson 高，Spearman 也高
+B. 非线性但单调（如指数曲线）→ Pearson 可能偏低，Spearman 仍能反映单调趋势
+C. 分段/异常值混杂           → Pearson 被极端值拉偏，Spearman/Kendall 更稳健
+</code></pre>
+<p>【溯源：030 P2（左下图 A/B/C 三组散点）】</p>
+<p>老师课上总结：
+- Pearson 用“真实数值”，能敏感反映数值变化，但<strong>怕异常值</strong>；
+- Spearman 用“排名”，<strong>对异常值稳健</strong>，但会损失数值大小信息；
+- Kendall 用“序对”，适合小样本、有序数据，解释直观。<br />
+  【溯源：复习课转写 07:16–08:05】</p>
+<h4>（3）相关性的挑战与“相关 ≠ 因果”</h4>
+<p>课件列出四个坑：
+【溯源：030 P2（Challenges 区域）】</p>
+<table>
+<thead>
+<tr>
+<th>坑</th>
+<th>含义</th>
+<th>应对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>异常值</td>
+<td>一个极端点就能把 Pearson 拉高/拉低</td>
+<td>先画散点图、用秩相关、稳健统计</td>
+</tr>
+<tr>
+<td>过拟合</td>
+<td>变量越多，随机噪声也可能“相关”；$R^2$ 会虚高</td>
+<td>交叉验证、显著性检验、正则化</td>
+</tr>
+<tr>
+<td>高维稀疏</td>
+<td>样本数 $n$ 小于维度 $p$，相关矩阵不稳定</td>
+<td>降维、正则化、稀疏估计</td>
+</tr>
+<tr>
+<td>违反 i.i.d.</td>
+<td>时间序列/图数据中样本不独立</td>
+<td>时间序列相关、空间相关、因果推断</td>
+</tr>
+</tbody>
+</table>
+<p><strong>核心结论</strong>：<strong>correlation does not imply causation（相关不等于因果）</strong>。两个变量一起变，可能是第三个“共同原因”（confounder）在起作用。<br />
+【溯源：030 P2】</p>
+<h4>（4）其他相关性度量（了解）</h4>
+<ul>
+<li><strong>Mutual Information（互信息）</strong>：度量两个变量共享的信息量，能捕捉非线性关系；</li>
+<li><strong>RV coefficient（RV 系数）</strong>：度量两个向量组/矩阵之间的整体相似性；</li>
+<li><strong>Distance Correlation（距离相关）</strong>：基于距离，能检测非线性依赖，且为 0 当且仅当独立。<br />
+  【溯源：030 P3–P4（mutual information、RV coefficient、distance correlation 及公式）】</li>
+</ul>
+<h3>2.2 AI-ready 数据与去重</h3>
+<p>老师的原话：做 AI 之前，第一步是把数据做成 <strong>AI-ready</strong>；其中最主要的操作之一就是<strong>去重（deduplication）</strong>。<br />
+【溯源：复习课转写 08:57；031 P2（“AI ready” 关键步骤）】</p>
+<pre class="mermaid">flowchart LR
+    A[&quot;原始文档集合&quot;] --&gt; B[&quot;Shingling&lt;br/&gt;切成 k-gram 集合&quot;]
+    B --&gt; C[&quot;构建 文档×k-gram&lt;br/&gt;布尔矩阵（很大）&quot;]
+    C --&gt; D[&quot;MinHash&lt;br/&gt;压缩成短签名&quot;]
+    D --&gt; E[&quot;LSH&lt;br/&gt;分 band 哈希找候选&quot;]
+    E --&gt; F[&quot;候选对精算相似度&lt;br/&gt;Jaccard&quot;]
+    F --&gt; G[&quot;去重 / 聚类&quot;]
+</pre>
+<h3>2.3 Shingling：把文档变成集合</h3>
+<p><strong>Shingle（瓦片）</strong>：从文档中连续取 $k$ 个 token（或字符），形成一个 $k$-gram。例如：</p>
+<pre><code class="language-text">文档：&quot;abcde&quot;，k=2
+2-shingles：{ab, bc, cd, de}
+</code></pre>
+<p>把每个 shingle 看成一个“元素”，一篇文档就变成一个<strong>集合</strong>；多篇文档构成“文档 × shingle”的 0/1 矩阵。<br />
+【溯源：031 P2–P3（shingling、big picture、compressing shingles）；复习课转写 08:57–10:02】</p>
+<p><strong>通俗理解</strong>：Shingling 就像给每篇文章做“指纹片段”，比较两篇文章有多少片段重合。</p>
+<h4>Jaccard 相似度</h4>
+<p>对两个集合 $S,T$：</p>
+<p>$$
+J(S,T)=\frac{|S\cap T|}{|S\cup T|}
+$$</p>
+<p>即“共同片段数 ÷ 所有片段数”。Jaccard 取值 $[0,1]$，越大越相似。<br />
+【溯源：031 P3（Jaccard 公式与布尔矩阵）】</p>
+<p><strong>小例</strong>：$S=\{1,2,3\}$，$T=\{2,3,4\}$，则 $|S\cap T|=2$，$|S\cup T|=4$，$J=0.5$。</p>
+<h3>2.4 MinHash：把“大集合”压成“短签名”</h3>
+<h4>（1）为什么需要 MinHash</h4>
+<p>文档 × shingle 矩阵可能极其巨大（行数=所有 shingle，列数=所有文档），直接算两两 Jaccard 是 $O(N^2)$。MinHash 的目标：<strong>用很短的签名近似保留 Jaccard 相似度</strong>。<br />
+【溯源：031 P4（Step 2: Minhashing）；复习课转写 10:02–10:30】</p>
+<h4>（2）MinHash 的构造</h4>
+<p>对一个随机排列（permutation）$\pi$，定义集合 $S$ 的 MinHash 值：</p>
+<p>$$
+h_\pi(S)=\min_{x\in S}\pi(x)
+$$</p>
+<p>即“把集合元素按 $\pi$ 排序后，取第一个（非零）元素的位置”。做 $K$ 次独立排列，就得到 $K$ 维签名：</p>
+<p>$$
+\text{sig}(S)=\big(h_{\pi_1}(S),h_{\pi_2}(S),\dots,h_{\pi_K}(S)\big)
+$$</p>
+<p>【溯源：031 P4（min-hashing 定义）；复习课转写 10:30–11:01】</p>
+<h4>（3）MinHash 的核心性质（必考）</h4>
+<p>对任意两个集合 $S,T$：</p>
+<p>$$
+\Pr\big[h_\pi(S)=h_\pi(T)\big]=J(S,T)
+$$</p>
+<p>即<strong>两个集合的 MinHash 值相等的概率，等于它们的 Jaccard 相似度</strong>。因此可以用“签名中相等的维度比例”估计 Jaccard。<br />
+【溯源：031 P4（Property 公式）；复习课转写 10:30】</p>
+<p><strong>通俗理解</strong>：MinHash 像“随机抽几个角度给集合拍照”，两个集合越像，拍出来的“最低点”越容易一样。</p>
+<h3>2.5 LSH：把“可能相似”的候选快速找出来</h3>
+<h4>（1）Banding 思想</h4>
+<p>把 $K$ 维签名分成 $b$ 个 band（带），每个 band 有 $r$ 行，满足 $K=br$。对每个 band 单独哈希到桶：</p>
+<pre><code class="language-text">签名：[ h1 h2 h3 | h4 h5 h6 | ... | hK ]
+        └─ band1 ─┘ └─ band2 ─┘      └band b┘
+        │             │
+        ▼             ▼
+      hash→桶        hash→桶
+某个 band 内 r 行完全相同 ⇒ 该 band 哈希值相同 ⇒ 进同一个桶 ⇒ 该对成为候选
+</code></pre>
+<p>【溯源：031 P5–P6（partition into bands、hash bands、示例）】</p>
+<h4>（2）候选对概率（S-curve）</h4>
+<p>对相似度为 $s$ 的一对文档：</p>
+<ul>
+<li>一个 band 内 $r$ 行全部相等的概率 = $s^r$；</li>
+<li>一个 band 内至少有一行不等的概率 = $1-s^r$；</li>
+<li>$b$ 个 band 全部都不相等的概率 = $(1-s^r)^b$；</li>
+<li><strong>至少有一个 band 完全相同（成为候选）的概率</strong>：</li>
+</ul>
+<p>$$
+P(s)=1-\big(1-s^r\big)^b
+$$</p>
+<p>这条曲线就是 LSH 的 <strong>S-curve</strong>。<br />
+【溯源：031 P7–P8（analysis of LSH、S-curve）；复习课转写 11:01–12:05】</p>
+<h4>（3）阈值与参数选择</h4>
+<p>S-curve 的“陡峭中心”大约在：</p>
+<p>$$
+s^* \approx \left(\frac{1}{b}\right)^{1/r}
+$$</p>
+<ul>
+<li>$b$ 越大：曲线越靠左、越陡，<strong>召回率提高，但候选对变多</strong>；</li>
+<li>$r$ 越大：要求每个 band 更长，<strong>精确率提高，但可能漏掉相似对</strong>。<br />
+  【溯源：031 P7（tradeoff: b and r）】</li>
+</ul>
+<h4>（4）课件例题：$s=0.8,\ b=20,\ r=5$</h4>
+<p>$$
+P = 1-(1-0.8^5)^{20}
+  = 1-(1-0.32768)^{20}
+  \approx 1-0.000355
+  \approx 0.999645
+$$</p>
+<p>也就是说，真正相似度为 0.8 的一对文档，被 LSH 漏掉（false negative）的概率只有约 $3.55\times10^{-4}$，大约 <strong>1/3000</strong>。老师课上就是用这个例子说明：LSH 很适合大规模去重，“漏一点没关系，但速度极快”。<br />
+【溯源：031 P8（b=20, r=5 示例）；复习课转写 11:01–12:05】</p>
+<p><strong>易错点</strong>：
+- false negative（漏判）→ 相似的没被选为候选，代价是“漏掉”；
+- false positive（误判）→ 不相似的被选为候选，代价是“多做几次精算”，但不会算错。
+- 公式中的 $s$ 是真实 Jaccard，不是签名相似度。</p>
+<h3>2.6 Count-Min Sketch：用很小内存做近似计数</h3>
+<h4>（1）问题</h4>
+<p>数据流中有海量元素（如 IP、关键词），要统计每个元素出现次数；精确哈希表需要存所有不同元素，内存扛不住。<strong>Count-Min Sketch（CMS）</strong> 用固定大小的二维计数网格做近似。<br />
+【溯源：031 P10–P11（intro、CMS、update procedure、point query）；复习课转写 12:05–14:07】</p>
+<h4>（2）结构</h4>
+<pre><code class="language-text">        bucket 1   bucket 2   ...   bucket W
+row 1 [   ]       [   ]             [   ]
+row 2 [   ]       [   ]             [   ]
+ ...  [   ]       [   ]             [   ]
+row d [   ]       [   ]             [   ]
+
+每个元素 x 在每一行 i 用哈希函数 h_i(x) 定位一个桶，并把该桶 +1
+</code></pre>
+<ul>
+<li>共 $d$ 行、每行 $W$ 个桶；</li>
+<li>使用 $d$ 个相互独立的哈希函数 $h_1,\dots,h_d$；</li>
+<li>插入元素 $x$：对每一行执行 <code>C[i][h_i(x)] += 1</code>。<br />
+  【溯源：031 P10（update procedure、point query）】</li>
+</ul>
+<h4>（3）查询</h4>
+<p>查询 $x$ 的计数时，读出 $d$ 个桶的值：</p>
+<p>$$
+\hat c(x)=\min_{i=1,\dots,d} C\big[i,h_i(x)\big]
+$$</p>
+<p><strong>为什么取最小？</strong> 因为哈希会冲突，其他元素的计数会“撞”进来，使桶值<strong>只会偏大、不会偏小</strong>；取 $d$ 行中的最小值，就是最接近真实值的上界估计。<br />
+【溯源：031 P10（point query 公式）；复习课转写 13:42–14:07】</p>
+<p><strong>误差性质（标准结论，课件只给结构与示例、未展开证明）</strong>：设总计数为 $N$，则</p>
+<p>$$
+\hat c(x)\ge c(x),\qquad 
+\hat c(x)\le c(x)+\varepsilon N
+$$</p>
+<p>以至少 $1-\delta$ 的概率成立，其中 $W=O(1/\varepsilon)$、$d=O(\log(1/\delta))$。<br />
+【溯源：031 P10–P11（CMS 的结构、更新/查询与示例）；误差界为课堂外的标准补充】</p>
+<h4>（4）Range Query（范围查询）</h4>
+<p>CMS 还能做“前缀计数”：维护每个前缀 $P_i=\{x\in D\mid x\le i\}$ 的计数，则区间 $[a,b]$ 的计数为：</p>
+<p>$$
+c([a,b])=c(P_b)-c(P_{a-1})
+$$</p>
+<p>用两个前缀查询即可。<br />
+【溯源：031 P12（range query 问题与做法）】</p>
+<p><strong>小例</strong>：3 行 CMS，查询 $x$ 得到三个桶值 <code>[5, 3, 4]</code>，则 $\hat c(x)=\min(5,3,4)=3$。若真实值是 3，说明没有额外冲突；若真实值是 2，说明至少有一个桶被别的元素撞高了 1。</p>
+<h3>2.7 三种统计技术的横向对比</h3>
+<table>
+<thead>
+<tr>
+<th>技术</th>
+<th>解决什么问题</th>
+<th>输入</th>
+<th>输出</th>
+<th>代价/性质</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pearson/Spearman/Kendall</td>
+<td>两个变量是否相关</td>
+<td>两组数值/序</td>
+<td>相关系数</td>
+<td>$O(n)$；对异常值敏感度不同</td>
+<td>030 P2</td>
+</tr>
+<tr>
+<td>MinHash + LSH</td>
+<td>大规模找相似/去重</td>
+<td>文档集合</td>
+<td>候选相似对</td>
+<td>近线性；概率保证</td>
+<td>031 P3–P8</td>
+</tr>
+<tr>
+<td>Count-Min Sketch</td>
+<td>数据流近似计数</td>
+<td>元素流</td>
+<td>每个元素的近似频次</td>
+<td>固定小内存；只高不低</td>
+<td>031 P10–P12</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话记忆</strong>：<strong>相关看“变不变”，MinHash 看“像不像”，CMS 看“多不多”。</strong></p>
+<hr />
+<h2>3. 向量空间、回归、降维与 SVD</h2>
+<blockquote>
+<p>这一章是后面所有算法的“几何语言”：把数据看成空间中的点，把模型看成空间中的投影/变换，把降维看成“换一组坐标轴”。</p>
+</blockquote>
+<h3>3.1 向量、张成空间、基与秩</h3>
+<h4>（1）基本词汇</h4>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>英文</th>
+<th>含义</th>
+<th>直观</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>向量</td>
+<td>vector</td>
+<td>一组有序数</td>
+<td>空间中的一个箭头/点</td>
+</tr>
+<tr>
+<td>线性组合</td>
+<td>linear combination</td>
+<td>$c_1v_1+\cdots+c_nv_n$</td>
+<td>用若干基本方向“拼”出目标</td>
+</tr>
+<tr>
+<td>张成空间</td>
+<td>span</td>
+<td>所有线性组合构成的集合</td>
+<td>这些向量能“撑起”的空间</td>
+</tr>
+<tr>
+<td>基</td>
+<td>basis</td>
+<td>张成该空间的一组线性无关向量</td>
+<td>最精简的“坐标轴”</td>
+</tr>
+<tr>
+<td>秩</td>
+<td>rank</td>
+<td>矩阵中线性无关列/行的最大数目</td>
+<td>空间真正的维度</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：032 P1（vector、vector space、span、basis、independence）；032 P2（rank、orthogonality）】</p>
+<h4>（2）三个必须会画的例子</h4>
+<pre><code class="language-text">例1：v1=(1,0), v2=(0,1)          → span 整个 R²（平面）
+例2：v1=(1,1)                    → span 一条过原点的直线（R² 的一维子空间）
+例3：v1=(1,0), v2=(0,1), v3=(1,1) → 仍然只 span R²
+      因为 v3 = v1 + v2，第三个向量是“多余的”，不增加维度
+</code></pre>
+<p>老师用例 3 强调：<strong>向量个数多，不代表维度高；关键是它们是否线性无关</strong>。<br />
+【溯源：复习课转写 14:07–15:20；032 P1】</p>
+<h4>（3）矩阵的秩与“压缩”</h4>
+<ul>
+<li>一个 $m\times n$ 矩阵可看成“把 $n$ 维向量映射到 $m$ 维空间”的线性变换；</li>
+<li>矩阵的秩 $r$ = 输出空间的实际维度；</li>
+<li>若 $r&lt;\min(m,n)$，说明矩阵“压扁”了空间，存在冗余。<br />
+  【溯源：041 P1（rank、dimensionality reduction 引入）；032 P2（矩阵与秩）】</li>
+</ul>
+<p><strong>通俗理解</strong>：秩就是“这个矩阵真正能表达多少个独立方向”。秩为 2 的 $n$ 维数据，本质上住在一个二维平面里，只是被放在了高维坐标中。</p>
+<h3>3.2 线性回归：最小二乘与几何投影</h3>
+<h4>（1）问题设定</h4>
+<p>给定 $N$ 个样本、每个样本 $d$ 个特征，记设计矩阵 $A\in\mathbb R^{N\times d}$，标签向量 $b\in\mathbb R^N$。线性回归要找参数 $x\in\mathbb R^d$，使预测 $Ax$ 尽量接近 $b$：</p>
+<p>$$
+x^*=\arg\min_x \|Ax-b\|_2^2
+$$</p>
+<p>【溯源：033 P2–P3（standard setting、matrix form、least squares）】</p>
+<h4>（2）几何解释（老师重点讲）</h4>
+<p>把 $A$ 的每一列看成一个向量，$Ax$ 就是这些列向量的<strong>线性组合</strong>，因此 $Ax$ 永远落在 $A$ 的列空间（column space）中。最小二乘就是在列空间里找<strong>离 $b$ 最近的点</strong>：</p>
+<pre><code class="language-text">        b
+        ●
+       /|
+      / | 残差 e = b - Ax*
+     /  |
+    /   ▼
+---●--------●--------  A 的列空间
+     Ax*（投影点）
+</code></pre>
+<ul>
+<li>如果 $b$ 恰好落在列空间里，则残差为 0，得到完美拟合（perfect fit）；</li>
+<li>一般情况下，最优解 $Ax^*$ 是 $b$ 在列空间上的<strong>正交投影</strong>，残差 $b-Ax^*$ 与列空间垂直。<br />
+  【溯源：033 P3（geometric form）；复习课转写 15:20–17:53】</li>
+</ul>
+<h4>（3）正规方程与复杂度</h4>
+<p>令残差与 $A$ 的每一列正交，得到正规方程（当 $A$ 列满秩、$A^\top A$ 可逆时）：</p>
+<p>$$
+A^\top A x^*=A^\top b
+\quad\Longrightarrow\quad
+x^*=(A^\top A)^{-1}A^\top b
+$$</p>
+<p>直接求解的复杂度约为：</p>
+<p>$$
+O(Nd^2)
+$$</p>
+<p>当 $N$ 很大时仍然贵，于是引入 <strong>sketching（草图）</strong>。<br />
+【溯源：033 P3（time complexity $O(Nd^2)$）、P4（sketching、subspace embedding）】</p>
+<h4>（4）Sketching：把大矩阵“压小”再回归</h4>
+<p>用一个 $k\times N$ 的随机矩阵 $S$（$k\ll N$）左乘：</p>
+<p>$$
+\tilde A=SA,\qquad \tilde b=Sb
+$$</p>
+<p>然后在压缩后的问题上求 $\tilde x$。课件给出近似保证：</p>
+<p>$$
+\|A\tilde x-b\|_2^2\le (1+\varepsilon)\|Ax^*-b\|_2^2
+$$</p>
+<p>即“压缩后得到的解，误差最多比最优解差一个 $1+\varepsilon$ 因子”。<br />
+【溯源：033 P4–P5（sketching、subspace embedding、theorem）】</p>
+<p><strong>Count Sketch 作为 $S$</strong>：$S$ 的每一列只有一个非零元素，取值为 $\pm1$（概率各 1/2），相当于“随机加/减若干列”，从而在低维空间保留相似性。<br />
+【溯源：033 P4（count sketch）；复习课转写 19:16–20:29】</p>
+<h3>3.3 降维：换一组坐标轴</h3>
+<h4>（1）核心思想</h4>
+<p>原始数据每行是一个点，默认基是单位矩阵 $I$（标准坐标轴）。降维就是找一组新的基 $U$，使得每个点只需要少数几个坐标 $c$ 就能近似表示：</p>
+<p>$$
+X \approx C\,U^\top
+$$</p>
+<p>其中 $X$ 是“点 × 原维度”，$C$ 是“点 × 新坐标”，$U$ 是“新基向量”。</p>
+<pre><code class="language-text">原始坐标（3 维）：           新坐标（2 维）：
+   x = (x1, x2, x3)    →      x ≈ c1·u1 + c2·u2
+   需要 3 个数                  只需要 2 个数
+</code></pre>
+<p>【溯源：041 P1–P2（coordinates、base、交换基示例）；复习课转写 20:29–22:55】</p>
+<h4>（2）老师的“二维表示”例子</h4>
+<p>课件用一组三维点，找到两个基向量 $u_1,u_2$，于是每个点 $A,B,C$ 都可以写成：</p>
+<p>$$
+A=1\cdot u_1+0\cdot u_2,\quad
+B=0\cdot u_1+1\cdot u_2,\quad
+C=\dots
+$$</p>
+<p>这说明：<strong>数据本来住在一个二维平面里，只是被记录成了三维坐标</strong>。降维不是“丢信息”，而是“发现冗余，换更合适的坐标”。<br />
+【溯源：041 P2（坐标示例）；复习课转写 21:50–22:55】</p>
+<h3>3.4 SVD：找“最好的坐标轴”</h3>
+<h4>（1）SVD 分解</h4>
+<p>对任意 $m\times n$ 矩阵 $A$：</p>
+<p>$$
+A=U\Sigma V^\top
+$$</p>
+<ul>
+<li>$U\in\mathbb R^{m\times r}$：左奇异向量，列正交；</li>
+<li>$V\in\mathbb R^{n\times r}$：右奇异向量，列正交；</li>
+<li>$\Sigma=\mathrm{diag}(\sigma_1,\dots,\sigma_r)$：奇异值，按从大到小排列；</li>
+<li>$r=\mathrm{rank}(A)$。<br />
+  【溯源：041 P3（SVD）、P8（$A=U\Sigma V^\top$ 矩阵形式）】</li>
+</ul>
+<p><strong>直观解释（推荐系统）</strong>：把 $A$ 看成“用户 × 电影”的评分矩阵，$U$ 的列可理解为“用户对各主题的偏好”，$V$ 的列可理解为“电影在各主题上的成分”，$\Sigma$ 的对角线是每个主题的强度。截断 SVD 就是只保留最强的 $k$ 个主题，用低秩矩阵近似原始评分。<br />
+【溯源：041 P4–P5（SVD 的矩阵/主题解释）；复习课转写 23:51】</p>
+<h4>（2）奇异向量的几何意义</h4>
+<p>$$
+A v_i=\sigma_i u_i
+$$</p>
+<p>即：右奇异向量 $v_i$ 经过 $A$ 变换后，方向变成 $u_i$，长度缩放 $\sigma_i$ 倍。<br />
+【溯源：041 P5（$Av_i=\sigma_i u_i$）；复习课转写 23:25】</p>
+<pre><code class="language-text">        v1  ──A──&gt;  σ1·u1   （最重要的方向，缩放最大）
+        v2  ──A──&gt;  σ2·u2
+        ...
+奇异值 σ 越大，说明该方向承载的“能量/信息”越多
+</code></pre>
+<h4>（3）截断 SVD 与最佳低秩近似</h4>
+<p>取前 $k$ 个最大奇异值：</p>
+<p>$$
+A\approx U_{m\times k}\,\Sigma_{k\times k}\,V^\top_{k\times n}
+$$</p>
+<p>课件给出结论：<strong>在所有秩不超过 $k$ 的矩阵中，截断 SVD 给出的 $B$ 是 $A$ 的最佳近似</strong>（在 Frobenius 范数意义下）：</p>
+<p>$$
+\|A-B\|_F^2=\sum_{i=k+1}^{r}\sigma_i^2
+$$</p>
+<p>【溯源：041 P6–P9（Theorem 2、Theorem 3、低秩近似、截断 SVD）；复习课转写 23:51–26:41】</p>
+<h4>（4）为什么 SVD 是“最好的坐标”</h4>
+<p>老师用“投影误差最小”解释：若要用一条直线（一维）表示所有点，希望每个点到直线的距离平方和最小；这条直线的方向就是<strong>第一奇异向量</strong>。若要二维，就取前两个奇异向量。SVD 同时给出“方向（$V$）”和“坐标（$U\Sigma$）”。<br />
+【溯源：041 P4–P7（投影、误差、定理）；复习课转写 23:51–25:46】</p>
+<p><strong>易错点</strong>：
+- $U$ 与 $V$ 的列向量两两正交（标准正交列），但维度不同（$U$ 是 $m\times r$，$V$ 是 $n\times r$），不能直接相乘；
+- 截断 SVD 的 $k$ 不是“随便选”，要在“压缩率”和“保留信息量”之间权衡；
+- SVD 的最优性是<strong>线性投影/低秩</strong>意义下的，不是对所有非线性降维都最优。</p>
+<hr />
+<h2>4. 可扩展机器学习</h2>
+<h3>4.1 机器学习问题的统一形式</h3>
+<p>课件把机器学习概括为：给定数据，学习一个函数 $f$，使其能对未见样本做出预测。核心要素：</p>
+<pre><code class="language-text">数据 (x, y)
+   │
+   ▼
+模型 f_θ(x)
+   │
+   ▼
+损失 L(f_θ(x), y)
+   │
+   ▼
+优化：θ ← θ - η·∇θL
+</code></pre>
+<p>【溯源：033 P1（ML 定义、massive data）；043 P2–P3（神经网络训练、梯度下降）】</p>
+<p>复习串讲还强调“<strong>有限信息下的学习</strong>”：真实场景往往标签少、数据有偏、分布会漂移，因此不能假设总有大量高质量标注；常见对策包括半监督/弱监督、迁移学习、数据增强、主动学习等。<br />
+【溯源：复习串讲 Part2 第 4、11 页；043 P14（迁移学习/fine-tuning/zero-shot）】</p>
+<h3>4.2 决策树（Decision Tree）</h3>
+<h4>（1）决策树的能力</h4>
+<table>
+<thead>
+<tr>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能处理非线性决策边界</td>
+<td>训练计算效率较低（要找最佳划分）</td>
+</tr>
+<tr>
+<td>可解释：能给出“为什么这样分类”的规则路径</td>
+<td>预测很快，但单棵树容易过拟合</td>
+</tr>
+<tr>
+<td>对特征缩放不敏感</td>
+<td>对数据扰动较敏感（树结构会变）</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：042 P2（“A decision tree has… abilities”）；复习课转写 26:41–27:30】</p>
+<h4>（2）熵（Entropy）</h4>
+<p>熵度量一个节点内类别“混杂程度”：</p>
+<p>$$
+H(S)=-\sum_{c} p_c\log_2 p_c
+$$</p>
+<ul>
+<li>所有样本同一类：$H=0$（最纯）；</li>
+<li>类别均匀混合：$H$ 最大（最乱）。<br />
+  【溯源：042 P2（entropy 公式）】</li>
+</ul>
+<p><strong>小例</strong>：5 正 5 负 → $p_+=p_-=0.5$，$H=1$；10 正 0 负 → $H=0$。</p>
+<h4>（3）信息增益（Information Gain）</h4>
+<p>用特征 $A$ 把集合 $S$ 划分成 $S_1,S_2,\dots$，划分后的加权平均熵为：</p>
+<p>$$
+H(S\mid A)=\sum_{v}\frac{|S_v|}{|S|}H(S_v)
+$$</p>
+<p>信息增益：</p>
+<p>$$
+IG(S,A)=H(S)-H(S\mid A)
+$$</p>
+<p><strong>选择 $IG$ 最大的特征做划分</strong>。<br />
+【溯源：042 P2（information gain、partition 公式）；复习课转写 28:07–28:34】</p>
+<p><strong>小例</strong>：父节点 5+/5−，$H=1$；按某特征分成两个子节点，各为 4+/1− 与 1+/4−：</p>
+<p>$$
+H(4/5)=-0.8\log_2 0.8-0.2\log_2 0.2\approx0.722
+$$</p>
+<p>$$
+H(S\mid A)=\frac{5}{10}\times0.722+\frac{5}{10}\times0.722=0.722
+$$</p>
+<p>$$
+IG=1-0.722=0.278
+$$</p>
+<p>课件中的示例算得 $IG\approx0.91$，说明该划分把“混杂”大幅降低。<br />
+【溯源：042 P3（information gain 示例，$IG=0.91$）；复习课转写 29:12】</p>
+<h4>（4）回归树</h4>
+<p>若标签是连续值，熵不再适用，改用<strong>平方误差/方差</strong>作为不纯度：</p>
+<p>$$
+\text{SSE}=\sum_{i\in S}(y_i-\bar y_S)^2
+$$</p>
+<p>选择使划分后 SSE 最小的特征与阈值。<br />
+【溯源：042 P3（regression tree）】</p>
+<h4>（5）决策树的超参数与剪枝</h4>
+<p>课件列出：<code>max_depth</code>、<code>min_samples_split</code>、<code>min_samples_leaf</code>，以及<strong>剪枝（pruning）</strong>：限制树深、交叉验证、提前停止、后剪枝、代价复杂度剪枝。<br />
+【溯源：042 P4（hyperparameters 与 pruning）】</p>
+<h3>4.3 随机森林（Random Forest）= Bagging + 随机特征</h3>
+<h4>（1）Bagging（Bootstrap Aggregating）</h4>
+<pre><code class="language-text">原始训练集
+   │  有放回抽样（bootstrap）
+   ├── 子集1 → 训练树1
+   ├── 子集2 → 训练树2
+   ├── ...
+   └── 子集T → 训练树T
+        │
+        ▼
+   分类：多数投票（vote）
+   回归：取平均（average）
+</code></pre>
+<p>【溯源：042 P4（random forests、bagging、training 图解）】</p>
+<h4>（2）随机森林的两个“随机”</h4>
+<ol>
+<li><strong>样本随机</strong>：每棵树用 bootstrap 采样的子集；</li>
+<li><strong>特征随机</strong>：每个节点只从随机抽取的特征子集中选最佳划分。</li>
+</ol>
+<p>这两个随机性让树之间<strong>去相关（decorrelate）</strong>，从而降低整体方差、防止过拟合。<br />
+【溯源：042 P4】</p>
+<h4>（3）为什么适合分布式</h4>
+<p>每棵树可以独立训练，天然适合 <strong>MapReduce / Spark</strong>：</p>
+<pre><code class="language-text">Map：每个 worker 训练若干棵树
+Reduce：把树模型汇总（或直接用于投票/平均）
+</code></pre>
+<p>【溯源：042 P5（“Decision Trees &amp; MapReduce”）；复习课转写 29:12–30:14】</p>
+<p><strong>优点</strong>：并行、抗过拟合、对噪声稳健、对超参数相对不敏感（常作为默认强基线）。<br />
+<strong>缺点</strong>：模型大、可解释性下降、预测比单棵树慢。</p>
+<h3>4.4 GBDT：Boosting 的“串行纠错”</h3>
+<h4>（1）核心思想</h4>
+<p>随机森林是“<strong>并行 + 投票/平均</strong>”；GBDT 是“<strong>串行 + 累加 + 纠错</strong>”：</p>
+<pre><code class="language-text">初始预测 F0
+   │
+   ├── 树1 拟合残差/负梯度 → F1 = F0 + η·树1
+   ├── 树2 拟合 F1 的残差   → F2 = F1 + η·树2
+   ├── ...
+   └── 树T 拟合 F_{T-1} 的残差 → FT = F_{T-1} + η·树T
+</code></pre>
+<p>每棵新树都重点解决“前面所有树还没拟合好的部分”。<br />
+【溯源：042 P5–P7（boosting、worked example、GBDT key idea）；复习课转写 30:14–30:48】</p>
+<h4>（2）梯度提升</h4>
+<p>对损失 $L$，第 $t$ 棵树拟合的是<strong>负梯度</strong>（伪残差）：</p>
+<p>$$
+r_i^{(t)}=-\left[\frac{\partial L(y_i,F(x_i))}{\partial F(x_i)}\right]_{F=F_{t-1}}
+$$</p>
+<p>然后更新：</p>
+<p>$$
+F_t(x)=F_{t-1}(x)+\eta\cdot h_t(x)
+$$</p>
+<p>其中 $\eta$ 是学习率（shrinkage），控制每棵树的贡献。<br />
+【溯源：042 P7（GBDT key idea、learning rate）】</p>
+<h4>（3）随机森林 vs GBDT（必考对比）</h4>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>随机森林</th>
+<th>GBDT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>集成方式</td>
+<td>Bagging（并行）</td>
+<td>Boosting（串行）</td>
+</tr>
+<tr>
+<td>树之间关系</td>
+<td>相互独立</td>
+<td>后一棵依赖前一棵的残差</td>
+</tr>
+<tr>
+<td>树的深度</td>
+<td>通常较深、强学习器</td>
+<td>通常较浅、弱学习器</td>
+</tr>
+<tr>
+<td>汇总方式</td>
+<td>分类投票 / 回归平均</td>
+<td>分数累加</td>
+</tr>
+<tr>
+<td>主要作用</td>
+<td>降方差、抗过拟合</td>
+<td>降偏差、逐步逼近</td>
+</tr>
+<tr>
+<td>训练并行性</td>
+<td>好</td>
+<td>差（串行）</td>
+</tr>
+<tr>
+<td>典型代表</td>
+<td>Random Forest</td>
+<td>XGBoost、LightGBM、CatBoost</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：042 P8（“The difference between Random Forest and GBDT”表格）；复习课转写 30:14–30:48】</p>
+<p><strong>通俗记忆</strong>：
+- 随机森林 = “一群独立专家投票”，专家越多样越稳；
+- GBDT = “一个学生反复订正错题”，每轮专攻上一轮错的地方，最后把各轮分数加起来。</p>
+<h3>4.5 深度神经网络（Deep Learning）</h3>
+<h4>（1）为什么神经网络能拟合复杂分类边界</h4>
+<p>老师用 Sigmoid 的三维曲面说明：单个 Sigmoid 可以产生一个“平滑的台阶/曲面”，多个 Sigmoid 叠加（线性组合）就能拼出复杂的分类面。<br />
+【溯源：043 P3（Sigmoid 函数、3D 示例、多个 sigmoid 叠加）；复习课转写 30:48–31:16】</p>
+<pre><code class="language-text">单个 sigmoid：一条平滑的 S 形曲线
+多个 sigmoid 加权和：可以逼近任意复杂的“台阶/曲面”
+深度网络：多层非线性叠加 → 表达能力极强
+</code></pre>
+<h4>（2）训练流程（必背）</h4>
+<pre class="mermaid">flowchart LR
+    A[&quot;输入 x&quot;] --&gt; B[&quot;前向传播&lt;br/&gt;逐层线性+激活&quot;]
+    B --&gt; C[&quot;输出 ŷ&quot;]
+    C --&gt; D[&quot;损失 L(ŷ,y)&quot;]
+    D --&gt; E[&quot;反向传播&lt;br/&gt;链式法则求梯度&quot;]
+    E --&gt; F[&quot;参数更新&lt;br/&gt;θ ← θ - η∇L&quot;]
+    F --&gt; B
+</pre>
+<ul>
+<li><strong>前向传播</strong>：$z^{(l)}=W^{(l)}a^{(l-1)}+b^{(l)}$，$a^{(l)}=\sigma(z^{(l)})$；</li>
+<li><strong>反向传播</strong>：从损失开始，用链式法则逐层求梯度；</li>
+<li><strong>参数更新</strong>：梯度下降/Adam 等。<br />
+  【溯源：043 P2–P3（神经网络训练、梯度下降、反向传播）】</li>
+</ul>
+<h4>（3）训练技巧总表（高频）</h4>
+<table>
+<thead>
+<tr>
+<th>技巧</th>
+<th>做什么</th>
+<th>解决什么问题</th>
+<th>直观解释</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mini-batch</strong></td>
+<td>每次用一小批样本算梯度</td>
+<td>全量梯度太贵、单样本太抖</td>
+<td>“分批搬砖”，兼顾速度与稳定</td>
+<td>043 P4</td>
+</tr>
+<tr>
+<td><strong>Early stopping</strong></td>
+<td>验证集损失不再下降就停</td>
+<td>过拟合</td>
+<td>训练太久会“背题”，适可而止</td>
+<td>043 P5</td>
+</tr>
+<tr>
+<td><strong>Momentum</strong></td>
+<td>累积历史梯度方向</td>
+<td>震荡、收敛慢</td>
+<td>下坡时的“惯性”，冲过小坑</td>
+<td>043 P6</td>
+</tr>
+<tr>
+<td><strong>Weight decay</strong></td>
+<td>在损失中加 $\lambda\sum_i\lvert\theta_i\rvert$（课件写作 L1 正则）</td>
+<td>过拟合、权重过大</td>
+<td>给参数“踩刹车”，抑制无用连接</td>
+<td>043 P6–P7</td>
+</tr>
+<tr>
+<td><strong>Dropout</strong></td>
+<td>训练时随机丢弃神经元</td>
+<td>过拟合、特征共适应</td>
+<td>每次只让部分专家发言，逼大家独立</td>
+<td>043 P8</td>
+</tr>
+<tr>
+<td><strong>Batch Normalization</strong></td>
+<td>对一个 batch 做归一化</td>
+<td>内部协变量偏移、训练不稳</td>
+<td>每批数据“统一量纲”</td>
+<td>043 P9</td>
+</tr>
+<tr>
+<td><strong>Layer Normalization</strong></td>
+<td>对单个样本的每层特征归一化</td>
+<td>变长序列、小 batch</td>
+<td>每个样本“自己和自己比”</td>
+<td>043 P10</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：043 P4–P10】</p>
+<h4>（4）BatchNorm vs LayerNorm（必考）</h4>
+<pre><code class="language-text">BatchNorm：对一个 batch 内、同一特征维度做归一化
+  样本1 特征1 ┐
+  样本2 特征1 ├── 求均值/方差
+  样本3 特征1 ┘
+
+LayerNorm：对单个样本、同一层的所有特征做归一化
+  样本1 特征1..特征d ── 求均值/方差
+</code></pre>
+<ul>
+<li>CNN/大 batch 常用 BatchNorm；</li>
+<li>Transformer/变长序列常用 LayerNorm，因为每个句子的长度不同，batch 统计不稳定。<br />
+  【溯源：043 P9–P10；复习课转写 32:18–32:42】</li>
+</ul>
+<p><strong>老师补充</strong>：权重衰减不仅能防过拟合，还与“模型顿悟（grokking）”有关——衰减越快，模型可能越早从“死记硬背”切换到“真正规律”。<br />
+【溯源：043 P7（weight decay）；复习课转写 31:16–32:18（课堂延伸，课件页为 weight decay 页）】</p>
+<h4>（5）深度学习工程技巧</h4>
+<table>
+<thead>
+<tr>
+<th>技巧</th>
+<th>思想</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Model ensembles</strong></td>
+<td>多个模型平均，降方差</td>
+<td>043 P11</td>
+</tr>
+<tr>
+<td><strong>DropConnect</strong></td>
+<td>随机断开权重连接，而非整神经元</td>
+<td>043 P11</td>
+</tr>
+<tr>
+<td><strong>Temperature scaling</strong></td>
+<td>用温度 $T$ 校准 softmax 置信度</td>
+<td>043 P11–P12</td>
+</tr>
+<tr>
+<td><strong>Mixup</strong></td>
+<td>两个样本按比例混合，构造新样本</td>
+<td>043 P12</td>
+</tr>
+<tr>
+<td><strong>Transfer learning</strong></td>
+<td>复用预训练模型的特征</td>
+<td>043 P14</td>
+</tr>
+<tr>
+<td><strong>Fine-tuning</strong></td>
+<td>在小数据上微调预训练模型</td>
+<td>043 P14</td>
+</tr>
+<tr>
+<td><strong>Zero-shot</strong></td>
+<td>直接用于未见任务</td>
+<td>043 P14</td>
+</tr>
+</tbody>
+</table>
+<p>老师特别提醒：<strong>模型能答题 ≠ 可以上线</strong>；模型置信度高（$p(A\mid x)$ 接近 1）也不代表它真的对，校准（calibration）很重要。<br />
+【溯源：043 P12（$y^*$ 的阈值、校准）；复习课转写 31:16–32:18】</p>
+<h4>（6）大模型的高效训练</h4>
+<p>课件介绍了 LLM 训练的多种并行/加速技术：</p>
+<table>
+<thead>
+<tr>
+<th>技术</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FlashAttention</td>
+<td>减少注意力计算的显存访问</td>
+</tr>
+<tr>
+<td>Pipeline Parallelism</td>
+<td>把模型按层切到不同设备</td>
+</tr>
+<tr>
+<td>Data Parallelism</td>
+<td>不同设备处理不同数据</td>
+</tr>
+<tr>
+<td>Profiling / FP8</td>
+<td>性能分析与低精度加速</td>
+</tr>
+<tr>
+<td>ZeRO / DeepSpeed</td>
+<td>分片优化器状态、梯度、参数</td>
+</tr>
+<tr>
+<td>FSDP</td>
+<td>全分片数据并行</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：043 P15（LLM 高效训练技术图）】</p>
+<hr />
+<h2>5. 大图数据分析</h2>
+<blockquote>
+<p>图挖掘的主线：<strong>先把关系建成图 → 看真实图有什么规律 → 找异常/密集结构 → 做节点排序/相似度</strong>。</p>
+</blockquote>
+<h3>5.1 图、矩阵与张量</h3>
+<h4>（1）图的基本表示</h4>
+<ul>
+<li><strong>节点（node）</strong>：用户、商品、网页、账户、蛋白质……</li>
+<li><strong>边（edge）</strong>：关注、购买、链接、交易、相互作用……</li>
+<li><strong>有向/无向、加权/无权、静态/动态</strong>。<br />
+  【溯源：801 P1–P3（graph 引入、图表示）】</li>
+</ul>
+<h4>（2）邻接矩阵</h4>
+<p>对 $n$ 个节点的图，邻接矩阵 $A\in\mathbb R^{n\times n}$：</p>
+<p>$$
+A_{ij}=
+\begin{cases}
+1,&amp; i\to j\text{ 有边}\\
+0,&amp; \text{否则}
+\end{cases}
+$$</p>
+<ul>
+<li>无向图：$A$ 对称；</li>
+<li>二部图（bipartite）：节点分左右两侧，边只跨侧，矩阵呈“长方形块”；</li>
+<li>加权图：$A_{ij}$ 可以是权重（次数、金额、相似度）。<br />
+  【溯源：801 P3（Graph, Matrix, and Tensor）；801 P14（二部图矩阵）】</li>
+</ul>
+<h4>（3）张量</h4>
+<p><strong>张量（Tensor）</strong> = $N$ 维数组，是矩阵的推广；每个维度叫一个 <strong>mode（模式）</strong>。</p>
+<pre><code class="language-text">用户 × 商品 × 时间  → 3 阶张量
+用户 × 商品 × 时间 × 地点 → 4 阶张量
+</code></pre>
+<p>注意：<strong>第三个 mode 不一定是时间</strong>，也可以是 IP 来源、目的端口、商品类别等。<br />
+【溯源：802 P1–P2（tensor、mode、示例）】</p>
+<h3>5.2 真实网络的四大规律（必考）</h3>
+<p>课件用四组“经验规律”说明：真实图不是随机的，而是有可预测的结构。<br />
+【溯源：801 P4–P11（Laws and patterns、S1–S4、diameter、densification）】</p>
+<table>
+<thead>
+<tr>
+<th>规律</th>
+<th>观察</th>
+<th>直观解释</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>度分布（Degree Distribution）</strong></td>
+<td>度分布呈长尾/幂律：多数节点度小，少数枢纽度极大</td>
+<td>“富者更富”/优先连接</td>
+<td>801 P5</td>
+</tr>
+<tr>
+<td><strong>特征值幂律（Eigen Exponent）</strong></td>
+<td>邻接矩阵特征值排序后也呈幂律</td>
+<td>图的“全局结构”同样有长尾</td>
+<td>801 P7</td>
+</tr>
+<tr>
+<td><strong>三角形规律（Triangle Law）</strong></td>
+<td>真实社交网络中三角形远多于随机图；度 $d$ 的节点平均三角形数约为 $\sim d^2$（课件表述“2 倍朋友 → 约 $d^2$ 个三角形”）</td>
+<td>朋友的朋友也容易成为朋友（关系闭合）</td>
+<td>801 P7–P8</td>
+</tr>
+<tr>
+<td><strong>连通分量（Connected Components）</strong></td>
+<td>大图通常有大量小分量 + 一个巨型分量（giant component）</td>
+<td>网络中存在“主大陆”和许多“孤岛”</td>
+<td>801 P9–P10</td>
+</tr>
+</tbody>
+</table>
+<h4>补充规律：直径收缩与致密化</h4>
+<ul>
+<li><strong>直径收缩（Shrinking Diameter）</strong>：图越来越大，但节点间有效距离反而变小；</li>
+<li><strong>致密化（Densification）</strong>：边数增长快于节点数，课件专利网络示例为 $E\propto N^{1.66}$。<br />
+  【溯源：801 P10–P12（Evolution of the Diameter、Densification Power Law）】</li>
+</ul>
+<p><strong>小例</strong>：若 $E\propto N^{1.66}$，节点数翻倍时，边数约变为 $2^{1.66}\approx3.16$ 倍——边比节点长得快，图越来越密。</p>
+<h4>可视化：rank–degree 图</h4>
+<pre><code class="language-text">log(degree)
+   │\
+   │ \
+   │  \        ← 近似直线 = 幂律
+   │   \
+   │    \
+   └─────\──────── log(rank)
+</code></pre>
+<p>在双对数坐标下，幂律分布表现为一条直线；直线斜率对应幂指数。<br />
+【溯源：801 P5（rank–degree plot）】</p>
+<p><strong>易错点</strong>：
+- 平均度不等于“典型节点的度”；长尾分布中，少数枢纽会把平均值拉高；
+- 度分布幂律（描述“每个节点有多少邻居”）≠ 致密化幂律（描述“整张图的边数如何随节点数增长”）；
+- 三角形多不代表异常，必须结合节点度看（度大的节点天然三角形多）。</p>
+<h3>5.3 静态密集子图检测</h3>
+<h4>（1）动机：密集 = 可疑？</h4>
+<p>在“用户 × 商品”二部图中，如果一批用户集中连接一批商品，邻接矩阵会出现一个<strong>密集块（dense block）</strong>。这可能来自：</p>
+<ul>
+<li>刷单、刷评论、刷点击（欺诈/水军）；</li>
+<li>也可能是真实的兴趣群体（如某个小众圈层）。</li>
+</ul>
+<p>因此：<strong>密集只是线索，不是定罪</strong>，还要结合时间、金额、评分、文本等证据。<br />
+【溯源：801 P12–P15（dense subgraph mining、fraud detection、e-commerce、bioinformatics）】</p>
+<h4>（2）密度定义</h4>
+<p>对一个节点集合 $X$，最常用的密度是<strong>平均度</strong>：</p>
+<p>$$
+g(X)=\frac{e(X)}{|X|}
+$$</p>
+<p>其中 $e(X)$ 是 $X$ 内部边的数量。<br />
+【溯源：801 P16（density、volume density、average degree density）；801 P18（$g(X)=\frac{|E(X)|}{|V(X)|}$）】</p>
+<p><strong>为什么不用“边数/节点对数”</strong>：边数/节点对数会被“小集团”天然拉高——两个节点有一条边就是密度 1；平均度更稳定，也更符合“每个用户平均连接多少商品”的直觉。<br />
+【溯源：801 P16（Average degree density works better）】</p>
+<h4>（3）贪心剥离算法（M1 / Greedy）</h4>
+<pre><code class="language-text">输入：邻接矩阵 M
+X ← 全部节点
+best ← ∅
+while X 非空:
+    u ← X 中度最小的节点
+    X ← X \ {u}
+    若 g(X) &gt; g(best):
+        best ← X
+return best
+</code></pre>
+<p><strong>关键点</strong>：
+1. 每次删“当前度最小”的节点；
+2. 每删一次都重新计算密度，并<strong>保存历史最优</strong>；
+3. 最后返回 <code>best</code>，不是最后剩下的空集。<br />
+   【溯源：801 P16–P18（M1: A near-linear greedy algorithm、删行删列示意）】</p>
+<p><strong>复杂度</strong>：用优先队列维护度，约为：</p>
+<p>$$
+O\big(|E|\log|V|\big)
+$$</p>
+<p><strong>近似比</strong>：</p>
+<p>$$
+g(X_{\text{best}})\ge \frac12\,g(X_{\text{opt}})
+$$</p>
+<p>即结果至少达到最优密度的一半。<br />
+【溯源：801 P18（Theoretical bound、time complexity）；复习课转写 33:45–34:24】</p>
+<p><strong>老师强调</strong>：这个算法把原来 $O(N^2\log N)$ 级别的思路降到近线性；考试按课件的 $O(|E|\log|V|)$ 作答即可，核心是“每次删最低度 + 保存历史最优”。<br />
+【溯源：801 P18；复习课转写 33:45–34:24】</p>
+<h4>（4）Fraudar：惩罚“热门对象”</h4>
+<p>问题：热门商品天然有很多用户连接，容易被误判为“密集块”。Fraudar 的做法是<strong>按对象度惩罚边权</strong>：</p>
+<p>$$
+w_{uv}\leftarrow \frac{1}{\log(\deg(v)+c)}\,w_{uv}
+$$</p>
+<p>度越大的对象，边权越低，从而降低热门对象对可疑度的贡献。<br />
+【溯源：801 P19（Fraudar: very popular products are less suspicious）】</p>
+<p><strong>通俗理解</strong>：不能因为“大家都买矿泉水”就说买矿泉水的人在刷单；要给“人人都连的热门对象”降权。</p>
+<h4>（5）谱方法：用 SVD 找密集结构</h4>
+<p><strong>EigenSpoke</strong>：
+- 计算邻接矩阵的前 9 个奇异向量；
+- 取每个奇异向量中绝对值最大的 20 个节点；
+- 这些节点对应的子图往往包含近团（near-clique）。<br />
+  【溯源：801 P19–P20（M2: EigenSpoke、SVD singular vector）】</p>
+<p><strong>SVD 分解</strong>：</p>
+<p>$$
+A=U\Sigma V^\top
+$$</p>
+<ul>
+<li>$U$：行（用户）侧的结构方向；</li>
+<li>$V$：列（对象）侧的结构方向；</li>
+<li>$\Sigma$：每个“块”的重要性。<br />
+  【溯源：801 P20（SVD: Singular Vector、$A=U\Sigma V^\top$）】</li>
+</ul>
+<p><strong>Spectral Subspace Plot（谱子空间图）</strong>：把每个节点在前两个奇异向量上的得分画成散点：</p>
+<table>
+<thead>
+<tr>
+<th>形态</th>
+<th>含义</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大量点聚在原点 + 少量散点</td>
+<td>预期中的“正常随机图”</td>
+<td>801 P20</td>
+</tr>
+<tr>
+<td><strong>Rays（射线）</strong></td>
+<td>不重叠的密集块（non-overlapping dense block）</td>
+<td>801 P21</td>
+</tr>
+<tr>
+<td><strong>Elongation（拉长）</strong></td>
+<td>不重叠的 lockstep、低密度块</td>
+<td>801 P21</td>
+</tr>
+<tr>
+<td><strong>Tilting Rays（倾斜射线）</strong></td>
+<td>伪装/“Fame”情形（camouflage）</td>
+<td>801 P21</td>
+</tr>
+<tr>
+<td><strong>Pearls（珍珠链）</strong></td>
+<td>三个部分重叠块形成的“阶梯”（staircase）</td>
+<td>801 P22</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：801 P20–P22（Spectral Subspace Plot、Case #1–#4）】</p>
+<p><strong>通俗理解</strong>：SVD 把图“旋转”到最能暴露块结构的角度；正常图看起来像一团雾，作弊图会拉出射线或珠链。</p>
+<h4>（6）瑞利商（Rayleigh Quotient）</h4>
+<p>对对称矩阵 $M$ 和非零向量 $x$：</p>
+<p>$$
+R(x)=\frac{x^\top Mx}{x^\top x}
+$$</p>
+<p>其最大值等于 $M$ 的最大特征值，取得最大值的 $x$ 就是对应的特征向量。<br />
+【溯源：801 P22（Theorem on Rayleigh quotient）】</p>
+<p><strong>用途</strong>：把“找最密子图”松弛成“找最大特征值/特征向量”，从而用谱方法求解。<br />
+【溯源：801 P22（dense blocks in matrix M、relaxing x）】</p>
+<h3>5.4 动态图、张量与流式检测</h3>
+<h4>（1）为什么需要张量</h4>
+<p>多属性关系（用户、商品、时间、地点）用二维矩阵表达不了，必须用张量；张量中的密集子张量（dense subtensor）就是“多维空间中的密集块”。<br />
+【溯源：802 P1–P3（tensor、D-Cube 引入）】</p>
+<h4>（2）D-Cube：单块密集子张量检测</h4>
+<pre><code class="language-text">输入：张量 R（内存装不下）、密度度量 ρ、要找的块数 k
+输出：使 ρ 最大的 k 个密集子张量
+
+Step 1：从整个张量开始
+Step 2：循环：
+    选择“剩余切片最多”的一个 mode（如 4 &gt; 3 &gt; 2）
+    计算该 mode 各切片的密度
+    删除密度低于均值的切片
+    记录当前密度
+Step 3：返回迭代过程中密度最大的子张量
+</code></pre>
+<ul>
+<li><strong>mode</strong> 是张量的一个维度（不一定是时间）；</li>
+<li>每次剥离“低密度切片”，张量会越来越小、密度先升后降；</li>
+<li>因此必须保存历史最大密度，而不是返回最后空集。<br />
+  【溯源：802 P3–P6（D-Cube、单块最密子图检测、正确性保证）】</li>
+</ul>
+<p><strong>近似保证</strong>：</p>
+<p>$$
+\rho_A(B,R)\ge \frac{1}{N}\rho_A(B^*,R)
+$$</p>
+<p>其中 $N$ 与切片数量/顺序有关。<br />
+【溯源：802 P6（Theorem [Approximation Guarantee]）】</p>
+<h4>（3）流式图：DenseAlert / DenseStream / EigenPulse</h4>
+<p>流式场景输入是事件三元组：</p>
+<p>$$
+(user,\ object,\ timestamp)
+$$</p>
+<p>目标：在每个时间点维护“最近的密集用户—对象群”，并检测密度突增。<br />
+【溯源：802 P7（流式图、问题定义）】</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>核心思想</th>
+<th>优缺点</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DenseAlert</strong></td>
+<td>贪心删除切片 + D-ordering，增量维护候选</td>
+<td>能跟踪演化，但每次更新都要重算切片质量，较慢</td>
+<td>802 P7–P8</td>
+</tr>
+<tr>
+<td><strong>DenseStream</strong></td>
+<td>滑动窗口 + 增量更新</td>
+<td>适合持续到达的流</td>
+<td>802 P8</td>
+</tr>
+<tr>
+<td><strong>EigenPulse</strong></td>
+<td>用奇异值/奇异向量快速筛候选，再算密度</td>
+<td>平均约 2.53× 加速，部分数据集最高约 12×</td>
+<td>802 P10–P11</td>
+</tr>
+</tbody>
+</table>
+<p><strong>滑动窗口</strong>：只保留最近 $w$ 个时间单位的数据，旧数据过期删除；避免每次重扫全历史。<br />
+【溯源：802 P8（row-augmented matrix、sliding window）；802 P11（EigenPulse）】</p>
+<h4>（4）SMF：带趋势与季节性的矩阵分解</h4>
+<p>把随时间变化的关系矩阵 $A(t)$ 分解为：</p>
+<p>$$
+A(t)\approx U(t)\,W(t)\,V(t)^\top
+$$</p>
+<ul>
+<li>$U(t),V(t)$：两侧实体（用户/商品）的潜在表示，随时间平滑变化；</li>
+<li>$W(t)$：关系模式，近似按周期重复（seasonality），即 $W(t)\approx W(t-s)$；</li>
+<li>周期为 $s$ 时，未来预测可复用最近的同季节模式：</li>
+</ul>
+<p>$$
+\hat A(t)=U(r)\,W(t_{\text{seas}})\,V(r)^\top
+$$</p>
+<p>【溯源：802 P13–P14（SMF、时间截的矩阵分解、预测）】</p>
+<p><strong>异常分数</strong>：用实际值与预测值的残差衡量：</p>
+<p>$$
+\mathrm{Anom}_i(t)=\sum_j\big(A_{ij}(t)-\hat A_{ij}(t)\big)^2
+$$</p>
+<p>残差越大，说明该实体在该时刻越偏离历史规律。<br />
+【溯源：802 P14（异常检测、行变化的异常）】</p>
+<p><strong>静态检测 vs 流式检测 vs 预测</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>输入</th>
+<th>输出</th>
+<th>代表方法</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态密集子图</td>
+<td>一张静态图/矩阵</td>
+<td>最密子图</td>
+<td>M1、Fraudar、EigenSpoke</td>
+<td>801 P16–P22</td>
+</tr>
+<tr>
+<td>流式密集子图</td>
+<td>事件流/滑动窗口</td>
+<td>当前最密群体、密度突增</td>
+<td>DenseAlert、DenseStream、EigenPulse</td>
+<td>802 P7–P11</td>
+</tr>
+<tr>
+<td>张量密集块</td>
+<td>多维张量</td>
+<td>最密子张量</td>
+<td>D-Cube</td>
+<td>802 P3–P6</td>
+</tr>
+<tr>
+<td>时序预测与异常</td>
+<td>历史矩阵序列</td>
+<td>未来关系、异常分数</td>
+<td>SMF</td>
+<td>802 P13–P15</td>
+</tr>
+</tbody>
+</table>
+<h3>5.5 链路分析：PageRank 与 SimRank</h3>
+<h4>（1）Web 作为有向图</h4>
+<ul>
+<li>节点 = 网页；</li>
+<li>有向边 = 超链接（$i\to j$ 表示 $i$ 链到 $j$）；</li>
+<li>入链 = 投票（in-link vote），出链 = 投票权分配；</li>
+<li>挑战：图巨大、动态、链接作弊（link spam）。<br />
+  【溯源：091 P1–P2（web as a directed graph、challenges、ranking nodes）】</li>
+</ul>
+<h4>（2）PageRank 的流模型</h4>
+<p>设 $r_j$ 是节点 $j$ 的“重要性”，$d_i$ 是节点 $i$ 的出度。则：</p>
+<p>$$
+r_j=\sum_{i\to j}\frac{r_i}{d_i}
+$$</p>
+<p>即：每个节点把自己的重要性<strong>平均分给所有出链</strong>。<br />
+【溯源：091 P2–P3（flow equations、flow model）】</p>
+<pre><code class="language-text">节点 i 的重要性 r_i
+   │
+   ├── 1/d_i → 邻居1
+   ├── 1/d_i → 邻居2
+   └── ...
+</code></pre>
+<h4>（3）矩阵形式</h4>
+<p>定义转移矩阵 $M$（注意下标顺序）：</p>
+<p>$$
+M_{ji}=
+\begin{cases}
+1/d_i,&amp; i\to j\\
+0,&amp; \text{否则}
+\end{cases}
+$$</p>
+<p>即：<strong>第 $i$ 列</strong>记录节点 $i$ 把票分给谁，$M_{ji}$ 是“$i$ 给 $j$ 的票”。于是 PageRank 方程写成：</p>
+<p>$$
+r=M r,\qquad r_j=\sum_i M_{ji}r_i
+$$</p>
+<p>其中 $r$ 是 $M$ 的特征向量（特征值 1），且 $M$ 的每一列和为 1（<strong>column-stochastic，列随机矩阵</strong>）。<br />
+【溯源：091 P3–P4（matrix formulation、column sum = 1）】</p>
+<p><strong>易错点</strong>：
+- 列对应“出节点”，行对应“入节点”；写成 $M_{ji}=1/d_i$ 才能保证 $r=Mr$；
+- 因为每列和为 1，$r$ 的分量可以解释为概率/重要性比例。</p>
+<h4>（4）Power Iteration（幂迭代）</h4>
+<pre><code class="language-text">r ← 初始向量（如每个节点 1/N）
+repeat:
+    r ← M r
+until r 收敛
+</code></pre>
+<p>【溯源：091 P4–P5（power iteration、how to solve）】</p>
+<p><strong>为什么有效</strong>：若 $M$ 满足一定条件（正矩阵/不可约非周期），幂迭代会收敛到唯一的平稳分布，且<strong>与初始向量无关</strong>。<br />
+【溯源：091 P5–P7（why power iteration works、stationary distribution、existence &amp; uniqueness）】</p>
+<h4>（5）Dead Ends 与 Spider Traps</h4>
+<ul>
+<li><strong>Dead end（死胡同）</strong>：节点没有出链，重要性“漏掉”，导致总和不守恒；</li>
+<li><strong>Spider trap（蜘蛛陷阱）</strong>：一组节点只互相链接，吸走所有重要性。</li>
+</ul>
+<p>【溯源：091 P8（problems: dead ends and spider traps）】</p>
+<h4>（6）Teleport / Random Jump：Google 矩阵</h4>
+<p>解决方案：以概率 $\beta$ 按链接随机游走，以概率 $(1-\beta)$ <strong>随机跳转到任意节点</strong>：</p>
+<p>$$
+A=\beta M+(1-\beta)\frac{1}{N}\mathbf 1\mathbf 1^\top
+$$</p>
+<ul>
+<li>$\beta$ 通常取 0.8～0.9；</li>
+<li>$A$ 的所有元素为正（正矩阵），从而保证幂迭代收敛到唯一解；</li>
+<li>这也解释了“为什么正矩阵能保证 power iteration 工作”。<br />
+  【溯源：091 P8–P10（teleports、Google matrix、why teleport）；复习课转写 37:27–38:40】</li>
+</ul>
+<p><strong>通俗理解</strong>：用户可能一直点链接，也可能突然在地址栏输入一个随机网址；“随机跳转”防止重要性被死胡同/陷阱吞掉。</p>
+<h4>（7）PageRank 的计算示例</h4>
+<p>对一个三元环 $A\to B\to C\to A$：</p>
+<p>$$
+M=\begin{bmatrix}
+0&amp;0&amp;1\\
+1&amp;0&amp;0\\
+0&amp;1&amp;0
+\end{bmatrix}
+$$</p>
+<p>平稳分布为：</p>
+<p>$$
+r=\left(\frac13,\frac13,\frac13\right)
+$$</p>
+<p>因为每个节点入度、出度都为 1，重要性完全均分。<br />
+【溯源：091 P4–P5（矩阵与幂迭代示例；此处用最简环验证方法）】</p>
+<h4>（8）SimRank：衡量“结构相似”</h4>
+<p>PageRank 问“谁重要”；SimRank 问“<strong>谁和谁相似</strong>”。其思想是：如果两个节点被相似的节点指向，则它们相似。</p>
+<p>$$
+S(a,b)=\frac{C}{|I(a)||I(b)|}\sum_{i=1}^{|I(a)|}\sum_{j=1}^{|I(b)|}S\big(I_i(a),I_j(b)\big)
+$$</p>
+<ul>
+<li>$I(a)$：指向 $a$ 的入邻居集合；</li>
+<li>$C\in(0,1)$：衰减因子；</li>
+<li>$S(a,a)=1$（自己和自己的相似度为 1）。<br />
+  【溯源：091 P10–P12（SimRank、recursive formula、示例）】</li>
+</ul>
+<p><strong>与 PageRank 的区别</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>PageRank</th>
+<th>SimRank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题</td>
+<td>节点重要性排序</td>
+<td>节点/对象相似度</td>
+</tr>
+<tr>
+<td>随机游走</td>
+<td>以一定概率跳到任意节点</td>
+<td>以一定概率跳回固定节点（restart）</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>每个节点一个分数</td>
+<td>每对节点一个相似度</td>
+</tr>
+<tr>
+<td>应用</td>
+<td>网页排序、影响力</td>
+<td>推荐、去重、结构匹配</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：091 P10–P12；复习课转写 38:40–39:12】</p>
+<p><strong>通俗理解</strong>：PageRank 像“谁在社交网络里最有名”；SimRank 像“谁和谁的朋友圈结构最像”。</p>
+<hr />
+<h2>6. 社交媒体分析</h2>
+<blockquote>
+<p>复习串讲第 22 页单列了“社交媒体上的基础分析”和“微博的向量化表征”。这两部分在现有【教师课件】中没有独立、完整的对应讲稿，因此本节<strong>先如实标注页码缺失</strong>，再给出与课件其他章节可衔接的概念解释。</p>
+</blockquote>
+<h3>6.1 社交媒体上的基础分析</h3>
+<p>串讲第 22 页列出四类基础分析：<strong>度（degree）、PageRank、中介中心性（betweenness）、聚类系数（clustering coefficient）</strong>。<br />
+【复习串讲依据：Part2 第 22 页】</p>
+<p>在现有【教师课件】中：</p>
+<ul>
+<li><strong>度、PageRank、聚类系数（三角形）</strong> 可在 <code>801</code> P4–P8、<code>091</code> P2–P10 找到对应原理；</li>
+<li><strong>中介中心性（betweenness centrality）</strong> 的专门定义页：<strong>【原版课件位置未查到】</strong>（现有课件未单列 betweenness 公式）。</li>
+</ul>
+<p><strong>概念补充（非课件原文）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>回答的问题</th>
+<th>直观</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Degree</td>
+<td>这个节点直接连了多少人</td>
+<td>“社交达人”</td>
+</tr>
+<tr>
+<td>PageRank</td>
+<td>这个节点被多少“重要的人”指向</td>
+<td>“被大佬转发的人”</td>
+</tr>
+<tr>
+<td>Betweenness</td>
+<td>这个节点在多少条最短路径上</td>
+<td>“信息桥/守门人”</td>
+</tr>
+<tr>
+<td>Clustering coefficient</td>
+<td>这个节点的朋友之间是否也互为朋友</td>
+<td>“小圈子紧密度”</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>考试若涉及 betweenness 的精确公式，应以老师课堂补充为准；本文不臆造课件页码。</p>
+</blockquote>
+<h3>6.2 微博的向量化表征</h3>
+<p><strong>结论：现有【教师课件】中未检索到“微博的向量化表征”专门页面 → 【原版课件位置未查到】。</strong></p>
+<p>从课程知识体系看，它通常指：把每条微博（文本、图片、话题、用户关系）映射为一个低维向量，用于聚类、分类、相似检索、推荐。可复用的课件基础包括：</p>
+<ul>
+<li>文本表示：词袋/TF-IDF、词嵌入（<code>061</code> 文本大数据分析，P22–P24 附近；该 PDF 文本层有编码问题，按页内标题定位）；</li>
+<li>文本分类：TextCNN（<code>051</code> P28–P29）；</li>
+<li>图上的节点表示：SVD/矩阵分解（<code>041</code> P8–P9）、PageRank/SimRank（<code>091</code> P10–P12）。</li>
+</ul>
+<p><strong>概念性解释（非课件原文）</strong>：</p>
+<pre><code class="language-text">微博原文 + 话题 + 图片 + 转发关系
+        │
+        ├── 文本编码：TF-IDF / Word2Vec / BERT
+        ├── 图像编码：CNN / CLIP
+        └── 关系编码：图嵌入 / PageRank
+                │
+                ▼
+        统一向量表示 → 聚类/分类/推荐/检索
+</code></pre>
+<blockquote>
+<p>这一小节只作为“知识迁移”的补充，不作为原版课件考点；若考试出现，请以老师课堂口径为准。</p>
+</blockquote>
+<h3>6.3 社交媒体的应用侧支撑（有课件页）</h3>
+<p>虽然“微博向量化”没有专门页，但 <code>111</code> 中有大量社交媒体/互联网应用，可作为“技术如何落地”的例证：</p>
+<table>
+<thead>
+<tr>
+<th>应用</th>
+<th>技术点</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>谷歌搜索意图理解</td>
+<td>查询理解、意图匹配、行为数据</td>
+<td>111 P14</td>
+</tr>
+<tr>
+<td>Netflix 个性化推荐</td>
+<td>观看历史、行为建模、生成式推荐</td>
+<td>111 P15</td>
+</tr>
+<tr>
+<td>新浪微博广告</td>
+<td>内容理解、标签体系、快响/深度模型、在线/离线投放</td>
+<td>111 P15–P17</td>
+</tr>
+<tr>
+<td>Duolingo 个性化学习</td>
+<td>学习行为建模、AI 对话</td>
+<td>111 P14</td>
+</tr>
+<tr>
+<td>社交机器人检测</td>
+<td>行为序列、图结构、异常检测</td>
+<td>101 P13–P16</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：111 P14–P17；101 P13–P14】</p>
+<hr />
+<h2>7. 数据与算法安全</h2>
+<blockquote>
+<p>老师用一个问题开场：<strong>为什么机器学习在实验室很好，到了真实世界却经常失效？</strong> 答案是：训练/测试假设“同分布”，而真实世界会漂移、会被攻击。</p>
+</blockquote>
+<h3>7.1 为什么 ML 会失败</h3>
+<p>课件列出三类挑战：</p>
+<ol>
+<li><strong>自然域偏移（natural variation）</strong>：墨迹、光照、相机、季节等自然变化；</li>
+<li><strong>受限的数据源/网络</strong>：隐私、安全、策略导致数据不可得；</li>
+<li><strong>对抗攻击（adversarial attacks）</strong>：攻击者故意构造让模型出错的输入。</li>
+</ol>
+<p>【溯源：101 P5–P7（deployment、natural variation、restricted data、adversarial attacks）】</p>
+<pre><code class="language-text">训练分布 p_train(x)
+        │
+        │  真实世界 p_real(x) 发生偏移
+        ▼
+模型在“没见过的区域”做判断 → 可能错
+        │
+        ├── 自然偏移：不是故意的
+        └── 对抗攻击：有人故意推你到错误区域
+</code></pre>
+<h3>7.2 攻击分类（必考）</h3>
+<table>
+<thead>
+<tr>
+<th>攻击</th>
+<th>发生阶段</th>
+<th>攻击者做什么</th>
+<th>典型例子</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Evasion（逃逸攻击）</strong></td>
+<td>模型部署/推理阶段</td>
+<td>构造对抗样本，让模型当场判错</td>
+<td>对抗贴纸、提示词注入、越狱</td>
+<td>101 P8、P9–P11</td>
+</tr>
+<tr>
+<td><strong>Poisoning（中毒攻击）</strong></td>
+<td>训练/微调阶段</td>
+<td>污染训练数据、植入后门</td>
+<td>数据标签污染、backdoor trigger</td>
+<td>101 P8、P13</td>
+</tr>
+<tr>
+<td><strong>Shilling（托攻击）</strong></td>
+<td>推荐系统</td>
+<td>创建大量假账号，刷评分/刷评论</td>
+<td>刷好评、刷差评（push/nuke）</td>
+<td>101 P8、P13</td>
+</tr>
+<tr>
+<td><strong>Extraction（提取攻击）</strong></td>
+<td>推理阶段</td>
+<td>推断成员、窃取模型、Prompt Hacking</td>
+<td>成员推断、模型反演、提示泄露</td>
+<td>101 P8</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：101 P8（Categories of Attacks）；101 P13–P17（social bots、graph attacks）】</p>
+<p><strong>易错点</strong>：
+- Evasion 不改训练数据，只在测试时动手；
+- Poisoning 改的是训练数据/模型参数；
+- 二者可以组合（先投毒再逃逸）。</p>
+<h3>7.3 对抗样本的生成</h3>
+<h4>（1）优化视角</h4>
+<p>给定输入 $x$、分类器 $f$、目标标签 $\ell$，希望找一个小扰动 $r$，使得：</p>
+<p>$$
+f(x+r)=\ell,\qquad x+r\text{ 与 }x\text{ 视觉上不可区分}
+$$</p>
+<p>形式化为：</p>
+<p>$$
+\min_r\ \|r\|_2\quad
+\text{s.t.}\quad f(x+r)=\ell,\quad x+r\in[0,1]^m
+$$</p>
+<p>或用损失函数写成无约束形式：</p>
+<p>$$
+\min_r\ c\|r\|+\mathrm{loss}\big(f(x+r),\ell\big)
+$$</p>
+<p>【溯源：101 P9（Generating Adversarial Examples、优化式）】</p>
+<p><strong>通俗理解</strong>：不是随便加噪声，而是“朝着让模型犯错的方向，加一点点人眼看不见的扰动”。</p>
+<h4>（2）FGSM（Fast Gradient Sign Method）</h4>
+<p>$$
+\tilde x=x+\eta,\qquad \eta=\varepsilon\cdot\mathrm{sign}\big(\nabla_x J(\theta,x,y)\big)
+$$</p>
+<ul>
+<li>沿损失对输入的梯度方向，走一小步；</li>
+<li>$\varepsilon$ 控制扰动大小；</li>
+<li>这是“一阶、快速”的对抗样本生成法。<br />
+  【溯源：101 P10（Fast gradient sign method、$\eta=\mathrm{sign}(w)$）】</li>
+</ul>
+<pre><code class="language-text">原始图片 x
+   │  加上 ε·sign(∇x J)
+   ▼
+对抗图片 x̃  → 人眼几乎看不出，模型却判错
+</code></pre>
+<h4>（3）对抗训练</h4>
+<p>把对抗样本加入训练集：</p>
+<p>$$
+\tilde J(\theta,x,y)=\alpha J(\theta,x,y)+(1-\alpha)J\big(\theta,x+\varepsilon\mathrm{sign}(\nabla_xJ(\theta,x,y)),y\big)
+$$</p>
+<p>课件给出效果：错误率从 <strong>94% 降到 0.84%</strong>。<br />
+【溯源：101 P10（Adversarial training、$94\%\to0.84\%$）】</p>
+<p><strong>老师补充</strong>：对抗样本的扰动方向与权重向量高度对齐（aligned with the weight vector），因此在模型之间具有可迁移性；“方向”比“空间大小”更关键。<br />
+【溯源：101 P11（小结：linearity、aligned with weight vector、direction matters）】</p>
+<h3>7.4 认证鲁棒性（Certified Robustness）</h3>
+<h4>（1）从“经验鲁棒”到“可证明鲁棒”</h4>
+<ul>
+<li><strong>经验鲁棒（empirical robustness）</strong>：在若干攻击下测一测，没被打穿；</li>
+<li><strong>认证鲁棒（certified robustness）</strong>：证明在某个扰动范围内，<strong>所有</strong>点都不会被分错。</li>
+</ul>
+<p>形式化：给定 $x$ 和真实标签 $y$，要求对任意 $x&#x27;$ 满足：</p>
+<p>$$
+\|x&#x27;-x\|_p\le\varepsilon
+$$</p>
+<p>都有 $F(x&#x27;)=y$。常用的 $p$ 范数：</p>
+<ul>
+<li>$\ell_2$：球体（hyperball）；</li>
+<li>$\ell_\infty$：立方体（hypercube）。<br />
+  【溯源：101 P12（Precise Definition for Certified Robustness、$\ell_2$/$\ell_\infty$）】</li>
+</ul>
+<pre><code class="language-text">        ε 球/立方体
+        ┌───────┐
+        │  x'   │
+        │   ●x  │  ← 只要 x' 落在这个范围内，
+        │       │     模型都必须判对
+        └───────┘
+</code></pre>
+<h4>（2）鲁棒准确率（Robust Accuracy）</h4>
+<p>$$
+\text{Robust Accuracy}=
+\frac{\#\text{在扰动范围内仍可证明正确的样本}}{\#\text{总样本}}
+$$</p>
+<p>注意：它不是普通测试准确率；它要求“范围内所有点都对”，因此通常更低。<br />
+【溯源：101 P12（Robust Accuracy 定义）】</p>
+<h4>（3）课件给出的三种判定口径</h4>
+<table>
+<thead>
+<tr>
+<th>判定口径</th>
+<th>含义</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通测试准确率</td>
+<td>在若干输入上算 accuracy</td>
+<td>只看“平均水平”，不代表范围内都安全</td>
+</tr>
+<tr>
+<td>平均情况鲁棒（average-case）</td>
+<td>在总体/采样扰动上表现好</td>
+<td>仍是统计意义，不是“任意点”</td>
+</tr>
+<tr>
+<td>确定性鲁棒（deterministic）</td>
+<td>对给定样本及其邻域证明都正确</td>
+<td>最强，但验证代价极高</td>
+</tr>
+</tbody>
+</table>
+<p>老师补充：精确验证目前通常只能处理神经元数少于约 1000 的模型，而实际网络往往有 $10^3\sim10^6$ 个神经元，因此认证鲁棒很难大规模做到。<br />
+【溯源：101 P12–P13（Hardness of Achieving Certified Robustness、NP-Complete、$10^3\sim10^6$ neurons）；复习课转写 42:55–44:15】</p>
+<p><strong>易错点</strong>：
+- 认证鲁棒不是“攻击没成功”，而是“数学上证明了不会成功”；
+- 普通准确率高，不代表鲁棒准确率也高；二者要同时看；
+- 认证的扰动半径 $\varepsilon$ 越大，认证难度越高。</p>
+<h3>7.5 图上的对抗攻击</h3>
+<p>课件进一步把攻击扩展到图神经网络（GCN）：</p>
+<ul>
+<li><strong>直接攻击（direct）</strong>：攻击者只能改目标节点自己的特征/连边；</li>
+<li><strong>间接攻击（indirect）</strong>：攻击者可以改其他节点，通过消息传递影响目标；</li>
+<li><strong>Poisoning vs Evasion</strong>：训练时投毒 vs 推理时逃逸。<br />
+  【溯源：101 P16–P17（Attack possibilities、Poisoning vs Evasion Attacks、GCN 示例）】</li>
+</ul>
+<p><strong>Low-Pass Message Passing 防御</strong>：限制邻居消息的权重，使单个被攻击邻居不能“淹没”聚合结果：</p>
+<p>$$
+\beta_{ij}=\frac{R}{\max\big(R,\|h_i-h_j\|\big)}
+$$</p>
+<ul>
+<li>如果邻居差异太大，权重被压低；</li>
+<li>从而给“任何节点能施加的影响”设上界。<br />
+  【溯源：101 P17（Low-Pass Message Passing、公式与解释）】</li>
+</ul>
+<p><strong>通俗理解</strong>：开会时如果某个人说话特别离谱，就自动调低他的麦克风音量，避免他把整场会议带偏。</p>
+<h3>7.6 公平性（Fairness）</h3>
+<h4>（1）两种常见定义</h4>
+<table>
+<thead>
+<tr>
+<th>定义</th>
+<th>要求</th>
+<th>优点</th>
+<th>缺点</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unawareness（敏感属性无意识）</strong></td>
+<td>模型不使用敏感属性 $A$：$C=c(X,A)=c(X)$</td>
+<td>直观、易实现</td>
+<td>可能存在 <strong>proxy（代理特征）</strong>，间接泄露敏感属性</td>
+<td>101 P20</td>
+</tr>
+<tr>
+<td><strong>Demographic Parity（人数比例平等）</strong></td>
+<td>两个群体的录取率相等：$P_0(C=c)=P_1(C=c)$</td>
+<td>结果层面公平、易检验</td>
+<td>可能忽略个体资质差异</td>
+<td>101 P20</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：101 P19–P20（Definition of fairness、Unawareness、Demographic Parity）】</p>
+<p><strong>Proxy 例子</strong>：不直接用“性别”，但用“是否打篮球/是否喜欢粉色”等与性别强相关的特征，模型仍会间接歧视。<br />
+【溯源：复习课转写 44:15–44:50；101 P20】</p>
+<h4>（2）Fairness-aware PageRank</h4>
+<p>问题：PageRank 可能让少数群体（protected group）的排名比例过低。目标：在保持排序合理的前提下，让受保护群体获得至少某个比例 $\phi$ 的 PageRank 质量。</p>
+<p><strong>方法</strong>：不直接改转移矩阵 $A$，而是学习一个<strong>跃迁向量 $e$</strong>（teleport vector），让随机游走更倾向于跳到受保护节点：</p>
+<p>$$
+\min_{e}\ \|Q^\top e-r\|^2
+\quad\text{s.t.}\quad
+\|Q^\top_{:,R}e\|_1\ge\phi\|r\|_1,\quad e\ge0,\ \|e\|_1=1
+$$</p>
+<p>其中 $Q^\top=(1-c)(I-cA^\top)^{-1}$ 是“从任意起点出发的 PageRank 影响矩阵”。<br />
+【溯源：101 P21（Fairness-aware PageRank、solution、convex optimization）】</p>
+<p><strong>通俗理解</strong>：不是强行改分数，而是“调整随机跳转的概率”，让少数群体更容易被访问到，从而自然提高其排名质量。</p>
+<p><strong>小例</strong>：受保护群体原本只占 0.2 的 PageRank 质量，目标 $\phi=1/3$；通过给受保护节点更高的跃迁概率，把比例抬到 $\ge1/3$。<br />
+【溯源：101 P21（Example: Fairness-sensitive PageRank）；复习课转写 45:27–46:48】</p>
+<h3>7.7 可信 AI（Trustworthy AI）</h3>
+<p>课件引用 NIST 与欧盟的定义，把“可信”拆成多个维度：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Accuracy / Validity</strong></td>
+<td>模型预测是否准确、有效</td>
+</tr>
+<tr>
+<td><strong>Fairness</strong></td>
+<td>是否对不同群体公平</td>
+</tr>
+<tr>
+<td><strong>Trust / Transparency / Explainability</strong></td>
+<td>是否可信任、可追溯、可解释</td>
+</tr>
+<tr>
+<td><strong>Privacy / Security / Robustness</strong></td>
+<td>是否保护隐私、抵御攻击</td>
+</tr>
+<tr>
+<td><strong>Accountability</strong></td>
+<td>是否有责任追溯机制</td>
+</tr>
+<tr>
+<td><strong>Privacy Enhancements / Governance</strong></td>
+<td>隐私增强与治理</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：101 P3（NIST、EU 定义图）】</p>
+<p>老师最后强调：<strong>可信性 ≠ 原始能力</strong>。模型“能答题、会做事”不代表“可上线、可依赖”；还要看：</p>
+<ul>
+<li>回答是否<strong>忠实于上下文</strong>（faithfulness）；</li>
+<li>是否<strong>安全</strong>（不输出有害内容、不泄露隐私）；</li>
+<li>是否<strong>公平</strong>；</li>
+<li>系统层面是否<strong>可审计、可追溯、可恢复</strong>（RAG、工具、知识库、Web 搜索等）。<br />
+  【溯源：101 P22（可信性 ≠ 原始能力、从模型到系统的三层分析单位）；复习课转写 46:48–47:38】</li>
+</ul>
+<pre><code class="language-text">模型层（Model-level Capability）   ：能否解决标准条件下的任务
+系统层（System-level Behavior）    ：是否稳定、安全、公平、隐私
+部署运维层（Deployment Operations）：是否可控、可审计、可恢复
+</code></pre>
+<hr />
+<h2>8. 大数据分析应用案例（技术落地）</h2>
+<p><code>111</code> 用六大行业说明“技术如何变成业务价值”。这一部分以案例为主，考试多以“举例说明”出现，不必背数字，但要能说清<strong>用了什么技术、解决什么问题</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>行业</th>
+<th>案例</th>
+<th>关键技术</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>金融</td>
+<td>信贷风控、反欺诈、支付清算</td>
+<td>风险评分、特征工程、实时决策、图关系</td>
+<td>111 P2–P4</td>
+</tr>
+<tr>
+<td>新零售</td>
+<td>盒马鲜生、Amazon 仓储、Target 怀孕预测、Tesco 精准营销</td>
+<td>需求预测、用户画像、机器人调度、推荐</td>
+<td>111 P5–P7</td>
+</tr>
+<tr>
+<td>交通</td>
+<td>百度地图、Waymo、NASA FIRMS、Google 红绿灯</td>
+<td>实时路况、多源感知、自动驾驶、遥感、AI 优化</td>
+<td>111 P7–P12</td>
+</tr>
+<tr>
+<td>教育</td>
+<td>科大讯飞批改、Duolingo</td>
+<td>OCR、错因分析、个性化学习路径、AI 对话</td>
+<td>111 P13–P14</td>
+</tr>
+<tr>
+<td>互联网</td>
+<td>谷歌搜索意图、Netflix 推荐、微博广告</td>
+<td>查询理解、推荐系统、内容理解、标签体系、在线/离线推理</td>
+<td>111 P14–P17</td>
+</tr>
+<tr>
+<td>工业</td>
+<td>BMW 数字孪生、Siemens 质检、三一挖掘机指数</td>
+<td>数字孪生、AI 视觉、IoT、宏观指标</td>
+<td>111 P18–P19</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：111 P2–P19；小结页 P19】</p>
+<p><strong>技术选型：不是所有问题都该上深度学习</strong>（复习串讲第 23 页的提醒）：</p>
+<table>
+<thead>
+<tr>
+<th>问题特征</th>
+<th>优先考虑</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规则明确、可解释性要求高</td>
+<td>规则/专家系统、决策树</td>
+<td>可审计、易维护</td>
+</tr>
+<tr>
+<td>关系型/图结构明显</td>
+<td>图算法、PageRank、密集子图</td>
+<td>显式利用连接结构</td>
+</tr>
+<tr>
+<td>中小规模、特征工程可控</td>
+<td>统计模型、线性/逻辑回归、树模型</td>
+<td>训练快、可解释</td>
+</tr>
+<tr>
+<td>海量非结构化数据（文本/图像/语音）</td>
+<td>深度学习/预训练模型</td>
+<td>自动学特征，表达能力强</td>
+</tr>
+<tr>
+<td>实时性极强、资源受限</td>
+<td>轻量模型、边缘计算、蒸馏/量化</td>
+<td>延迟与成本优先</td>
+</tr>
+<tr>
+<td>安全/公平要求高</td>
+<td>认证鲁棒、公平约束、可信 AI</td>
+<td>不能只看平均准确率</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：复习串讲 Part2 第 23 页（why traditional methods are not sufficient / when to use ML）；111 P19（小结）】</p>
+<p><strong>技术与案例的映射（答题模板）</strong>：</p>
+<pre><code class="language-text">业务问题 → 数据形态（表/文本/图/时序/图像）
+        → 选用技术（统计/回归/树/深度/图挖掘/安全）
+        → 评价指标（准确率/召回/鲁棒/公平/业务指标）
+        → 工程约束（实时性、可扩展性、隐私）
+</code></pre>
+<hr />
+<h2>9. 横向串联：把 Part2 串成一条线</h2>
+<h3>9.1 一条主线</h3>
+<pre class="mermaid">flowchart LR
+    A[&quot;原始数据&quot;] --&gt; B[&quot;系统层&lt;br/&gt;分布式/MapReduce&quot;]
+    B --&gt; C[&quot;统计层&lt;br/&gt;相关/去重/计数&quot;]
+    C --&gt; D[&quot;代数层&lt;br/&gt;向量/矩阵/SVD&quot;]
+    D --&gt; E[&quot;模型层&lt;br/&gt;树/集成/深度网络&quot;]
+    D --&gt; F[&quot;图层&lt;br/&gt;规律/密集子图/PageRank&quot;]
+    E --&gt; G[&quot;安全层&lt;br/&gt;攻击/鲁棒/公平/可信&quot;]
+    F --&gt; G
+    G --&gt; H[&quot;应用&lt;br/&gt;金融/零售/交通/教育/互联网/工业&quot;]
+</pre>
+<p><strong>记忆口诀</strong>：</p>
+<blockquote>
+<p><strong>系统能算 → 统计能看 → 代数能压 → 模型能判 → 图能找 → 安全能信 → 应用能落地。</strong></p>
+</blockquote>
+<h3>9.2 所有算法的“五问”总表</h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>解决什么问题</th>
+<th>输入</th>
+<th>输出</th>
+<th>复杂度/保证</th>
+<th>易错点</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scalable 算法定义</td>
+<td>判断算法能否扩展</td>
+<td>$T(N),N$</td>
+<td>是否 $O((\log N)^c)$</td>
+<td>三档：linear/super/general</td>
+<td>分母是 $N$ 不是机器数</td>
+<td>021 P7</td>
+</tr>
+<tr>
+<td>MapReduce</td>
+<td>并行批处理</td>
+<td>(k,v) 数据</td>
+<td>汇总结果</td>
+<td>总代价 $2M+R$；elapsed 取最大路径</td>
+<td>上下层 key 含义不同</td>
+<td>021 P11–P17</td>
+</tr>
+<tr>
+<td>Pearson/Spearman/Kendall</td>
+<td>度量相关</td>
+<td>两组数值/序</td>
+<td>相关系数</td>
+<td>$O(n)$</td>
+<td>相关≠因果；异常值影响不同</td>
+<td>030 P2</td>
+</tr>
+<tr>
+<td>MinHash+LSH</td>
+<td>大规模找相似</td>
+<td>文档集合</td>
+<td>候选相似对</td>
+<td>近线性；$P=1-(1-s^r)^b$</td>
+<td>$s$ 是真实 Jaccard</td>
+<td>031 P3–P8</td>
+</tr>
+<tr>
+<td>Count-Min Sketch</td>
+<td>流式近似计数</td>
+<td>元素流</td>
+<td>近似频次</td>
+<td>固定内存；只高不低</td>
+<td>取 min 而非平均</td>
+<td>031 P10–P12</td>
+</tr>
+<tr>
+<td>最小二乘</td>
+<td>连续值预测</td>
+<td>$A,b$</td>
+<td>参数 $x^*$</td>
+<td>$O(Nd^2)$；sketch 加速</td>
+<td>几何上是投影</td>
+<td>033 P2–P4</td>
+</tr>
+<tr>
+<td>SVD</td>
+<td>降维/低秩近似</td>
+<td>矩阵 $A$</td>
+<td>$U,\Sigma,V$</td>
+<td>截断 SVD 最优秩-k</td>
+<td>$U,V$ 维度不同</td>
+<td>041 P3–P9</td>
+</tr>
+<tr>
+<td>决策树</td>
+<td>分类/回归</td>
+<td>特征+标签</td>
+<td>树</td>
+<td>熵/IG 或 SSE</td>
+<td>易过拟合、需剪枝</td>
+<td>042 P1–P4</td>
+</tr>
+<tr>
+<td>随机森林</td>
+<td>降方差</td>
+<td>训练集</td>
+<td>多棵树</td>
+<td>并行；投票/平均</td>
+<td>与 GBDT 混淆</td>
+<td>042 P4–P5</td>
+</tr>
+<tr>
+<td>GBDT</td>
+<td>降偏差</td>
+<td>训练集</td>
+<td>加性模型</td>
+<td>串行；拟合负梯度</td>
+<td>与 RF 的“深/浅、并行/串行”区别</td>
+<td>042 P5–P8</td>
+</tr>
+<tr>
+<td>神经网络</td>
+<td>复杂非线性建模</td>
+<td>特征</td>
+<td>预测</td>
+<td>前向/反向传播</td>
+<td>BN/LN 适用场景</td>
+<td>043 P1–P10</td>
+</tr>
+<tr>
+<td>密集子图 M1</td>
+<td>找最密子图</td>
+<td>图/矩阵</td>
+<td>节点集合</td>
+<td>$O(E\log V)$；1/2 近似</td>
+<td>必须保存历史最优</td>
+<td>801 P16–P18</td>
+</tr>
+<tr>
+<td>D-Cube</td>
+<td>张量密集块</td>
+<td>张量</td>
+<td>子张量</td>
+<td>1/N 近似</td>
+<td>mode 不一定是时间</td>
+<td>802 P3–P6</td>
+</tr>
+<tr>
+<td>PageRank</td>
+<td>节点重要性</td>
+<td>有向图</td>
+<td>分数向量</td>
+<td>幂迭代；正矩阵保证收敛</td>
+<td>死胡同/陷阱需 teleport</td>
+<td>091 P2–P10</td>
+</tr>
+<tr>
+<td>SimRank</td>
+<td>结构相似度</td>
+<td>图</td>
+<td>相似度矩阵</td>
+<td>迭代；$C$ 衰减</td>
+<td>与 PageRank 问题不同</td>
+<td>091 P10–P12</td>
+</tr>
+<tr>
+<td>FGSM</td>
+<td>生成对抗样本</td>
+<td>$x,y,\nabla$</td>
+<td>$x+\eta$</td>
+<td>一阶快速</td>
+<td>扰动要“不可见”</td>
+<td>101 P9–P10</td>
+</tr>
+<tr>
+<td>认证鲁棒</td>
+<td>证明扰动下不出错</td>
+<td>模型、$\varepsilon$</td>
+<td>鲁棒准确率</td>
+<td>NP-Complete 验证</td>
+<td>不是“攻击没成功”</td>
+<td>101 P12</td>
+</tr>
+<tr>
+<td>公平性</td>
+<td>群体公平</td>
+<td>敏感属性、预测</td>
+<td>公平约束</td>
+<td>Demographic Parity 等</td>
+<td>proxy 会泄露敏感属性</td>
+<td>101 P19–P21</td>
+</tr>
+</tbody>
+</table>
+<h3>9.3 必背公式清单</h3>
+<blockquote>
+<p>本表只做集中背诵；每个公式的原版课件页码见正文对应小节末尾的【溯源】行。</p>
+</blockquote>
+<ol>
+<li><strong>Scalable 定义</strong>：$\rho(N)=T(N)/N=O((\log N)^c)$。</li>
+<li><strong>MapReduce 总代价</strong>：$2M+R$。</li>
+<li><strong>Pearson</strong>：$\dfrac{\sum(x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum(x_i-\bar x)^2}\sqrt{\sum(y_i-\bar y)^2}}$。</li>
+<li><strong>Jaccard</strong>：$J(S,T)=|S\cap T|/|S\cup T|$。</li>
+<li><strong>MinHash 性质</strong>：$\Pr[h(S)=h(T)]=J(S,T)$。</li>
+<li><strong>LSH</strong>：$P(s)=1-(1-s^r)^b$。</li>
+<li><strong>CMS 查询</strong>：$\hat c(x)=\min_i C[i,h_i(x)]$。</li>
+<li><strong>最小二乘</strong>：$x^*=(A^\top A)^{-1}A^\top b$。</li>
+<li><strong>SVD</strong>：$A=U\Sigma V^\top$；$Av_i=\sigma_i u_i$；$\|A-B\|_F^2=\sum_{i=k+1}^{r}\sigma_i^2$。</li>
+<li><strong>熵/信息增益</strong>：$H(S)=-\sum p_c\log_2p_c$；$IG=H(S)-H(S\mid A)$。</li>
+<li><strong>密集子图密度</strong>：$g(X)=e(X)/|X|$；M1 保证 $g(X_{\text{best}})\ge\frac12g(X_{\text{opt}})$。</li>
+<li><strong>PageRank</strong>：$r=Mr$；Google 矩阵 $A=\beta M+(1-\beta)\frac1N\mathbf 1\mathbf 1^\top$。</li>
+<li><strong>SimRank</strong>：$S(a,b)=\frac{C}{|I(a)||I(b)|}\sum_{i,j}S(I_i(a),I_j(b))$。</li>
+<li><strong>FGSM</strong>：$\eta=\varepsilon\,\mathrm{sign}(\nabla_xJ)$。</li>
+<li><strong>鲁棒准确率</strong>：可证明鲁棒样本数 / 总样本数。</li>
+</ol>
+<h3>9.4 高频易错点 20 条</h3>
+<blockquote>
+<p>每条都对应正文中的知识点；具体原版课件页码请回到相应小节查看【溯源】。</p>
+</blockquote>
+<ol>
+<li>Scalable 的分母是输入规模 $N$，不是机器数。</li>
+<li>超可扩展是“单位数据成本下降”，不是“比 $O(1)$ 快”。</li>
+<li>MapReduce 上下两层的 key 不是同一个东西：上层是记录 ID，下层是统计键。</li>
+<li>MapReduce 的 $2M$ 是输入侧读写两次，不是“两份副本”。</li>
+<li>Pearson 怕异常值；Spearman/Kendall 用秩/序对，更稳健。</li>
+<li>相关不等于因果，可能有共同原因。</li>
+<li>MinHash 的等式是“概率等于 Jaccard”，不是“签名相似度等于 Jaccard”。</li>
+<li>LSH 的 false negative 是“漏掉相似对”，false positive 是“多算不相似对”。</li>
+<li>CMS 取 min 是因为冲突只会让计数偏大。</li>
+<li>最小二乘的几何意义是“把 $b$ 投影到 $A$ 的列空间”。</li>
+<li>SVD 的 $U$ 和 $V$ 维度不同，$U$ 是 $m\times r$，$V$ 是 $n\times r$。</li>
+<li>截断 SVD 的最优性是“秩-k 线性近似”意义下的。</li>
+<li>决策树用熵/信息增益，回归树用方差/SSE。</li>
+<li>随机森林是并行 Bagging，GBDT 是串行 Boosting。</li>
+<li>随机森林投票/平均，GBDT 分数累加。</li>
+<li>BatchNorm 对一个 batch 的同一特征归一化；LayerNorm 对单样本的所有特征归一化。</li>
+<li>密集子图算法必须保存历史最优，不能返回最后空集。</li>
+<li>D-Cube 的 mode 不一定是时间。</li>
+<li>PageRank 的转移矩阵列和为 1；死胡同/陷阱需要 teleport。</li>
+<li>认证鲁棒不是“没被攻破”，而是“数学上证明范围内都不会错”。</li>
+</ol>
+<h3>9.5 自测题（含答案）</h3>
+<h4>计算题 1：LSH 漏判概率</h4>
+<p>设 $s=0.8$，$b=20$，$r=5$，求成为候选对的概率，并解释 false negative。</p>
+<p><strong>解</strong>：</p>
+<p>$$
+P=1-(1-0.8^5)^{20}
+=1-(1-0.32768)^{20}
+\approx1-0.000355
+\approx0.999645
+$$</p>
+<p>漏判概率约 $3.55\times10^{-4}$，即约 1/3000。<br />
+【依据：031 P8】</p>
+<h4>计算题 2：CMS 查询</h4>
+<p>某 CMS 查询 $x$ 得到三个桶值 <code>[7, 4, 6]</code>，真实计数为 4，求估计值并解释。</p>
+<p><strong>解</strong>：$\hat c(x)=\min(7,4,6)=4$。冲突只会让桶值偏大，取最小可抵消部分冲突。<br />
+【依据：031 P10】</p>
+<h4>计算题 3：信息增益</h4>
+<p>父节点 5 正 5 负；某划分得到两个子节点，均为 4 正 1 负。求信息增益。</p>
+<p><strong>解</strong>：</p>
+<p>$$
+H(S)=1,\quad
+H(S_v)=-0.8\log_2 0.8-0.2\log_2 0.2\approx0.722
+$$</p>
+<p>$$
+H(S\mid A)=0.5\times0.722+0.5\times0.722=0.722
+$$</p>
+<p>$$
+IG=1-0.722=0.278
+$$</p>
+<p>【依据：042 P2–P3 的熵/信息增益公式】</p>
+<h4>计算题 4：截断 SVD</h4>
+<p>设 $A=\mathrm{diag}(3,2,1)$，求秩-1 最佳近似及误差。</p>
+<p><strong>解</strong>：截断为 $\mathrm{diag}(3,0,0)$；Frobenius 误差平方 $=2^2+1^2=5$，误差 $=\sqrt5$。<br />
+【依据：041 P6–P9】</p>
+<h4>计算题 5：PageRank 平稳分布</h4>
+<p>三元环 $A\to B\to C\to A$，求 PageRank。</p>
+<p><strong>解</strong>：每个节点入度、出度均为 1，由对称性 $r=(1/3,1/3,1/3)$。<br />
+【依据：091 P4–P5 的矩阵/幂迭代方法】</p>
+<h4>简答题 1：为什么随机森林能防过拟合？</h4>
+<p><strong>答</strong>：Bagging 降低方差；随机特征让树之间去相关；多棵树投票/平均后，单棵树的噪声被抵消。<br />
+【依据：042 P4】</p>
+<h4>简答题 2：PageRank 为什么需要 teleport？</h4>
+<p><strong>答</strong>：死胡同会让重要性泄漏，蜘蛛陷阱会吸走全部重要性；加入随机跳转后，矩阵变为正矩阵，保证幂迭代收敛到唯一平稳分布，且与初始值无关。<br />
+【依据：091 P8–P10】</p>
+<h4>简答题 3：认证鲁棒与经验鲁棒的区别？</h4>
+<p><strong>答</strong>：经验鲁棒是在若干已知攻击下测得好；认证鲁棒是证明在给定 $\ell_p$ 扰动范围内<strong>所有</strong>输入都不会被分错。后者更强，但验证是 NP-Complete，规模受限。<br />
+【依据：101 P12–P13】</p>
+<h4>简答题 4：相关与因果的区别？</h4>
+<p><strong>答</strong>：相关只说明两个变量共同变化；因果要求干预一个变量会引起另一个变化。相关可能由共同原因（confounder）造成，因此不能仅凭相关系数下因果结论。<br />
+【依据：030 P2】</p>
+<h4>简答题 5：M1 为什么要保存历史最优？</h4>
+<p><strong>答</strong>：删点过程中密度可能先升后降，最后集合会变空；最优子图可能出现在中间某一步，因此每轮都要比较并保存 <code>best</code>。<br />
+【依据：801 P16–P18】</p>
+<hr />
+<h2>10. 考前最后一页：30 秒回忆版</h2>
+<pre><code class="language-text">┌─────────────────────────────────────────────────────────────┐
+│ Part2 速记十问：                                            │
+│ 1. 算得动吗？ → scalable 定义、MapReduce、同步/异步          │
+│ 2. 有关系吗？ → Pearson/Spearman/Kendall、相关≠因果          │
+│ 3. 像不像？   → Shingling→MinHash→LSH（P=1-(1-s^r)^b）       │
+│ 4. 多不多？   → CMS：d 行 W 列，查询取 min                   │
+│ 5. 怎么压？   → 最小二乘投影、SVD、截断 SVD 最优秩-k         │
+│ 6. 怎么判？   → 决策树熵/IG、RF 并行投票、GBDT 串行加和      │
+│ 7. 图里找啥？ → 幂律/三角形/连通分量、M1、Fraudar、谱、D-Cube│
+│ 8. 谁重要？   → PageRank r=Mr、teleport；SimRank 结构相似    │
+│ 9. 安全吗？   → evasion/poisoning、FGSM、认证鲁棒、公平、可信 │
+│ 10. 用在哪？  → 金融/零售/交通/教育/互联网/工业               │
+└─────────────────────────────────────────────────────────────┘
+</code></pre>
+<blockquote>
+<p><strong>最后提醒</strong>：复习串讲 PDF 是“范围地图”，原版课件是“细节字典”。做题时先定位到模块，再回到本文标注的<strong>原版 PDF 页码</strong>看原图与公式；遇到本文标注【原版课件位置未查到】的内容，以老师课堂补充为准，不要死记硬背二手转述。</p>
+</blockquote>
+<hr />
+<h2>附录 A：按复习串讲页快速索引</h2>
+<table>
+<thead>
+<tr>
+<th>串讲页</th>
+<th>主题</th>
+<th>本文对应节</th>
+<th>原版课件页码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1–P4</td>
+<td>Scalable 算法、空间/时间、MapReduce</td>
+<td>1.1–1.7</td>
+<td>021 P2、P6–P7、P11–P21</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>相关性</td>
+<td>2.1</td>
+<td>030 P2</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Hash sketches（MinHash、CMS）</td>
+<td>2.3–2.6</td>
+<td>031 P3–P12</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>流式与近似计算</td>
+<td>1.4、2.6</td>
+<td>021 P20–P21；031 P10–P12</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>向量和空间</td>
+<td>3.1</td>
+<td>032 P1–P2；041 P1</td>
+</tr>
+<tr>
+<td>P9</td>
+<td>最小二乘回归</td>
+<td>3.2</td>
+<td>033 P2–P4</td>
+</tr>
+<tr>
+<td>P9–P10</td>
+<td>SVD 与低秩近似</td>
+<td>3.4</td>
+<td>041 P3–P9</td>
+</tr>
+<tr>
+<td>P10–P11</td>
+<td>决策树、随机森林</td>
+<td>4.2–4.3</td>
+<td>042 P1–P5</td>
+</tr>
+<tr>
+<td>P11–P12</td>
+<td>GBDT、深度学习</td>
+<td>4.4–4.5</td>
+<td>042 P5–P8；043 P1–P10</td>
+</tr>
+<tr>
+<td>P12–P14</td>
+<td>深度学习训练技巧</td>
+<td>4.5</td>
+<td>043 P4–P15</td>
+</tr>
+<tr>
+<td>P14–P15</td>
+<td>图规律、密集子图</td>
+<td>5.2–5.3</td>
+<td>801 P4–P22</td>
+</tr>
+<tr>
+<td>P16</td>
+<td>PageRank</td>
+<td>5.5</td>
+<td>091 P2–P10</td>
+</tr>
+<tr>
+<td>P17</td>
+<td>SimRank</td>
+<td>5.5</td>
+<td>091 P10–P12</td>
+</tr>
+<tr>
+<td>P18–P19</td>
+<td>对抗攻击、公平性</td>
+<td>7.2–7.6</td>
+<td>101 P8–P21</td>
+</tr>
+<tr>
+<td>P20</td>
+<td>知乎问题例子</td>
+<td>6.1（补充）</td>
+<td>【原版课件位置未查到】</td>
+</tr>
+<tr>
+<td>P21</td>
+<td>大图与安全</td>
+<td>5、7</td>
+<td>801、091、101</td>
+</tr>
+<tr>
+<td>P22</td>
+<td>微博向量化/社媒基础分析</td>
+<td>6.1–6.2</td>
+<td>【原版课件位置未查到】（可参考 091、801、061）</td>
+</tr>
+<tr>
+<td>P23–P25</td>
+<td>大数据分析应用</td>
+<td>8</td>
+<td>111 P2–P19</td>
+</tr>
+</tbody>
+</table>
+<h2>附录 B：按原版课件页快速索引</h2>
+<table>
+<thead>
+<tr>
+<th>课件</th>
+<th>页码</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>021</td>
+<td>P1–P3</td>
+<td>课程结构、大数据规模、模型与图</td>
+</tr>
+<tr>
+<td>021</td>
+<td>P4–P6</td>
+<td>图的任务、rank-degree、幂律、N² 不可行</td>
+</tr>
+<tr>
+<td>021</td>
+<td>P7</td>
+<td>Scalable 算法定义</td>
+</tr>
+<tr>
+<td>021</td>
+<td>P8–P10</td>
+<td>去重流水线、系统栈、DFS/HDFS</td>
+</tr>
+<tr>
+<td>021</td>
+<td>P11–P14</td>
+<td>MapReduce 编程模型、执行流程、失败处理</td>
+</tr>
+<tr>
+<td>021</td>
+<td>P15–P16</td>
+<td>Combiner、示例、Join</td>
+</tr>
+<tr>
+<td>021</td>
+<td>P17</td>
+<td>MapReduce 代价模型</td>
+</tr>
+<tr>
+<td>021</td>
+<td>P18–P21</td>
+<td>优化视角、数据/模型并行、BSP/异步/SSP</td>
+</tr>
+<tr>
+<td>021</td>
+<td>P22–P23</td>
+<td>Hadoop/Spark/Flink、FSDP/DeepSpeed/Megatron</td>
+</tr>
+<tr>
+<td>030</td>
+<td>P1–P2</td>
+<td>相关性概念、Pearson/Spearman/Kendall、挑战</td>
+</tr>
+<tr>
+<td>030</td>
+<td>P3–P4</td>
+<td>互信息、RV 系数、距离相关</td>
+</tr>
+<tr>
+<td>031</td>
+<td>P1–P3</td>
+<td>相似项应用、Shingling、Jaccard、布尔矩阵</td>
+</tr>
+<tr>
+<td>031</td>
+<td>P4–P5</td>
+<td>MinHash、签名、LSH 分带</td>
+</tr>
+<tr>
+<td>031</td>
+<td>P6–P8</td>
+<td>band 哈希、S-curve、参数选择</td>
+</tr>
+<tr>
+<td>031</td>
+<td>P9–P12</td>
+<td>CMS 结构、更新/查询、范围查询</td>
+</tr>
+<tr>
+<td>032</td>
+<td>P1–P2</td>
+<td>向量空间、span、基、秩、正交</td>
+</tr>
+<tr>
+<td>033</td>
+<td>P1–P3</td>
+<td>ML 概述、线性回归、最小二乘、几何</td>
+</tr>
+<tr>
+<td>033</td>
+<td>P4–P5</td>
+<td>Sketching、子空间嵌入、定理</td>
+</tr>
+<tr>
+<td>041</td>
+<td>P1–P2</td>
+<td>降维引入、秩、坐标、换基</td>
+</tr>
+<tr>
+<td>041</td>
+<td>P3–P5</td>
+<td>SVD、矩阵形式、奇异向量几何</td>
+</tr>
+<tr>
+<td>041</td>
+<td>P6–P7</td>
+<td>最佳秩-k 近似定理</td>
+</tr>
+<tr>
+<td>041</td>
+<td>P8–P9</td>
+<td>低秩近似、截断 SVD</td>
+</tr>
+<tr>
+<td>042</td>
+<td>P1–P3</td>
+<td>决策树、熵、信息增益、回归树</td>
+</tr>
+<tr>
+<td>042</td>
+<td>P4–P5</td>
+<td>超参数、剪枝、随机森林、MapReduce</td>
+</tr>
+<tr>
+<td>042</td>
+<td>P6–P8</td>
+<td>RF vs GBDT、GBDT 示例、学习率</td>
+</tr>
+<tr>
+<td>043</td>
+<td>P1–P3</td>
+<td>DL 概述、Sigmoid、3D 分类面</td>
+</tr>
+<tr>
+<td>043</td>
+<td>P4–P7</td>
+<td>Mini-batch、early stopping、动量、权重衰减</td>
+</tr>
+<tr>
+<td>043</td>
+<td>P8–P10</td>
+<td>Dropout、BatchNorm、LayerNorm</td>
+</tr>
+<tr>
+<td>043</td>
+<td>P11–P13</td>
+<td>Ensemble、温度缩放、校准、Mixup</td>
+</tr>
+<tr>
+<td>043</td>
+<td>P14–P15</td>
+<td>迁移学习、LLM 高效训练</td>
+</tr>
+<tr>
+<td>091</td>
+<td>P1–P2</td>
+<td>Web 图、挑战、排序节点</td>
+</tr>
+<tr>
+<td>091</td>
+<td>P3–P5</td>
+<td>PageRank 流模型、矩阵、幂迭代</td>
+</tr>
+<tr>
+<td>091</td>
+<td>P6–P7</td>
+<td>平稳分布、存在唯一性</td>
+</tr>
+<tr>
+<td>091</td>
+<td>P8–P10</td>
+<td>收敛、死胡同、蜘蛛陷阱、teleport、Google 矩阵</td>
+</tr>
+<tr>
+<td>091</td>
+<td>P10–P12</td>
+<td>近似度量、SimRank 思想/公式/总结</td>
+</tr>
+<tr>
+<td>101</td>
+<td>P1–P7</td>
+<td>部署风险、自主性代价、对抗环境</td>
+</tr>
+<tr>
+<td>101</td>
+<td>P8</td>
+<td>攻击分类</td>
+</tr>
+<tr>
+<td>101</td>
+<td>P9–P11</td>
+<td>对抗样本生成、FGSM、对抗训练、可迁移性</td>
+</tr>
+<tr>
+<td>101</td>
+<td>P12–P13</td>
+<td>认证鲁棒、鲁棒准确率、SOTA、NP-Complete</td>
+</tr>
+<tr>
+<td>101</td>
+<td>P13–P17</td>
+<td>社交机器人、图攻击、Low-Pass 防御</td>
+</tr>
+<tr>
+<td>101</td>
+<td>P18–P21</td>
+<td>公平性定义、Fairness-aware PageRank</td>
+</tr>
+<tr>
+<td>101</td>
+<td>P22</td>
+<td>可信 AI、可信性≠能力、三层分析单位</td>
+</tr>
+<tr>
+<td>801</td>
+<td>P1–P3</td>
+<td>图引入、邻接矩阵、图/矩阵/张量</td>
+</tr>
+<tr>
+<td>801</td>
+<td>P4–P6</td>
+<td>模式、幂律、rank-degree</td>
+</tr>
+<tr>
+<td>801</td>
+<td>P7–P8</td>
+<td>特征值幂律、三角形规律</td>
+</tr>
+<tr>
+<td>801</td>
+<td>P9–P11</td>
+<td>连通分量、直径收缩</td>
+</tr>
+<tr>
+<td>801</td>
+<td>P11–P15</td>
+<td>致密化、密集子图动机、案例</td>
+</tr>
+<tr>
+<td>801</td>
+<td>P16–P18</td>
+<td>密度、M1 贪心、近似保证</td>
+</tr>
+<tr>
+<td>801</td>
+<td>P19</td>
+<td>Fraudar</td>
+</tr>
+<tr>
+<td>801</td>
+<td>P19–P22</td>
+<td>EigenSpoke、SVD、谱子空间图、瑞利商</td>
+</tr>
+<tr>
+<td>801</td>
+<td>P23–P24</td>
+<td>SpecGreedy、总结</td>
+</tr>
+<tr>
+<td>802</td>
+<td>P1–P3</td>
+<td>张量、mode、密集子图问题</td>
+</tr>
+<tr>
+<td>802</td>
+<td>P3–P6</td>
+<td>D-Cube 步骤、近似保证</td>
+</tr>
+<tr>
+<td>802</td>
+<td>P7–P8</td>
+<td>流式图、DenseAlert、DStream、行增广矩阵/滑动窗口</td>
+</tr>
+<tr>
+<td>802</td>
+<td>P9</td>
+<td>QB 近似、AugSVD</td>
+</tr>
+<tr>
+<td>802</td>
+<td>P10–P11</td>
+<td>EigenPulse、异常检测</td>
+</tr>
+<tr>
+<td>802</td>
+<td>P12–P15</td>
+<td>微博案例、SMF、预测、异常分数</td>
+</tr>
+<tr>
+<td>111</td>
+<td>P2–P19</td>
+<td>金融/零售/交通/教育/互联网/工业案例</td>
+</tr>
+</tbody>
+</table>
+<h2>附录 C：Part2 串讲逐页速览（1–25 页）</h2>
+<blockquote>
+<p>用途：当老师复习时按“串讲第 X 页”提示时，可以立刻查到对应考点与本文位置。页码为 Part2 串讲 PDF 的阅读器页码。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>串讲页</th>
+<th>页面主题</th>
+<th>核心考点</th>
+<th>本文对应</th>
+<th>原版课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>课程总览</td>
+<td>Part2 的交叉学科定位；Scalability + Computing Architecture；六大模块提纲</td>
+<td>0.1–0.3</td>
+<td>021 P1–P3</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>为什么大数据分析重要</td>
+<td>$O(N^2)$ 不可行；百万/十亿规模；向量/矩阵基础；数据多源多模态、流式</td>
+<td>1.1、3.1</td>
+<td>021 P2、P6</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>技术与统计铺垫</td>
+<td>流式/近似计算；向量空间；线性代数；回归；Sketching；矩阵基础</td>
+<td>1、2、3</td>
+<td>021 P6–P7；031 P2；033 P3–P4</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>大规模学习与数据事实</td>
+<td>有限信息下学习；大规模问题；数据事实（高维、稀疏、长尾）；CS 基础</td>
+<td>1.2、3.2、5.2</td>
+<td>021 P7；033 P1；801 P5</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>相关性</td>
+<td>Pearson/Spearman/Kendall；相关性的挑战（异常值、过拟合、高维、非 iid、相关≠因果）；AI-ready 数据</td>
+<td>2.1–2.2</td>
+<td>030 P2；031 P2</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Hash sketches</td>
+<td>MinHash、LSH、Count-Min Sketch 的结构与用途</td>
+<td>2.4–2.6</td>
+<td>031 P3–P12</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>流式与矩阵基础</td>
+<td>流式/近似；矩阵/向量基本术语；Q&amp;A；方法局限</td>
+<td>1.4、2.6、3.1</td>
+<td>021 P20–P21；032 P1–P2</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>向量和空间 / AI-ready</td>
+<td>向量空间、span、basis；数据去重与 AI-ready 流程</td>
+<td>2.2、3.1</td>
+<td>032 P1–P2；031 P2–P3</td>
+</tr>
+<tr>
+<td>P9</td>
+<td>线性代数的应用</td>
+<td>回归矩阵形式；最小二乘；时间/空间复杂度；Sketching；子空间嵌入</td>
+<td>3.2</td>
+<td>033 P2–P5</td>
+</tr>
+<tr>
+<td>P10</td>
+<td>SVD 基础</td>
+<td>SVD 分解；特征值/奇异值；秩；几何解释；截断 SVD</td>
+<td>3.4</td>
+<td>041 P3–P9</td>
+</tr>
+<tr>
+<td>P11</td>
+<td>决策树</td>
+<td>决策树完整例子；熵；信息增益；划分选择</td>
+<td>4.2</td>
+<td>042 P1–P3</td>
+</tr>
+<tr>
+<td>P12</td>
+<td>决策树与随机森林</td>
+<td>决策树计算；随机森林介绍与例子；监督学习</td>
+<td>4.2–4.3</td>
+<td>042 P2–P5</td>
+</tr>
+<tr>
+<td>P13</td>
+<td>GBDT 与深度学习</td>
+<td>GBDT 直观；深度学习训练：优化、正则、稳定性</td>
+<td>4.4–4.5</td>
+<td>042 P5–P8；043 P1–P10</td>
+</tr>
+<tr>
+<td>P14</td>
+<td>深度学习与图模式</td>
+<td>NN ensemble；mini-batch/动量/自适应/早停/权重衰减/Dropout/BN/LN；图模式四事实</td>
+<td>4.5、5.2</td>
+<td>043 P4–P15；801 P4–P11</td>
+</tr>
+<tr>
+<td>P15</td>
+<td>图动态与性质</td>
+<td>稀疏化、直径收缩、致密化、幂律；度分布、特征值幂律、三角形、连通分量</td>
+<td>5.2</td>
+<td>801 P4–P11</td>
+</tr>
+<tr>
+<td>P16</td>
+<td>PageRank</td>
+<td>流模型、矩阵形式、幂迭代、收敛、死胡同/蜘蛛陷阱、teleport</td>
+<td>5.5</td>
+<td>091 P2–P10</td>
+</tr>
+<tr>
+<td>P17</td>
+<td>链路分析总结</td>
+<td>PageRank 变体（主题敏感/个性化）、SimRank、展望</td>
+<td>5.5</td>
+<td>091 P10–P13</td>
+</tr>
+<tr>
+<td>P18</td>
+<td>数据与算法安全（上）</td>
+<td>大模型/AI 的“杀手级能力”；真实部署；安全例子</td>
+<td>7.1–7.2</td>
+<td>101 P1–P7</td>
+</tr>
+<tr>
+<td>P19</td>
+<td>安全（下）与公平性</td>
+<td>完整性与机密性；真实世界安全；少数群体、数据偏见、算法不公平、公平定义</td>
+<td>7.2、7.6</td>
+<td>101 P7–P20</td>
+</tr>
+<tr>
+<td>P20</td>
+<td>公平性</td>
+<td>Unawareness、Demographic Parity、Fairness-aware PageRank、求解</td>
+<td>7.6</td>
+<td>101 P20–P21</td>
+</tr>
+<tr>
+<td>P21</td>
+<td>安全与公平的综合</td>
+<td>鲁棒性、公平性的形式化保证；挑战：安全/隐私/鲁棒/公平；应用总览</td>
+<td>7、9.1</td>
+<td>101 P1–P22；801；111</td>
+</tr>
+<tr>
+<td>P22</td>
+<td>扩展与社交媒体</td>
+<td>为什么 AI/ML 用于大数据；搜索引擎、推荐、预测、社交网络；微博向量化；度/PageRank/中介中心性/聚类系数</td>
+<td>6.1–6.2、8</td>
+<td>111 P13–P17；091；801；<strong>微博向量化：原版课件位置未查到</strong></td>
+</tr>
+<tr>
+<td>P23</td>
+<td>大数据分析应用（上）</td>
+<td>传统方法的困难；何时用 ML/其他技术；大数据系统栈；搜索引擎、行业案例</td>
+<td>8</td>
+<td>111 P2–P12</td>
+</tr>
+<tr>
+<td>P24</td>
+<td>大数据分析应用（下）</td>
+<td>社交网络、推荐、搜索、大规模图分析、计算机视觉、信息检索</td>
+<td>8</td>
+<td>111 P12–P19</td>
+</tr>
+<tr>
+<td>P25</td>
+<td>结束页</td>
+<td>Questions / 答疑</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></body></html>

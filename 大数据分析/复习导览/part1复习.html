@@ -1,0 +1,2447 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>part1复习</title><style>body{max-width:1100px;margin:auto;padding:24px;font:16px/1.8 "Microsoft YaHei",sans-serif;color:#253344}h1,h2,h3{line-height:1.4}h2{border-bottom:1px solid #ccd7e0;padding-bottom:6px}table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}th,td{border:1px solid #ccd7e0;padding:8px}th{background:#edf4f8}pre{background:#f4f7f9;padding:15px;overflow:auto}blockquote{border-left:4px solid #9bbbd0;margin-left:0;padding-left:16px;color:#526678}img{max-width:100%}code{font-family:Consolas,monospace}a{color:#176793}</style><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true});</script></head><body><h1>大数据分析 · Part1 期末复习总纲（靳小龙部分）</h1>
+<blockquote>
+<p><strong>编写依据</strong>：以《112-课程总复习-Part1(20261124).pdf》（68 页）和《112-靳小龙-复习课转写(20261124).txt》为核心；以【教师课件】中原版课堂 PDF 为页码溯源与内容支撑；《大数据分析期末复习笔记v2.pdf》为往年学长整理，仅作概念旁证，其旧版页码不能直接套用 2026 课件。</p>
+<p><strong>页码约定</strong>：本文所有“P几”均指<strong>原版课堂课件 PDF 阅读器显示的页码</strong>，不是复习串讲 PDF 的页码。PPT 导出的 PDF 常一页排 2 张幻灯片，因此同一 PDF 页可能同时包含相邻两个知识点；请按“PDF 页码 + 页内标题”定位。</p>
+<p><strong>课件简写</strong>：
+<code>012</code>=012-大数据与大数据分析(20260908).pdf；<code>051</code>=051-数据驱动的自然语言理解(20260915).pdf；<code>061</code>=061-文本大数据分析(20261103).pdf；<code>071</code>=071-知识获取与知识计算(20261110).pdf。</p>
+<p><strong>诚实标注</strong>：若某考点在现有【教师课件】中找不到对应页，正文会写 <strong>【原版课件位置未查到】</strong>；串讲未展开但课件有的内容，会标“<strong>课件有、串讲未展开（了解即可）</strong>”，不混入核心考点。</p>
+</blockquote>
+<h3>阅读路线（时间紧时这样看）</h3>
+<ol>
+<li><strong>先建立骨架</strong>：看 §0.2 总框架图 + §6 速记，知道 Part1 是“大数据概论 → 数据驱动 NLP → 文本表示/匹配 → 知识图谱”。</li>
+<li><strong>再按模块刷</strong>：§1→§5，先看表格和“通俗理解”，再看公式；重点标记“易错点”。</li>
+<li><strong>做自我检测</strong>：§5.3 的 5 道计算 + 5 道简答。</li>
+<li><strong>按页对照</strong>：用附录 A 定位串讲主题，用附录 B 找原版 PDF 页码。</li>
+<li><strong>考前一晚</strong>：只看 §5.1 公式 + §5.2 易错 20 条 + §6 速记。</li>
+</ol>
+<hr />
+<h2>0. 一页看懂 Part1</h2>
+<h3>0.1 Part1 的学科定位</h3>
+<p>靳小龙老师在复习课开场说：Part1 主要包括<strong>大数据与大数据分析简介、数据驱动的自然语言理解、文本大数据分析、知识图谱与知识计算</strong>。它回答三个层次的问题：</p>
+<ol>
+<li><strong>什么是大数据、为什么值得分析</strong>（概论）；</li>
+<li><strong>如何让机器看懂文本</strong>（NLP 与文本表示/匹配）；</li>
+<li><strong>如何把文本变成结构化知识并做推理</strong>（知识图谱与知识计算）。</li>
+</ol>
+<p>【溯源：复习课转写 00:00–00:42；012 P1；051 P1–P7；061 P1–P4；071 P1–P2】</p>
+<p>一句话主线：</p>
+<blockquote>
+<p><strong>数据 → 信息 → 知识 → 决策；文本是数据，表示是桥梁，知识图谱是结构化知识的载体，推理让知识“活起来”。</strong></p>
+</blockquote>
+<h3>0.1.1 与 Part2 的分工</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>主讲</th>
+<th>主要内容</th>
+<th>对应材料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Part1（本文）</strong></td>
+<td>靳小龙</td>
+<td>大数据概念与特征、四类分析、数据驱动 NLP、文本表示与匹配、知识图谱与知识计算</td>
+<td>112-课程总复习-Part1；012/051/061/071</td>
+</tr>
+<tr>
+<td><strong>Part2</strong></td>
+<td>刘盛华</td>
+<td>技术与系统、统计分析、线性代数/降维、机器学习、大图分析、数据与算法安全</td>
+<td>112-课程总复习-Part2；021/030/031/032/033/041/042/043/091/101/801/802/111</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>因此：MapReduce、SVD 降维、决策树/GBDT、PageRank、对抗攻击/公平性等内容不在本文展开，请配合 Part2 材料复习；本文只在与 Part1 衔接处（如 SVD 用于 LSI、BERT 用于关系抽取）做必要提示。</p>
+</blockquote>
+<h3>0.2 总框架图</h3>
+<pre class="mermaid">flowchart TB
+    A[&quot;Part1 大数据分析&lt;br/&gt;从数据到知识再到决策&quot;] --&gt; B[&quot;① 大数据概论&quot;]
+    A --&gt; C[&quot;② 数据驱动 NLP&quot;]
+    A --&gt; D[&quot;③ 文本大数据分析&quot;]
+    A --&gt; E[&quot;④ 知识图谱与知识计算&quot;]
+
+    B --&gt; B1[&quot;起源 / 定义 / 三世界&quot;]
+    B --&gt; B2[&quot;存储·算力·网络&quot;]
+    B --&gt; B3[&quot;4V + Value&quot;]
+    B --&gt; B4[&quot;四个分析层次&quot;]
+
+    C --&gt; C1[&quot;词法 / 句法 / 语义 / 内容&quot;]
+    C --&gt; C2[&quot;中文分词 + LSTM&quot;]
+    C --&gt; C3[&quot;TextCNN 文本分类&quot;]
+
+    D --&gt; D1[&quot;词表示：one-hot → 分布式&quot;]
+    D --&gt; D2[&quot;LSI / PLSI / NPLM / Word2Vec / GloVe&quot;]
+    D --&gt; D3[&quot;句子表示 / 文本匹配 / 评价指标&quot;]
+
+    E --&gt; E1[&quot;本体·实体·三元组·生命周期&quot;]
+    E --&gt; E2[&quot;实体抽取：HMM / CRF / BiLSTM-CRF&quot;]
+    E --&gt; E3[&quot;关系抽取：远程监督 / PCNN / BERT&quot;]
+    E --&gt; E4[&quot;知识推理：TransE / TransH / TransR / TransA&quot;]
+</pre>
+<h3>0.3 模块—课件—串讲对照</h3>
+<blockquote>
+<p>“重要度”是根据老师复习课强调程度与串讲页密度做的复习优先级估计，不是官方分值。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>核心问题</th>
+<th>原版课件</th>
+<th>串讲覆盖</th>
+<th>重要度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 大数据概论</td>
+<td>什么是大数据、有什么特征、怎么分析</td>
+<td>012（全 39 页）</td>
+<td>有</td>
+<td>★★★★☆</td>
+</tr>
+<tr>
+<td>② 数据驱动 NLP</td>
+<td>机器如何分词、分类、理解文本</td>
+<td>051（全 51 页）</td>
+<td>重点</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>③ 文本大数据分析</td>
+<td>词/句如何表示、文本如何匹配与评价</td>
+<td>061（全 59 页）</td>
+<td>重点</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>④ 知识图谱与知识计算</td>
+<td>如何抽取实体/关系、如何推理</td>
+<td>071（全 63 页）</td>
+<td>重点</td>
+<td>★★★★★</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. 大数据：起源、定义、特征与价值</h2>
+<h3>1.1 “大数据”概念的起源</h3>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>事件</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1998</strong></td>
+<td>SGI 首席科学家 <strong>John Mashey</strong> 在国际会议报告中使用 “Big Data”</td>
+<td>最早公开提出；指出数据“难获取、难组织、难处理、难理解”</td>
+</tr>
+<tr>
+<td><strong>2008</strong></td>
+<td><em>Nature</em> 专刊 “Big Data”</td>
+<td>从互联网、网络经济、超算、环境、生物医学等多领域讨论挑战</td>
+</tr>
+<tr>
+<td><strong>2011</strong></td>
+<td><em>Science</em> 专刊 “Dealing with Data”</td>
+<td>讨论数据洪流带来的机遇，强调数据组织与使用对科技社会的推动</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：012 P2–P3】</p>
+<p><strong>通俗理解</strong>：大数据不是“某一天突然出现的新数据”，而是数据量、数据产生速度、数据种类长期积累后，传统工具处理不了的一个<strong>阶段性现象</strong>。</p>
+<h3>1.2 大数据的定义与“三个世界”</h3>
+<p>课件给出一个可操作定义：</p>
+<blockquote>
+<p>在<strong>可容忍的时间内</strong>，无法用传统 IT 架构和软硬件工具对其进行<strong>全生命周期的感知、传输、存储、管理、计算和服务</strong>的数据集合。</p>
+</blockquote>
+<p>并进一步从“三个世界”解释大数据：</p>
+<pre><code class="language-text">信息世界（Cyber World）  ←→  物理世界（Physical World）
+        ↕                              ↕
+              人类社会（Social World）
+        ↓ 数字化/数据化 ↓
+              数据空间（Data Space）
+</code></pre>
+<ul>
+<li>网络空间：互联网、通信网、电磁信号……</li>
+<li>物理空间：太空、天空、海洋、地表、地质、交通、环境……</li>
+<li>社会空间：人类交互、衣食住行……</li>
+<li>三者相互关联、动态交互，形成大数据。</li>
+</ul>
+<p>【溯源：012 P3】</p>
+<p><strong>易错点</strong>：大数据的“大”是<strong>相对概念</strong>——互联网行业可能以 PB/EB 计，传统行业 PB 级已很大；关键不是绝对字节数，而是<strong>是否超出当前可容忍时间内的处理能力</strong>。<br />
+【溯源：复习课转写 00:42–01:59；012 P3】</p>
+<h3>1.3 大数据的本源：存储、算力、网络</h3>
+<p>课件用一条“技术指数发展”主线解释大数据为什么在今天爆发：</p>
+<table>
+<thead>
+<tr>
+<th>支撑技术</th>
+<th>关键进展</th>
+<th>对大数据的作用</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摩尔定律</td>
+<td>集成电路元件数每 18–24 个月翻倍</td>
+<td>计算能力指数增长</td>
+<td>012 P4</td>
+</tr>
+<tr>
+<td>超级计算机</td>
+<td>1996 日立 SR2201 → 2017 神威·太湖之光</td>
+<td>极端算力支撑大规模计算</td>
+<td>012 P4</td>
+</tr>
+<tr>
+<td>个人计算机/移动终端</td>
+<td>PC、智能手机普及</td>
+<td>数据产生与处理终端数量爆炸</td>
+<td>012 P5</td>
+</tr>
+<tr>
+<td>存储</td>
+<td>内存、硬盘、SSD、闪存容量大幅提升</td>
+<td>海量数据“存得起”</td>
+<td>012 P6</td>
+</tr>
+<tr>
+<td>通信带宽</td>
+<td>光纤、DWDM、5G 等</td>
+<td>海量数据“传得动”</td>
+<td>012 P6–P7</td>
+</tr>
+<tr>
+<td>互联网/物联网</td>
+<td>设备数从百万到百亿</td>
+<td>数据来源与连接数爆炸</td>
+<td>012 P8–P9</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：012 P4–P9】</p>
+<p><strong>一句话</strong>：<strong>存储成本下降 + 算力提升 + 网络发展 = 大数据成为可能</strong>。老师原话也是这三条。<br />
+【溯源：复习课转写 01:59–02:40；012 P9】</p>
+<h3>1.4 大数据的基本特征：4V + Value</h3>
+<table>
+<thead>
+<tr>
+<th>特征</th>
+<th>英文</th>
+<th>含义</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>体量大</td>
+<td><strong>Volume</strong></td>
+<td>数据总量巨大</td>
+<td>2020 年全球数据总量达 40ZB，人均 5.2TB</td>
+</tr>
+<tr>
+<td>速度快</td>
+<td><strong>Velocity</strong></td>
+<td>产生、传输、处理速度快</td>
+<td>Facebook 每天新增 500TB</td>
+</tr>
+<tr>
+<td>模态多</td>
+<td><strong>Variety</strong></td>
+<td>结构化、半结构化、非结构化；文本、图片、音视频</td>
+<td>传感器、日志、社交媒体</td>
+</tr>
+<tr>
+<td>真伪难辨</td>
+<td><strong>Veracity</strong></td>
+<td>不完整、有噪声、有歧义、可能造假</td>
+<td>地震谣言、虚假信息</td>
+</tr>
+<tr>
+<td><strong>大价值</strong></td>
+<td><strong>Value</strong></td>
+<td>蕴含巨大价值，但价值密度低</td>
+<td>需要分析才能提炼</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：012 P10】</p>
+<p><strong>通俗理解</strong>：前四个 V 是“难处理”的原因，<strong>Value 才是分析的目的</strong>；大数据分析就是把“低价值密度的原始数据”压缩成“高价值密度的知识与决策”。</p>
+<h3>1.5 大数据价值实现的四个基本原理</h3>
+<pre><code class="language-text">量变质变原理 → 关联聚合原理 → 分析出价值原理 → 效用倍增原理
+（聚沙成塔）   （关联聚合）     （价值稀疏）     （叠加升值）
+</code></pre>
+<ul>
+<li><strong>量变质变</strong>：数据量积累到一定程度，能产生原来没有的规律；</li>
+<li><strong>关联聚合</strong>：单条数据价值有限，关联起来才能“得观全貌”；</li>
+<li><strong>分析出价值</strong>：价值稀疏地藏在海量数据中，需要深入分析；</li>
+<li><strong>效用倍增</strong>：数据可复制、可复用，叠加与传播会放大价值。</li>
+</ul>
+<p>【溯源：012 P11】</p>
+<h3>1.6 大数据分析：从数据到决策</h3>
+<p>课件把大数据分析定义为：</p>
+<blockquote>
+<p>对数据进行<strong>特征化 → 信息化 → 知识化 → 智能化</strong>，实现“数据 → 信息 → 知识 → 决策”的转换，并形成反馈闭环。</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+    A[&quot;数据&quot;] --&gt;|特征化| B[&quot;信息&quot;]
+    B --&gt;|知识化| C[&quot;知识&quot;]
+    C --&gt;|智能化| D[&quot;决策&quot;]
+    D -.反馈.-&gt; A
+</pre>
+<ul>
+<li><strong>特征化</strong>：从原始数据提取特征；</li>
+<li><strong>知识化</strong>：从信息中发现规律/知识；</li>
+<li><strong>智能化</strong>：基于知识做决策与优化；</li>
+<li><strong>反馈</strong>：决策结果回到数据，形成闭环。</li>
+</ul>
+<p>【溯源：012 P24】</p>
+<p><strong>老师强调</strong>：大数据分析本质上是“对数据不断压缩、提炼价值”的过程——从数据压缩出信息，再压缩出知识，最后压缩出决策与智慧。<br />
+【溯源：复习课转写 02:40–03:46；012 P24】</p>
+<h3>1.7 大数据分析的四个层次（必考）</h3>
+<table>
+<thead>
+<tr>
+<th>层次</th>
+<th>英文</th>
+<th>回答的问题</th>
+<th>典型技术</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>描述性分析</strong></td>
+<td>Descriptive Analysis</td>
+<td>发生了什么？</td>
+<td>统计、OLAP、可视化</td>
+<td>城市拥堵、人口吸引力</td>
+</tr>
+<tr>
+<td><strong>诊断性分析</strong></td>
+<td>Diagnostic Analysis</td>
+<td>为什么发生？</td>
+<td>关联分析、故障诊断</td>
+<td>风电机组/硬盘故障诊断</td>
+</tr>
+<tr>
+<td><strong>预测性分析</strong></td>
+<td>Predictive Analysis</td>
+<td>将会发生什么？</td>
+<td>机器学习、时序预测</td>
+<td>Google 流感预测</td>
+</tr>
+<tr>
+<td><strong>指导性分析</strong></td>
+<td>Prescriptive Analysis</td>
+<td>如何让它理想地发生？</td>
+<td>优化、决策、干预</td>
+<td>Facebook 剑桥分析事件</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：012 P25–P27】</p>
+<pre><code class="language-text">难度/价值 ↑
+指导性  ██████████  如何让它理想发生？
+预测性  ████████    将会发生什么？
+诊断性  ██████      为什么发生？
+描述性  ████        发生了什么？
+          → 价值/难度递增
+</code></pre>
+<p><strong>通俗记忆</strong>：描述=“看医生前量体温”，诊断=“医生查病因”，预测=“判断病情发展”，指导=“开药并复查调整”。</p>
+<h3>1.8 四个层次的典型案例</h3>
+<h4>（1）描述性：城市交通与人口</h4>
+<ul>
+<li>城市交通拥堵：早晚高峰地图、拥堵指数、通勤时间；</li>
+<li>全国城市人口吸引力：常住人口、流入人口、POI 数据。<br />
+  【溯源：012 P25】</li>
+</ul>
+<h4>（2）诊断性：工业故障诊断</h4>
+<ul>
+<li>风电机组：传感器数据 → 异常预警 → 故障诊断 → 健康管理；</li>
+<li>硬盘：SMART 数据 → 故障检测。<br />
+  【溯源：012 P26】</li>
+</ul>
+<h4>（3）预测性：Google 流感趋势（GFT）</h4>
+<ul>
+<li>用 45 个与流感相关的搜索词，预测流感就诊比例；</li>
+<li>2009 年预测与 CDC 公布数据相关性约 <strong>98%</strong>；</li>
+<li>但 2013 年流感季预测值约为实际值的 <strong>2 倍</strong>，出现“预测即干预”等问题。<br />
+  【溯源：012 P27】</li>
+</ul>
+<p><strong>启示</strong>：预测模型不是“越准越可信”，还要警惕<strong>数据漂移、反馈回路、算法偏差</strong>。</p>
+<h4>（4）指导性：Facebook 剑桥分析事件</h4>
+<ul>
+<li>8700 万用户数据被用于心理画像与精准推送；</li>
+<li>通过“数据采集 → 心理特征建模 → 人群细分 → 精准内容推荐”影响政治倾向。<br />
+  【溯源：012 P27】</li>
+</ul>
+<p><strong>启示</strong>：指导性分析能力越强，越需要<strong>隐私、安全、伦理与治理</strong>约束。</p>
+<h3>1.9 大数据的挑战与发展趋势</h3>
+<table>
+<thead>
+<tr>
+<th>挑战</th>
+<th>表现</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据增长快于处理能力</td>
+<td>数据资源指数增长，处理能力线性增长，鸿沟扩大</td>
+<td>012 P14</td>
+</tr>
+<tr>
+<td>“暗数据”多</td>
+<td>全球企业存储数据中约 52% 被存储却未被处理利用</td>
+<td>012 P14</td>
+</tr>
+<tr>
+<td>深度学习自身问题</td>
+<td>可解释性不足、鲁棒性不佳、计算复杂/能耗高</td>
+<td>012 P30</td>
+</tr>
+<tr>
+<td>治理问题</td>
+<td>权属、质量、安全、隐私、流通共享</td>
+<td>012 P30–P31</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：012 P14、P30–P31】</p>
+<blockquote>
+<p>这部分以“理解+举例”为主，不必背具体年份/百分比；能说清“数据—技术—治理”三条线即可。</p>
+</blockquote>
+<hr />
+<h2>2. 数据驱动的自然语言理解</h2>
+<blockquote>
+<p>本章回答：<strong>计算机如何从字词到句子、再到语义，逐步“看懂”文本？</strong><br />
+主线：词法分析（分词）→ 句法分析 → 语义分析 → 内容分析（分类/抽取）→ 应用（翻译/问答）。</p>
+</blockquote>
+<h3>2.1 NLP 的任务层次</h3>
+<table>
+<thead>
+<tr>
+<th>层次</th>
+<th>任务</th>
+<th>典型输出</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>词法分析</td>
+<td>分词、词性标注、词形还原</td>
+<td>词序列 + 词性</td>
+<td>051 P7–P9</td>
+</tr>
+<tr>
+<td>句法分析</td>
+<td>短语结构分析、依存句法分析</td>
+<td>句法树/依存关系</td>
+<td>051 P15–P18</td>
+</tr>
+<tr>
+<td>语义分析</td>
+<td>语义表示、指代消解</td>
+<td>语义角色/指代链</td>
+<td>051 P19–P22</td>
+</tr>
+<tr>
+<td>内容分析</td>
+<td>命名实体识别、关系抽取、事件抽取、文本分类</td>
+<td>实体/关系/事件/类别</td>
+<td>051 P24–P29</td>
+</tr>
+<tr>
+<td>应用</td>
+<td>机器翻译、问答系统</td>
+<td>译文/答案</td>
+<td>051 P23–P24</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：051 P3–P8（NLP 任务总览）、P15–P29（句法/语义/内容/TextCNN）】</p>
+<p><strong>通俗理解</strong>：NLP 像“读一篇文章”的流水线——先断句分词，再分析句子结构，再理解指代和语义，最后抽取信息或分类。</p>
+<h4>2.1.1 典型 NLP 任务速览</h4>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>输入</th>
+<th>输出</th>
+<th>难点</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>词性标注</td>
+<td>词序列</td>
+<td>每个词的词性</td>
+<td>兼类词、上下文依赖</td>
+<td>051 P7–P8</td>
+</tr>
+<tr>
+<td>短语结构分析</td>
+<td>句子</td>
+<td>句法树</td>
+<td>结构歧义（如“I saw a boy in the park”）</td>
+<td>051 P15–P16</td>
+</tr>
+<tr>
+<td>依存句法分析</td>
+<td>句子</td>
+<td>词与词之间的依存关系</td>
+<td>长距离依赖、投射/非投射</td>
+<td>051 P15–P18</td>
+</tr>
+<tr>
+<td>指代消解</td>
+<td>篇章</td>
+<td>代词/名词指向的实体</td>
+<td>跨句、跨段、常识</td>
+<td>051 P19–P22</td>
+</tr>
+<tr>
+<td>命名实体识别</td>
+<td>句子</td>
+<td>实体边界+类型</td>
+<td>未登录词、嵌套实体</td>
+<td>051 P24；071 P9–P15</td>
+</tr>
+<tr>
+<td>关系抽取</td>
+<td>句子+实体对</td>
+<td>关系类别</td>
+<td>远程监督噪声、多关系</td>
+<td>051 P24；071 P16–P30</td>
+</tr>
+<tr>
+<td>事件抽取</td>
+<td>句子/篇章</td>
+<td>触发词+论元+角色</td>
+<td>事件类型多、论元分散</td>
+<td>051 P24；071 P31–P32</td>
+</tr>
+<tr>
+<td>情感分析</td>
+<td>文本</td>
+<td>情感极性/强度</td>
+<td>隐式情感、反讽、领域迁移</td>
+<td>051 P30–P42</td>
+</tr>
+<tr>
+<td>机器翻译</td>
+<td>源语言句子</td>
+<td>目标语言句子</td>
+<td>语序、歧义、低频词</td>
+<td>051 P23–P24</td>
+</tr>
+<tr>
+<td>问答系统</td>
+<td>问题+知识库/文档</td>
+<td>答案</td>
+<td>语义匹配、多跳推理</td>
+<td>051 P24</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：051 P7–P8（词法）、P15–P18（句法）、P19–P22（指代）、P23–P29（内容/分类）、P30–P42（情感）；071 P9–P36（实体/关系/事件）】</p>
+<h3>2.2 中文分词</h3>
+<h4>（1）为什么中文分词难</h4>
+<ul>
+<li>中文没有天然空格，词边界不明确；</li>
+<li><strong>歧义切分</strong>：不同切分都“讲得通”；</li>
+<li><strong>未登录词（OOV）</strong>：人名、地名、新词、缩略语；</li>
+<li>课件给出：约 <strong>1.68%</strong> 的句子存在歧义切分（例如“研究/生命/起源”与“研究生/命/起源”）。<br />
+  【溯源：051 P8–P9】</li>
+</ul>
+<pre><code class="language-text">例子：研究生命起源
+切分 A：研究 / 生命 / 起源
+切分 B：研究生 / 命 / 起源
+</code></pre>
+<h4>（2）传统方法</h4>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>思路</th>
+<th>优点</th>
+<th>缺点</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基于词典/规则</td>
+<td>按词典匹配 + 规则消歧</td>
+<td>不需要标注语料</td>
+<td>歧义消解差、准确率有限</td>
+<td>051 P9</td>
+</tr>
+<tr>
+<td>基于统计</td>
+<td>最大熵、HMM 等</td>
+<td>能利用统计规律</td>
+<td>依赖标注语料</td>
+<td>051 P9</td>
+</tr>
+<tr>
+<td>基于机器学习</td>
+<td>把分词当序列标注，用 SVM/CRF/结构化感知机</td>
+<td>特征可设计、效果较好</td>
+<td>人工特征耗时、误差传递</td>
+<td>051 P9</td>
+</tr>
+<tr>
+<td>基于深度学习</td>
+<td>LSTM/CNN 等端到端</td>
+<td>自动学特征、捕捉长距离信息</td>
+<td>需大量数据/算力</td>
+<td>051 P10–P15</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：051 P9–P10】</p>
+<p><strong>通俗理解</strong>：传统方法像“查字典 + 套规则”；深度学习像“让模型自己从大量句子里学会怎么断句”。</p>
+<h4>（3）RNN 的两个问题</h4>
+<ul>
+<li><strong>短期记忆</strong>：序列太长，前面的信息传不到后面；</li>
+<li><strong>梯度消失</strong>：反向传播时梯度越来越小，较早的层停止学习。<br />
+  【溯源：051 P10–P11】</li>
+</ul>
+<h4>（4）LSTM：两个状态 + 三个门</h4>
+<pre><code class="language-text">             ┌───────────────┐
+  c_{t-1} ──►│  遗忘门 f_t    │──► c_t
+             │  输入门 i_t    │
+  h_{t-1} ──►│  输出门 o_t    │──► h_t
+  x_t     ──►│               │
+             └───────────────┘
+</code></pre>
+<p><strong>两个状态向量</strong>：</p>
+<ul>
+<li>内部状态 $c_t$（记忆单元，长期记忆）；</li>
+<li>输出向量 $h_t$（对外输出，短期/工作记忆）。</li>
+</ul>
+<p><strong>三个门</strong>（sigmoid 控制 0～1 的“水龙头”）：</p>
+<p>$$
+f_t=\sigma\big(W_f[h_{t-1},x_t]+b_f\big)
+$$</p>
+<p>$$
+i_t=\sigma\big(W_i[h_{t-1},x_t]+b_i\big),\qquad
+\tilde c_t=\tanh\big(W_c[h_{t-1},x_t]+b_c\big)
+$$</p>
+<p>$$
+c_t=f_t\odot c_{t-1}+i_t\odot\tilde c_t
+$$</p>
+<p>$$
+o_t=\sigma\big(W_o[h_{t-1},x_t]+b_o\big),\qquad
+h_t=o_t\odot\tanh(c_t)
+$$</p>
+<p>【溯源：051 P11–P14】</p>
+<p><strong>通俗理解</strong>：</p>
+<ul>
+<li>遗忘门 = “哪些旧记忆要丢掉”；</li>
+<li>输入门 = “哪些新信息要写进记忆”；</li>
+<li>输出门 = “当前要对外说出多少记忆”。</li>
+</ul>
+<h4>（5）LSTM 中文分词模型</h4>
+<p>课件给出四种结构：</p>
+<ol>
+<li>单层 LSTM；</li>
+<li>双层 LSTM；</li>
+<li>单层 LSTM + 窗口内 LSTM 输出拼接；</li>
+<li>双层 LSTM + 窗口内顶层 LSTM 输出拼接。</li>
+</ol>
+<p>最后用推理层输出每个字的标签，取得分最高的一组标签作为分词结果。<br />
+【溯源：051 P15】</p>
+<p><strong>易错点</strong>：
+- 分词是<strong>序列标注</strong>任务，不是简单的“逐字分类”；
+- LSTM 解决的是“长距离依赖/梯度消失”，不是“分词歧义”的唯一解；
+- 门控是<strong>逐元素相乘</strong>（$\odot$），不是矩阵乘法。</p>
+<h3>2.3 TextCNN：用卷积做文本分类</h3>
+<p><strong>文本分类的一般流程</strong>：</p>
+<pre><code class="language-text">预处理（清洗/分词/去停用词/词形还原）
+   → 文本表示（词袋/TF-IDF/词向量）
+   → 分类器（朴素贝叶斯/SVM/神经网络）
+   → 输出类别
+</code></pre>
+<p>【溯源：051 P28】</p>
+<h4>（1）模型结构</h4>
+<pre><code class="language-text">词向量矩阵（7×5）
+   │
+   ▼
+卷积层：filter_size = 2,3,4，每种尺寸多个卷积核
+   │
+   ▼
+最大池化（1-max pooling）
+   │
+   ▼
+全连接 + Dropout + Softmax
+   │
+   ▼
+类别概率
+</code></pre>
+<ul>
+<li><strong>Embedding</strong>：每个词映射为 $d$ 维向量，句子变成“词数 × $d$”矩阵；</li>
+<li><strong>Convolution</strong>：不同大小的卷积核捕捉不同长度的局部词组特征（bigram/trigram）；</li>
+<li><strong>Max Pooling</strong>：每个特征图取最大值，使不同长度句子都能得到<strong>定长</strong>表示；</li>
+<li><strong>Full Connection + Softmax</strong>：输出类别概率。</li>
+</ul>
+<p>【溯源：051 P28–P29】</p>
+<p><strong>通俗理解</strong>：TextCNN 像“用不同大小的放大镜在句子上滑动”，每个放大镜负责捕捉一种局部搭配（如“不/好看”“非常/满意”），最后把最强烈的信号汇总分类。</p>
+<p><strong>易错点</strong>：
+- 卷积核在<strong>词向量维度方向</strong>上覆盖整个 embedding，在<strong>时间/词序方向</strong>上滑动；
+- Max Pooling 解决了“句子长度不一”的问题，但也丢失了词序/位置信息；
+- TextCNN 适合分类，不直接适合生成。</p>
+<h3>2.4 词的表示：从 one-hot 到分布式</h3>
+<h4>（1）局部表示 vs 分布式表示</h4>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>局部表示（Local）</th>
+<th>分布式表示（Distributed）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>形式</td>
+<td>每个词用<strong>独有且相邻</strong>的一维表示</td>
+<td>每个词用<strong>多个特征维度</strong>的稠密向量表示</td>
+</tr>
+<tr>
+<td>典型</td>
+<td>One-hot</td>
+<td>Word2Vec、GloVe、BERT</td>
+</tr>
+<tr>
+<td>维度</td>
+<td>等于词表大小 $V$</td>
+<td>通常几十～几百维</td>
+</tr>
+<tr>
+<td>语义</td>
+<td>词与词正交，无法刻画相似性</td>
+<td>语义相近的词向量相近</td>
+</tr>
+<tr>
+<td>优点</td>
+<td>简单、判别力强，适合 SVM/CRF</td>
+<td>低维、稠密、能编码语义关系</td>
+</tr>
+<tr>
+<td>缺点</td>
+<td>维度灾难、稀疏、无语义</td>
+<td>训练成本高、可解释性较弱</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：061 P4–P6】</p>
+<h4>（2）One-hot 表示</h4>
+<p>$$
+\text{one-hot}(w_i)=[0,\dots,0,1,0,\dots,0]
+$$</p>
+<ul>
+<li>维度 = 词表大小 $V$；</li>
+<li>仅一维为 1，其余为 0；</li>
+<li>任意两个不同词的向量<strong>正交</strong>，余弦相似度为 0。<br />
+  【溯源：061 P5–P6】</li>
+</ul>
+<p><strong>优点</strong>：简单、判别力强，配合 SVM/CRF 在不少任务上有效。<br />
+<strong>缺点</strong>：
+- 无法表达“猫”和“狗”的语义相似；
+- 维度随词表线性增长，稀疏、存储/计算代价高；
+- 每个词独立，无法共享统计强度。<br />
+  【溯源：061 P6】</p>
+<h4>（3）分布式假设</h4>
+<blockquote>
+<p><strong>Distributional Hypothesis（分布式假设）</strong>：一个词的语义由它的上下文决定；经常出现在相似上下文中的词，语义也相似。</p>
+</blockquote>
+<p>因此，分布式表示模型都利用<strong>上下文统计信息</strong>学习词向量，可分为：</p>
+<ul>
+<li><strong>横向组合关系（Syntagmatic）</strong>：词与词在句子中共同出现、可组合（如“国科大—是—一所—大学”）；</li>
+<li><strong>纵向聚合关系（Paradigmatic）</strong>：词与词可替换、上下文相似（如“国科大”与“清华”）。<br />
+  【溯源：061 P6–P7】</li>
+</ul>
+<p><strong>通俗理解</strong>：横向是“谁和谁经常一起出现”，纵向是“谁能替换谁”。</p>
+<h4>（4）LSI（Latent Semantic Indexing，潜在语义索引）</h4>
+<p><strong>核心</strong>：对“词项 × 文档”矩阵做 <strong>SVD 低秩近似</strong>，把词和文档映射到 $k$ 维“主题空间”。</p>
+<p>步骤：</p>
+<ol>
+<li>构建 $m\times n$ 的词项-文档矩阵 $C$（元素是词频）；</li>
+<li>对 $C$ 做 SVD：$C=U\Sigma V^\top$；</li>
+<li>只保留前 $k$ 个最大奇异值：$\Sigma_k$，其余置 0；</li>
+<li>得到低秩近似：$C_k=U_{m\times k}\Sigma_{k\times k}V^\top_{k\times n}$；</li>
+<li>$U_{m\times k}$ 的每一行是词的 $k$ 维向量，$V_{n\times k}$ 的每一行是文档的 $k$ 维向量。</li>
+</ol>
+<p>【溯源：061 P8–P10】</p>
+<p><strong>优点</strong>：能捕捉“同义词/语义关联”，缓解一词多义与一义多词。<br />
+<strong>缺点</strong>：
+- 不是概率模型，缺乏统计解释；
+- $k$ 难选，且对结果影响大；
+- 计算 SVD 成本较高。<br />
+  【溯源：061 P10】</p>
+<p><strong>与 Part2 的衔接</strong>：LSI 的本质就是 Part2 的 SVD 低秩近似；矩阵分解、奇异值、秩-k 近似是两部分的公共数学基础。<br />
+【溯源：061 P8–P10；041 P3–P9】</p>
+<h4>（5）PLSI（Probabilistic LSI，概率潜在语义索引）</h4>
+<p><strong>核心</strong>：引入隐主题 $z$，把“文档-词”共现建模为概率生成过程：</p>
+<p>$$
+P(d,z,w)=P(d)\,P(z\mid d)\,P(w\mid z)
+$$</p>
+<p>对 $z$ 边缘化：</p>
+<p>$$
+P(d,w)=P(d)\sum_{k}P(z_k\mid d)P(w\mid z_k)
+$$</p>
+<ul>
+<li>$P(z\mid d)$：文档的主题分布；</li>
+<li>$P(w\mid z)$：主题下的词分布；</li>
+<li>用<strong>极大似然 + EM</strong> 求解。<br />
+  【溯源：061 P10–P13】</li>
+</ul>
+<p><strong>与 LSI 的区别</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>LSI</th>
+<th>PLSI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数学基础</td>
+<td>线性代数/SVD</td>
+<td>概率图模型</td>
+</tr>
+<tr>
+<td>可解释性</td>
+<td>较弱</td>
+<td>有明确的概率解释</td>
+</tr>
+<tr>
+<td>参数估计</td>
+<td>矩阵分解</td>
+<td>极大似然 + EM</td>
+</tr>
+<tr>
+<td>主题数</td>
+<td>$k$ 需人为选</td>
+<td>$k$ 需人为选</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：061 P10–P13】</p>
+<h4>（6）NPLM（神经概率语言模型）</h4>
+<p><strong>结构</strong>：三层神经网络。</p>
+<ol>
+<li><strong>输入层</strong>：把前 $n$ 个词的词向量首尾拼接，得到 $kn$ 维向量；</li>
+<li><strong>隐藏层</strong>：全连接 + tanh：$h=\tanh(Hx+d)$；</li>
+<li><strong>输出层</strong>：$y=U\tanh(Hx+d)+Wx+b$，再 softmax，输出词表上每个词的概率。</li>
+</ol>
+<p>【溯源：061 P14–P16】</p>
+<p><strong>核心思想</strong>：同一个词，其上下文总是相似的；相似输出需要相似输入。<br />
+<strong>贡献</strong>：避免了传统 n-gram 的复杂平滑，同时得到词向量。<br />
+<strong>缺点</strong>：输出层受词表大小 $|V|$ 影响，训练/推断耗时。<br />
+【溯源：061 P16】</p>
+<h4>（7）C&amp;W 模型</h4>
+<ul>
+<li>同时利用目标词所在<strong>窗口内的上下文</strong>（不是只看当前词）；</li>
+<li>用<strong>排序损失</strong>而不是极大似然：</li>
+</ul>
+<p>$$
+\max\big(0,\;1-s(w,c)+s(w&#x27;,c)\big)
+$$</p>
+<p>其中 $s$ 是打分函数，$w&#x27;$ 是随机替换的负样本词。<br />
+<strong>目标</strong>：正确短语句子的得分比随机替换后的句子高至少 1。<br />
+【溯源：061 P16】</p>
+<h4>（8）Word2Vec：CBOW 与 Skip-Gram</h4>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>输入 → 输出</th>
+<th>直观</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CBOW</strong>（Continuous Bag of Words）</td>
+<td>上下文词 → 中心词</td>
+<td>“看周围猜中间”</td>
+</tr>
+<tr>
+<td><strong>Skip-Gram（SG）</strong></td>
+<td>中心词 → 上下文词</td>
+<td>“看中间猜周围”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>CBOW 结构</strong>：</p>
+<ul>
+<li>输入：$C$ 个上下文词的 one-hot；</li>
+<li>投影/隐藏层：共享矩阵 $W_{V\times N}$，把上下文词向量求和/平均，得到 $h_i$；</li>
+<li>输出层：$W&#x27;_{N\times V}$，softmax 输出词表上每个词成为中心词的概率。<br />
+  【溯源：061 P16–P18】</li>
+</ul>
+<p><strong>负采样（Negative Sampling）</strong>：词表 $V$ 可能有几十万，每次算全词表 softmax 太慢；把“多分类”简化为“二分类”——正样本（真实中心词）+ 随机抽取的 $k$ 个负样本，判断“是否来自真实上下文”。<br />
+【溯源：061 P18】</p>
+<p><strong>训练结果</strong>：
+- 输入矩阵 $W_{V\times N}$ 的每一行 = 词作为“上下文词”时的向量；
+- 输出矩阵 $W&#x27;_{N\times V}$ 的每一列 = 词作为“中心词”时的输出向量；
+- 实际使用时，通常取输入矩阵的行作为词向量，或输入/输出向量平均/拼接。<br />
+  【溯源：061 P19】</p>
+<p><strong>CBOW vs Skip-Gram（必考）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>CBOW</th>
+<th>Skip-Gram</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练样本</td>
+<td>每个中心词位置 ≈ 1 个样本</td>
+<td>每个中心词 ≈ 多个“中心-上下文”对</td>
+</tr>
+<tr>
+<td>速度/资源</td>
+<td>快、省资源</td>
+<td>慢、耗资源</td>
+</tr>
+<tr>
+<td>高频词</td>
+<td>较稳，平均操作有平滑效果</td>
+<td>也能学，但任务更多</td>
+</tr>
+<tr>
+<td>低频词</td>
+<td>相对弱，易被高频词主导</td>
+<td>更好，一个词可被多个上下文反复训练</td>
+</tr>
+<tr>
+<td>语义细节</td>
+<td>上下文平均，细节损失</td>
+<td>对每个上下文单独建模，细节更多</td>
+</tr>
+<tr>
+<td>小语料</td>
+<td>更稳</td>
+<td>需更多参数/噪声多</td>
+</tr>
+<tr>
+<td>大语料</td>
+<td>受质量上限限制</td>
+<td>数据越多，优势越明显</td>
+</tr>
+<tr>
+<td>典型场景</td>
+<td>资源有限、小语料、高频词为主</td>
+<td>语料大、追求语义质量、低频词重要</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：061 P20】</p>
+<p><strong>通俗理解</strong>：
+- CBOW 像“看一圈朋友猜主角”，样本少、快，但细节被平均；
+- SG 像“看主角猜一圈朋友”，一个主角能生成很多训练题，所以对低频词更友好，但更慢。</p>
+<h4>（9）GloVe（Global Vectors）</h4>
+<p><strong>核心</strong>：不只用局部上下文，而是利用<strong>全局词-词共现矩阵</strong>。</p>
+<ul>
+<li>令 $X_{ij}$ 为词 $i,j$ 在窗口内共现次数；</li>
+<li>条件概率 $P(w_k\mid w_i)=X_{ik}/X_i$；</li>
+<li>共现概率比值 $\text{ratio}_{i,j,k}=\frac{P(w_k\mid w_i)}{P(w_k\mid w_j)}$ 能区分“相关/不相关”；</li>
+<li>目标函数：</li>
+</ul>
+<p>$$
+J=\sum_{i,j=1}^{N} f(X_{ij})\big(v_i^\top v_j+b_i+b_j-\log X_{ij}\big)^2
+$$</p>
+<p>其中 $f(X_{ij})$ 是权重函数，防止高频共现对过度主导。<br />
+【溯源：061 P20–P22】</p>
+<p><strong>与 Word2Vec 的区别</strong>：Word2Vec 用局部窗口逐对预测；GloVe 直接对全局共现矩阵做<strong>加权最小二乘</strong>，同时利用全局统计与局部上下文。<br />
+【溯源：061 P22】</p>
+<h4>（10）词表示的评价</h4>
+<table>
+<thead>
+<tr>
+<th>评价方式</th>
+<th>做法</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相似度评价</td>
+<td>计算词对余弦/欧氏距离，与人工相似度（如 WordSim353）比较</td>
+<td>061 P21–P22</td>
+</tr>
+<tr>
+<td>单词类比</td>
+<td>“中国 : 北京 = 英国 : ?”，看向量运算能否找到正确答案</td>
+<td>061 P21–P22</td>
+</tr>
+<tr>
+<td>特征评价</td>
+<td>把词向量作为特征，接入具体任务（分类/序列标注）看效果</td>
+<td>061 P22</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：061 P21–P22】</p>
+<h3>2.5 句子与文档的表示</h3>
+<h4>（1）传统方法</h4>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>表示</th>
+<th>特点</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>词集模型（Set of Words）</strong></td>
+<td>词是否出现（0/1）</td>
+<td>最简单、支持位运算、检索快</td>
+<td>061 P22</td>
+</tr>
+<tr>
+<td><strong>词袋模型（Bag of Words）</strong></td>
+<td>词出现次数</td>
+<td>比词集多考虑频次，信息更完整</td>
+<td>061 P23</td>
+</tr>
+<tr>
+<td><strong>TF-IDF</strong></td>
+<td>词频 × 逆文档频率</td>
+<td>抑制常见词、突出有区分度的词</td>
+<td>061 P23–P24</td>
+</tr>
+</tbody>
+</table>
+<p><strong>TF-IDF 公式</strong>：</p>
+<p>$$
+tf_{i,j}=\frac{n_{i,j}}{\sum_k n_{k,j}}
+$$</p>
+<p>$$
+idf_i=\log\frac{|D|}{|\{j:t_i\in d_j\}|+1}
+$$</p>
+<p>$$
+tfidf_{i,j}=tf_{i,j}\times idf_i
+$$</p>
+<p>其中 $n_{i,j}$ 是词 $t_i$ 在文档 $d_j$ 中的出现次数，$|D|$ 是文档总数。<br />
+【溯源：061 P23–P24】</p>
+<p><strong>直观</strong>：
+- 一个词在本篇出现多（TF 高），但在其他文档少（IDF 高）→ 很有区分度；
+- “的、是、了”等常见词 IDF 低，权重被压低。<br />
+【溯源：061 P24】</p>
+<h4>（2）主题模型</h4>
+<p>主题模型把句子/文档表示为<strong>主题分布</strong>，而不是词频向量。它能挖掘“字面背后的语义关联”，常见模型包括 LSI、PLSI、LDA。<br />
+【溯源：061 P25】</p>
+<h4>（3）分布式句子表示</h4>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>思路</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CNN</strong></td>
+<td>词向量矩阵 → 卷积 → 最大池化 → 全连接</td>
+<td>061 P26</td>
+</tr>
+<tr>
+<td><strong>RNN</strong></td>
+<td>逐词读入，隐藏状态聚合上下文；可取最后输出/双向拼接/均值池化/Attention</td>
+<td>061 P27</td>
+</tr>
+<tr>
+<td><strong>RecNN（递归神经网络）</strong></td>
+<td>按句法树自底向上组合，根节点向量为句子表示</td>
+<td>061 P27</td>
+</tr>
+<tr>
+<td><strong>DAN（Deep Averaging Networks）</strong></td>
+<td>词向量平均 → 多层全连接 → softmax</td>
+<td>061 P28</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：061 P26–P28】</p>
+<p><strong>通俗理解</strong>：
+- CNN 看“局部词组”；
+- RNN 看“词序与上下文”；
+- RecNN 看“句法结构”；
+- DAN 看“词袋平均”，简单但有效。</p>
+<h3>2.6 文本匹配</h3>
+<h4>（1）为什么文本匹配重要</h4>
+<p>文本匹配是 NLP 的核心问题，很多任务都可抽象为“两段文本是否/多大程度匹配”：</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>A</th>
+<th>B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>信息检索</td>
+<td>查询项</td>
+<td>文档</td>
+</tr>
+<tr>
+<td>问答系统</td>
+<td>问题</td>
+<td>答案</td>
+</tr>
+<tr>
+<td>对话</td>
+<td>前文</td>
+<td>回复</td>
+</tr>
+<tr>
+<td>复述</td>
+<td>原句</td>
+<td>改写</td>
+</tr>
+<tr>
+<td>机器翻译</td>
+<td>中文</td>
+<td>英文</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：061 P28–P29】</p>
+<p><strong>挑战</strong>：
+- 词语匹配的<strong>多元性</strong>：荷花 = 芙蓉；苹果 = 公司 or 水果；
+- 短语匹配的<strong>结构性</strong>：机器学习 ≠ 学习机器；
+- 文本匹配的<strong>层次性</strong>：词—短语—句子—段落—篇章。<br />
+  【溯源：061 P29】</p>
+<h4>（2）基于规则的匹配：BM25 与查询似然</h4>
+<p><strong>BM25</strong>：</p>
+<p>$$
+\text{Score}(D,Q)=\sum_{i=1}^{n} IDF(q_i)\cdot
+\frac{f(q_i,D)\,(k_1+1)}
+{f(q_i,D)+k_1\big(1-b+b\cdot\frac{|D|}{\text{avgdl}}\big)}
+$$</p>
+<p>$$
+IDF(q_i)=\log\frac{N-n(q_i)+0.5}{n(q_i)+0.5}
+$$</p>
+<ul>
+<li>$f(q_i,D)$：查询词 $q_i$ 在文档 $D$ 中的词频；</li>
+<li>$|D|$：文档长度；$\text{avgdl}$：平均文档长度；</li>
+<li>$k_1\in[1.2,2.0]$，$b=0.75$ 是超参；</li>
+<li>$N$：文档总数；$n(q_i)$：包含 $q_i$ 的文档数。<br />
+  【溯源：061 P31–P32】</li>
+</ul>
+<p><strong>查询似然模型（Query Likelihood）</strong>：</p>
+<p>$$
+P(D\mid Q)\propto P(Q\mid D)=K_Q\prod_{q\in Q}P(q\mid D)^{tf_{q,Q}}
+$$</p>
+<p>即“给定文档，生成查询的概率”；用查询词在文档中的出现频率估计 $P(q\mid D)$，再排序。<br />
+【溯源：061 P32–P33】</p>
+<p><strong>通俗理解</strong>：
+- BM25 像“查关键词 + 惩罚长文档 + 惩罚太常见的词”；
+- 查询似然像“这篇文档有多可能‘说出’这个查询”。</p>
+<h4>（3）隐语义匹配：CCA</h4>
+<p><strong>Canonical Correlation Analysis（典型相关分析）</strong>：分别从两组变量中提取综合变量 $u=a^\top x_1$、$v=b^\top x_2$，使二者的相关性最大；相关系数越大，文本匹配度越高。<br />
+【溯源：061 P33–P34】</p>
+<h4>（4）基于排序学习的匹配</h4>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>输入</th>
+<th>输出</th>
+<th>损失/思路</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pointwise</strong></td>
+<td>单个“查询-文档”样本</td>
+<td>匹配度实数</td>
+<td>回归/分类</td>
+<td>061 P36</td>
+</tr>
+<tr>
+<td><strong>Pairwise</strong></td>
+<td>一对“查询-文档”样本</td>
+<td>偏序（-1/+1）</td>
+<td>分类/Hinge Loss</td>
+<td>061 P36</td>
+</tr>
+<tr>
+<td><strong>Listwise</strong></td>
+<td>一个“查询-文档”集合</td>
+<td>整个列表排序</td>
+<td>直接/间接优化排序指标</td>
+<td>061 P37</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：061 P35–P37】</p>
+<h4>（5）基于表示学习的匹配：Siamese 框架</h4>
+<ol>
+<li>用神经网络（全连接/CNN/RNN）分别编码两段文本，得到向量 $\Phi(S_1),\Phi(S_2)$；</li>
+<li>用相似度函数计算匹配度：</li>
+</ol>
+<p>$$
+\text{匹配度}=\Phi(S_1)^\top\Phi(S_2)
+\quad\text{或}\quad
+\frac{\Phi(S_1)^\top\Phi(S_2)}{|\Phi(S_1)|\cdot|\Phi(S_2)|}
+$$</p>
+<p>也可以用全连接/神经张量网络学习交互。<br />
+【溯源：061 P37–P39】</p>
+<p><strong>通俗理解</strong>：Siamese 像“双胞胎编码器”，两边共享参数，把两段文本映射到同一空间，再比距离/相似度。</p>
+<h4>（6）文本匹配的评价指标（必考）</h4>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义</th>
+<th>直觉</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Accuracy</strong></td>
+<td>分类正确数 / 总数</td>
+<td>整体对不对</td>
+<td>061 P40</td>
+</tr>
+<tr>
+<td><strong>P@k</strong></td>
+<td>前 $k$ 个结果中相关文档数 $Y_k$ / $k$</td>
+<td>前 k 个里有多少对的</td>
+<td>061 P40</td>
+</tr>
+<tr>
+<td><strong>R@k</strong></td>
+<td>前 $k$ 个结果中相关文档数 $G_k$ / 总相关数 $N$</td>
+<td>前 k 个覆盖了多少相关文档</td>
+<td>061 P40</td>
+</tr>
+<tr>
+<td><strong>MAP</strong></td>
+<td>所有相关文档位置上的 $P@r_i$ 的平均</td>
+<td>相关文档排得越靠前越好</td>
+<td>061 P41</td>
+</tr>
+<tr>
+<td><strong>MRR</strong></td>
+<td>第一个相关文档位置 $r_1$ 的倒数 $1/r_1$</td>
+<td>第一个对的排多前</td>
+<td>061 P41</td>
+</tr>
+<tr>
+<td><strong>NDCG</strong></td>
+<td>$DCG/IDCG$，按相关性分级并折损</td>
+<td>相关性有大小、位置有折损</td>
+<td>061 P41</td>
+</tr>
+</tbody>
+</table>
+<p><strong>MAP</strong>：</p>
+<p>$$
+MAP=\frac{\sum_{i=1}^{G}P@r_i}{G}
+$$</p>
+<p><strong>MRR</strong>：</p>
+<p>$$
+MRR=P@r_1=\frac{1}{r_1}
+$$</p>
+<p><strong>NDCG</strong>：</p>
+<p>$$
+DCG=rel_1+\sum_{i=2}^{N}\frac{rel_i}{\log_2(i+1)},\qquad
+NDCG=\frac{DCG}{IDCG}
+$$</p>
+<p>【溯源：061 P40–P41】</p>
+<p><strong>易错点</strong>：
+- P@k 的分母是 $k$，R@k 的分母是<strong>总相关文档数</strong>；
+- MAP 只对<strong>相关文档</strong>的位置求平均，不是对所有位置；
+- MRR 只看<strong>第一个</strong>相关文档；
+- NDCG 需要“理想排序”的 IDCG 做归一化。</p>
+<h3>2.7 文本生成与大模型（课件有、串讲未展开，了解即可）</h3>
+<p>061 的后半部分还讲了文本生成，但 Part1 串讲没有展开。可作为“知识迁移”了解：</p>
+<table>
+<thead>
+<tr>
+<th>技术</th>
+<th>核心思想</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>统计机器翻译/Seq2Seq</td>
+<td>编码器-解码器 + 注意力</td>
+<td>061 P42–P55</td>
+</tr>
+<tr>
+<td>大语言模型（LLM）</td>
+<td>大规模预训练 + 生成</td>
+<td>061 P46</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>检索增强生成，缓解幻觉</td>
+<td>061 P47</td>
+</tr>
+<tr>
+<td>Graph-RAG</td>
+<td>用知识图谱增强生成</td>
+<td>061 P48</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：061 P42–P58；051 P43–P50（LLM 部分）】</p>
+<blockquote>
+<p>若考试按串讲范围出题，这部分只需知道“生成模型/LLM/RAG 的基本思想”；细节以课件为准。</p>
+</blockquote>
+<hr />
+<h2>3. 知识图谱与知识计算</h2>
+<blockquote>
+<p>本章回答：<strong>如何把非结构化文本变成结构化知识，并在知识上做推理？</strong><br />
+主线：知识建模 → 知识获取（实体/关系/事件抽取）→ 知识融合 → 知识存储 → 知识计算/推理。</p>
+</blockquote>
+<h3>3.1 知识图谱的基本概念</h3>
+<h4>（1）什么是知识图谱</h4>
+<p><strong>知识图谱（Knowledge Graph）</strong> 是一个大规模语义网络：</p>
+<ul>
+<li><strong>节点</strong>：实体（entity）或概念（concept）；</li>
+<li><strong>边</strong>：实体/概念之间的语义关系；</li>
+<li>通常分为<strong>本体层/概念层（Ontology）</strong> 与 <strong>实体层（Instance）</strong>。<br />
+  【溯源：071 P2–P3】</li>
+</ul>
+<pre><code class="language-text">实体层：  中国 --首都--&gt; 北京
+         北京 --位于--&gt; 中国
+本体层：  国家 --首都--&gt; 城市
+         城市 --位于--&gt; 国家
+</code></pre>
+<h4>（2）三元组</h4>
+<p>知识图谱常用<strong>三元组（triple）</strong> 表示知识：</p>
+<p>$$
+(\text{head entity},\ \text{relation},\ \text{tail entity})
+$$</p>
+<p>例如：</p>
+<ul>
+<li>(中国, 首都, 北京)</li>
+<li>(北京, 位于, 中国)</li>
+<li>(清华大学, 位于, 北京)<br />
+  【溯源：071 P3】</li>
+</ul>
+<p><strong>通俗理解</strong>：三元组就是“谁—和谁—什么关系”，像一句最小的结构化陈述。</p>
+<h4>（3）知识图谱的生命周期</h4>
+<pre class="mermaid">flowchart LR
+    A[&quot;知识建模&lt;br/&gt;本体/概念&quot;] --&gt; B[&quot;知识获取&lt;br/&gt;实体/关系/事件&quot;]
+    B --&gt; C[&quot;知识融合&lt;br/&gt;对齐/消歧&quot;]
+    C --&gt; D[&quot;知识存储&lt;br/&gt;图数据库&quot;]
+    D --&gt; E[&quot;知识计算/应用&lt;br/&gt;查询/推理&quot;]
+    E -.反馈.-&gt; A
+</pre>
+<p>课件强调：这些环节<strong>不是严格串行</strong>，实际中会有前后调整、循环迭代。<br />
+【溯源：071 P4–P6】</p>
+<h3>3.2 实体抽取（命名实体识别，NER）</h3>
+<h4>（1）任务定义</h4>
+<p>从文本中识别出具有特定意义的实体，如人名、地名、机构名、国家名、缩略词、时间、数值表达等。<br />
+<strong>本质</strong>：序列标注——给每个字/词打标签，标出实体边界与类型。<br />
+【溯源：071 P9–P10】</p>
+<h4>（2）标注体系：BIO 与 BIOES</h4>
+<table>
+<thead>
+<tr>
+<th>体系</th>
+<th>标签</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BIO</strong></td>
+<td>B / I / O</td>
+<td>B=实体开始，I=实体内部，O=非实体</td>
+</tr>
+<tr>
+<td><strong>BIOES</strong></td>
+<td>B / I / O / E / S</td>
+<td>E=实体结束，S=单字实体，边界更明确</td>
+</tr>
+</tbody>
+</table>
+<p>例子：</p>
+<pre><code class="language-text">BIO：   B-PER  I-PER  O  B-LOC  I-LOC
+        张       三    在  北     京
+</code></pre>
+<p>【溯源：071 P10–P11】</p>
+<p><strong>易错点</strong>：BIO 简单但边界信息弱；BIOES 多两个标签，边界更清楚，但标注成本更高。</p>
+<h4>（3）基于规则与机器学习的方法</h4>
+<ul>
+<li><strong>规则方法</strong>：词典 + 正则/模式；</li>
+<li><strong>传统机器学习</strong>：把 NER 当序列标注，用 HMM、CRF、结构化感知机等；</li>
+<li><strong>深度学习方法</strong>：BiLSTM-CRF、BERT 等。<br />
+  【溯源：071 P9–P15】</li>
+</ul>
+<h4>（4）HMM（隐马尔可夫模型）</h4>
+<p>HMM 用两个随机过程描述序列标注：</p>
+<ul>
+<li><strong>隐藏状态序列</strong> $I=i_1,\dots,i_n$：每个词的实体标签；</li>
+<li><strong>观测序列</strong> $O=o_1,\dots,o_n$：实际词/字；</li>
+<li>参数 $\lambda=(\pi,A,B)$：</li>
+<li>$\pi_i$：初始状态概率；</li>
+<li>$a_{ij}$：状态转移概率；</li>
+<li>$b_j(o_{t+1})$：发射概率。</li>
+</ul>
+<p>观测序列概率：</p>
+<p>$$
+P(O\mid\lambda)=\sum_{I}\pi_{i_1}b_{i_1}(o_1)
+\prod_{t=1}^{n-1}a_{i_t i_{t+1}}b_{i_{t+1}}(o_{t+1})
+$$</p>
+<p>【溯源：071 P11–P12】</p>
+<p><strong>通俗理解</strong>：HMM 假设“当前标签只依赖前一个标签，当前观测只依赖当前标签”，用动态规划（Viterbi）找最可能的标签序列。</p>
+<h4>（5）CRF（条件随机场）</h4>
+<p>CRF 直接对条件概率 $P(y\mid x)$ 建模，不假设观测独立：</p>
+<p>$$
+P(y\mid x)=\frac{\exp\big(\text{score}(x,y)\big)}
+{\sum_{y&#x27;}\exp\big(\text{score}(x,y&#x27;)\big)}
+$$</p>
+<p>$$
+\text{score}(x,y)=\sum_{i}A_{y_{i-1},y_i}+\sum_{i}P_{i,y_i}
+$$</p>
+<ul>
+<li>$A$：标签转移矩阵；</li>
+<li>$P$：每个位置 $i$ 取标签 $y_i$ 的“发射分数”；</li>
+<li>线性链 CRF 中，$A$ 也可拆成状态函数 + 转移函数。<br />
+  【溯源：071 P12–P14】</li>
+</ul>
+<p><strong>优点</strong>：能利用全局标签依赖（如“B 后面不能直接跟 O”），比 HMM 更强。<br />
+<strong>与 HMM 的区别</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>HMM</th>
+<th>CRF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建模对象</td>
+<td>联合概率 $P(x,y)$</td>
+<td>条件概率 $P(y\mid x)$</td>
+</tr>
+<tr>
+<td>观测独立性假设</td>
+<td>有</td>
+<td>无</td>
+</tr>
+<tr>
+<td>特征</td>
+<td>发射/转移概率</td>
+<td>可自定义特征函数</td>
+</tr>
+<tr>
+<td>解码</td>
+<td>Viterbi</td>
+<td>Viterbi</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：071 P11–P14】</p>
+<h4>（6）BiLSTM-CRF</h4>
+<pre><code class="language-text">字向量 + 词向量 → 双向 LSTM → 拼接 → CRF层 → 标签序列
+</code></pre>
+<ul>
+<li>BiLSTM 聚合左右上下文，得到每个词的精准表示；</li>
+<li>CRF 层保证标签序列的全局合法性；</li>
+<li>端到端训练，不需要人工设计特征。<br />
+  【溯源：071 P15】</li>
+</ul>
+<p><strong>通俗理解</strong>：BiLSTM 负责“看懂上下文”，CRF 负责“别输出不合法的标签序列”。</p>
+<h3>3.3 关系抽取（Relation Extraction）</h3>
+<h4>（1）任务定义</h4>
+<p>给定句子和两个实体，判断它们之间是否存在某种预定义关系，输出关系类别（或“无关系”）。<br />
+例如：(特朗普, 总统_of, 美国)、(马斯克, CEO_of, 特斯拉)。<br />
+【溯源：071 P16】</p>
+<h4>（2）主要方法</h4>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>监督信号</th>
+<th>思路</th>
+<th>优点</th>
+<th>缺点</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>监督学习（特征工程）</strong></td>
+<td>人工标注</td>
+<td>提取词法/句法/语义特征，训练分类器</td>
+<td>准确率高</td>
+<td>标注成本高、特征耗时</td>
+<td>071 P16–P17</td>
+</tr>
+<tr>
+<td><strong>半监督（标签传播）</strong></td>
+<td>少量标注 + 未标注</td>
+<td>用高置信度样本迭代扩充训练集</td>
+<td>降低标注成本</td>
+<td>可能引入噪声</td>
+<td>071 P18</td>
+</tr>
+<tr>
+<td><strong>主动学习</strong></td>
+<td>少量标注 + 主动询问</td>
+<td>选“信息量最大”的样本请人标注</td>
+<td>标注效率高</td>
+<td>需要交互</td>
+<td>071 P19</td>
+</tr>
+<tr>
+<td><strong>远程监督（Distant Supervision）</strong></td>
+<td>知识库自动对齐</td>
+<td>知识库中有 (A,r,B) → 语料中所有同时出现 A、B 的句子都标为 r</td>
+<td>自动生成大量标注</td>
+<td>噪声大（假阳性）</td>
+<td>071 P19–P20</td>
+</tr>
+<tr>
+<td><strong>深度学习</strong></td>
+<td>弱/远程监督</td>
+<td>PCNN、RNN、BERT 自动学特征</td>
+<td>减少人工特征</td>
+<td>需数据/算力</td>
+<td>071 P20–P30</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：071 P16–P20】</p>
+<h4>（3）远程监督的“至少一次”假设</h4>
+<p><strong>问题</strong>：知识库中 A、B 存在关系 r，但语料中同时出现 A、B 的句子不一定都表达 r；直接全标会产生大量噪声。</p>
+<p><strong>松弛假设（at-least-once）</strong>：</p>
+<blockquote>
+<p>若知识库中 (A,r,B) 成立，则语料中同时出现 A、B 的句子中，<strong>至少有一句</strong>表达 r。</p>
+</blockquote>
+<p>这样把“句子级标签”变成“包级标签”，降低假阳性。<br />
+【溯源：071 P19–P20】</p>
+<p><strong>通俗理解</strong>：不要求每句话都“说对了”，只要这一组句子里“至少有一句说对了”就保留。</p>
+<h4>（4）PCNN（分段卷积神经网络）</h4>
+<pre><code class="language-text">输入：词向量 + 位置向量
+   │
+   ▼
+按两个实体位置把句子分成三段
+   │
+   ▼
+每段分别卷积 + 最大池化
+   │
+   ▼
+拼接 → 全连接 → softmax
+</code></pre>
+<ul>
+<li><strong>位置向量</strong>：每个词到两个实体的相对距离，帮助模型关注实体附近；</li>
+<li><strong>分段卷积</strong>：避免不同段的信息互相干扰；</li>
+<li><strong>最大池化</strong>：提取每段最强特征。<br />
+  【溯源：071 P20–P21】</li>
+</ul>
+<h4>（5）RecNN/RNN 关系抽取</h4>
+<ul>
+<li>递归神经网络（RecNN）：按句法树自底向上组合；</li>
+<li>循环神经网络（RNN）：按词序读入；</li>
+<li>目标是得到句子级表示，再做关系分类。<br />
+  【溯源：071 P21】</li>
+</ul>
+<h3>3.4 BERT 与基于预训练模型的关系抽取</h3>
+<h4>（1）Transformer 编码器</h4>
+<p>BERT 的核心是 <strong>Transformer Encoder</strong>：</p>
+<ul>
+<li><strong>自注意力（Self-Attention）</strong>：每个词都能看到句子中所有词；</li>
+<li><strong>多头注意力（Multi-Head Attention）</strong>：多个头并行，捕捉不同子空间/不同关系；</li>
+<li><strong>残差连接 + LayerNorm</strong>：稳定训练；</li>
+<li><strong>位置编码（Positional Encoding）</strong>：因为自注意力本身无顺序，需要显式加入位置信息。<br />
+  【溯源：071 P23–P27】</li>
+</ul>
+<p><strong>缩放点积注意力</strong>：</p>
+<p>$$
+\text{Attention}(Q,K,V)=\text{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
+$$</p>
+<p><strong>多头</strong>：</p>
+<p>$$
+\text{MultiHead}(Q,K,V)=\text{Concat}(head_1,\dots,head_h)W^O
+$$</p>
+<p>$$
+head_i=\text{Attention}(QW_i^Q,KW_i^K,VW_i^V)
+$$</p>
+<p>【溯源：071 P24–P26】</p>
+<p><strong>通俗理解</strong>：多头注意力像“一群背景不同的面试官同时评估你”——有人看学历、有人看项目、有人看表达，最后综合成一个更全面的画像。<br />
+【溯源：复习课转写 32:24–34:42】</p>
+<h4>（2）BERT 的预训练任务</h4>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>做法</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MLM（Masked Language Model）</strong></td>
+<td>随机遮住 15% 的词，让模型预测</td>
+<td>学上下文双向表示</td>
+</tr>
+<tr>
+<td><strong>NSP（Next Sentence Prediction）</strong></td>
+<td>判断两个句子是否连续</td>
+<td>学句子间关系</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：071 P27–P28】</p>
+<p><strong>BERT-base 规模</strong>：12 层、768 隐藏维、12 个注意力头。<br />
+【溯源：071 P27–P28】</p>
+<h4>（3）BERT 的使用方式</h4>
+<ul>
+<li><strong>分类任务</strong>：取 [CLS] 的向量接分类层；</li>
+<li><strong>序列标注（NER）</strong>：取每个 token 的向量接 CRF/分类层；</li>
+<li><strong>关系抽取</strong>：把两个实体的位置用特殊标记（如 <code>$</code>、<code>#</code>）标出，再做分类。<br />
+  【溯源：071 P28–P30】</li>
+</ul>
+<h4>（4）R-BERT</h4>
+<p>R-BERT 在 BERT 的基础上，显式加入实体位置标记：</p>
+<pre><code class="language-text">[CLS] ... $ 实体1 $ ... # 实体2 # ... [SEP]
+</code></pre>
+<p>取实体对应的向量 + [CLS] 向量，拼接后做关系分类。<br />
+【溯源：071 P30】</p>
+<p><strong>通俗理解</strong>：普通 BERT 知道“这句话在说什么”，R-BERT 还告诉它“这两个实体分别在哪”，所以更适合关系抽取。</p>
+<h3>3.5 事件抽取与 KnowCoder（课件有、串讲未展开，了解即可）</h3>
+<ul>
+<li><strong>事件抽取</strong>：从文本中抽取事件触发词（trigger）与论元（argument）及其角色；</li>
+<li><strong>KnowCoder</strong>：用代码/结构化模板驱动大模型做知识抽取，支持零样本/少样本。<br />
+  【溯源：071 P31–P36】</li>
+</ul>
+<blockquote>
+<p>串讲未展开，考试若涉及也多为“知道任务定义与输入输出”，不必深挖模型细节。</p>
+</blockquote>
+<h3>3.5.1 知识融合与实体对齐（课件有、串讲未展开，了解即可）</h3>
+<p>知识融合主要解决“<strong>同一实体在不同来源中叫法不同/信息冲突</strong>”的问题：</p>
+<ul>
+<li><strong>实体对齐（Entity Alignment）</strong>：判断两个知识图谱中的实体是否指同一对象；</li>
+<li><strong>冲突消解</strong>：同一属性有多个取值时，按置信度/来源/时间选择；</li>
+<li><strong>本体对齐</strong>：不同本体中的概念/关系对齐。</li>
+</ul>
+<p>【溯源：071 P37–P52】</p>
+<blockquote>
+<p>串讲只在生命周期中提到“知识融合”，未展开算法；考试若涉及，知道“对齐/消歧/冲突消解”三个关键词即可。</p>
+</blockquote>
+<h3>3.6 知识推理与知识计算</h3>
+<h4>（1）什么是知识推理</h4>
+<blockquote>
+<p>知识推理：从已有的知识出发，按照一定规则或模型，推断出新的、隐含的知识。</p>
+</blockquote>
+<p>两类：</p>
+<ul>
+<li><strong>人类基于知识推理</strong>：逻辑规则、常识；</li>
+<li><strong>基于计算机的知识推理</strong>：符号逻辑推理 vs 基于分布式表示的推理。</li>
+</ul>
+<p>【溯源：071 P53–P54】</p>
+<h4>（2）两条技术路线</h4>
+<table>
+<thead>
+<tr>
+<th>路线</th>
+<th>代表</th>
+<th>特点</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>符号逻辑推理</strong></td>
+<td>一阶谓词逻辑、描述逻辑、产生式规则</td>
+<td>可解释、严格，但规则难写、难扩展</td>
+<td>071 P54–P55</td>
+</tr>
+<tr>
+<td><strong>分布式知识计算</strong></td>
+<td>张量分解、平移模型、神经网络</td>
+<td>可扩展、能处理大规模知识，但可解释性弱</td>
+<td>071 P55–P56</td>
+</tr>
+</tbody>
+</table>
+<p><strong>老师原话</strong>：传统推理是“一步一步符合严密逻辑的推理”；知识计算是“把知识表示成向量，通过向量运算实现推理”。<br />
+【溯源：复习课转写 35:39–36:47】</p>
+<h4>（3）TransE：平移模型（必考）</h4>
+<p><strong>核心思想</strong>：如果 (head, relation, tail) 成立，则头实体向量 + 关系向量 ≈ 尾实体向量：</p>
+<p>$$
+h+r\approx t
+$$</p>
+<p>打分函数（越大越相关）：</p>
+<p>$$
+f_r(h,t)=-\|h+r-t\|
+$$</p>
+<p>损失函数（margin-based ranking loss）：</p>
+<p>$$
+\mathcal L=\sum_{(h,r,t)\in S}\ \sum_{(h&#x27;,r&#x27;,t&#x27;)\in S&#x27;_{(h,r,t)}}
+\big[\gamma+f_r(h,t)-f_r(h&#x27;,t&#x27;)\big]_+
+$$</p>
+<p>其中 $[x]_+=\max(0,x)$，$\gamma$ 是 margin，$S&#x27;$ 是负样本集合。<br />
+【溯源：071 P57–P58】</p>
+<p><strong>通俗理解</strong>：把知识图谱嵌入向量空间，让“头 + 关系”像向量加法一样指向“尾”，像三角形法则。<br />
+【溯源：复习课转写 36:47–37:20】</p>
+<h4>（4）TransE 的问题：关系多样性</h4>
+<p>TransE 假设“一个关系对应一个固定平移向量”，但现实中存在：</p>
+<ul>
+<li>1-to-1：一个头对应一个尾；</li>
+<li>1-to-N：一个头对应多个尾；</li>
+<li>N-to-1：多个头对应一个尾；</li>
+<li>N-to-N：多对多。</li>
+</ul>
+<p>例如“美国总统”在不同时间段对应不同人，TransE 会把他们都压到相近位置，难以区分。<br />
+【溯源：071 P58；复习课转写 37:20–39:02】</p>
+<h4>（5）TransH / TransR</h4>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>核心改进</th>
+<th>直观</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TransH</strong></td>
+<td>每个关系定义一个超平面，实体投影到该超平面后再做平移</td>
+<td>不同关系下实体可以有不同表示</td>
+</tr>
+<tr>
+<td><strong>TransR</strong></td>
+<td>每个关系定义一个独立的向量空间，实体先投影到关系空间再平移</td>
+<td>关系空间更灵活，参数更多</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：071 P59】</p>
+<h4>（6）TransA：自适应 margin</h4>
+<p><strong>问题</strong>：TransE 的 margin $\gamma$ 是固定的；但不同知识图谱、同一图谱的不同区域，最优 margin 可能不同。</p>
+<p><strong>TransA 做法</strong>：让 margin 自适应地依赖实体和关系：</p>
+<p>$$
+M_{opt}(h,r)=\mu M_{ent}(h)+(1-\mu)M_{rel}(r)
+$$</p>
+<p>$$
+\mathcal L=\sum_{h,r,t}\sum_{h&#x27;,r&#x27;,t&#x27;}
+\big[f_r(h,t)+M_{opt}(h,r)-f_r(h&#x27;,t&#x27;)\big]_+
+$$</p>
+<ul>
+<li>$M_{ent}(h)$：由实体 $h$ 的局部距离决定；</li>
+<li>$M_{rel}(r)$：由关系 $r$ 与相似关系的差异决定；</li>
+<li>$\mu$：平衡两项的超参。  </li>
+</ul>
+<p>【溯源：071 P60–P63】</p>
+<p><strong>通俗理解</strong>：不同难度的题目用不同的“及格线”，而不是所有题都用一个固定 margin。</p>
+<hr />
+<h2>4. 横向串联：Part1 的一条线</h2>
+<h3>4.1 从数据到知识</h3>
+<pre class="mermaid">flowchart LR
+    A[&quot;大数据&lt;br/&gt;4V+Value&quot;] --&gt; B[&quot;文本数据&lt;br/&gt;非结构化&quot;]
+    B --&gt; C[&quot;NLP&lt;br/&gt;分词/句法/语义&quot;]
+    C --&gt; D[&quot;文本表示&lt;br/&gt;one-hot→分布式&quot;]
+    D --&gt; E[&quot;文本匹配/分类&lt;br/&gt;BM25/TextCNN&quot;]
+    E --&gt; F[&quot;信息抽取&lt;br/&gt;实体/关系/事件&quot;]
+    F --&gt; G[&quot;知识图谱&lt;br/&gt;三元组/本体&quot;]
+    G --&gt; H[&quot;知识推理&lt;br/&gt;TransE/规则&quot;]
+    H --&gt; I[&quot;决策/应用&quot;]
+</pre>
+<p><strong>记忆口诀</strong>：</p>
+<blockquote>
+<p><strong>数据有 4V，分析分四层；文本先分词，表示靠分布；匹配看排序，抽取建图谱；推理靠向量，决策要闭环。</strong></p>
+</blockquote>
+<h3>4.2 文本表示的演进（必考主线）</h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>符号/局部</td>
+<td>One-hot</td>
+<td>简单、判别力强</td>
+<td>稀疏、无语义、维度灾难</td>
+</tr>
+<tr>
+<td>矩阵分解</td>
+<td>LSI、PLSI</td>
+<td>低维、能捕捉主题/语义</td>
+<td>静态、难处理多义词/上下文</td>
+</tr>
+<tr>
+<td>神经语言模型</td>
+<td>NPLM、C&amp;W、Word2Vec、GloVe</td>
+<td>稠密、语义相似、可类比</td>
+<td>一词一向量，不区分上下文</td>
+</tr>
+<tr>
+<td>预训练上下文</td>
+<td>BERT</td>
+<td>动态上下文、强迁移能力</td>
+<td>计算大、可解释性弱</td>
+</tr>
+</tbody>
+</table>
+<p>【溯源：061 P4–P22；071 P22–P30】</p>
+<p><strong>一句话</strong>：从“每个词一个固定编号”到“每个词一个随上下文变化的向量”，是 NLP 表示学习的主线。</p>
+<h3>4.3 任务—方法—评价总表</h3>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>输入</th>
+<th>输出</th>
+<th>代表方法</th>
+<th>评价</th>
+<th>课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中文分词</td>
+<td>字序列</td>
+<td>词序列/标签</td>
+<td>词典、HMM、CRF、LSTM</td>
+<td>准确率/P/R/F1</td>
+<td>051 P9–P15</td>
+</tr>
+<tr>
+<td>文本分类</td>
+<td>文本</td>
+<td>类别</td>
+<td>TextCNN、BERT</td>
+<td>Accuracy/F1</td>
+<td>051 P28–P29</td>
+</tr>
+<tr>
+<td>词表示</td>
+<td>语料</td>
+<td>词向量</td>
+<td>LSI/PLSI/NPLM/Word2Vec/GloVe</td>
+<td>相似度/类比</td>
+<td>061 P4–P22</td>
+</tr>
+<tr>
+<td>句子表示</td>
+<td>句子</td>
+<td>向量</td>
+<td>BoW/TF-IDF/CNN/RNN/DAN</td>
+<td>下游任务效果</td>
+<td>061 P22–P28</td>
+</tr>
+<tr>
+<td>文本匹配</td>
+<td>两段文本</td>
+<td>匹配度/排序</td>
+<td>BM25/QL/CCA/LTR/Siamese</td>
+<td>P@k/R@k/MAP/MRR/NDCG</td>
+<td>061 P28–P41</td>
+</tr>
+<tr>
+<td>实体抽取</td>
+<td>句子</td>
+<td>实体标签</td>
+<td>HMM/CRF/BiLSTM-CRF/BERT</td>
+<td>P/R/F1</td>
+<td>071 P9–P15</td>
+</tr>
+<tr>
+<td>关系抽取</td>
+<td>句子+实体对</td>
+<td>关系类别</td>
+<td>远程监督/PCNN/BERT</td>
+<td>P/R/F1</td>
+<td>071 P16–P30</td>
+</tr>
+<tr>
+<td>知识推理</td>
+<td>三元组</td>
+<td>新三元组/得分</td>
+<td>TransE/TransH/TransR/TransA</td>
+<td>Hits@k/MR/MRR</td>
+<td>071 P53–P63</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. 重点公式与易错点</h2>
+<h3>5.1 必背公式清单</h3>
+<ol>
+<li><strong>LSTM 门控</strong>：
+   $f_t=\sigma(W_f[h_{t-1},x_t]+b_f)$，
+   $i_t=\sigma(W_i[h_{t-1},x_t]+b_i)$，
+   $c_t=f_t\odot c_{t-1}+i_t\odot\tanh(W_c[h_{t-1},x_t]+b_c)$，
+   $o_t=\sigma(W_o[h_{t-1},x_t]+b_o)$，
+   $h_t=o_t\odot\tanh(c_t)$。</li>
+<li><strong>TF-IDF</strong>：$tf_{i,j}=n_{i,j}/\sum_k n_{k,j}$；$idf_i=\log(|D|/|\{j:t_i\in d_j\}|+1)$；$tfidf=tf\times idf$。</li>
+<li><strong>LSI</strong>：$C=U\Sigma V^\top$，截断前 $k$ 个奇异值。</li>
+<li><strong>PLSI</strong>：$P(d,z,w)=P(d)P(z\mid d)P(w\mid z)$。</li>
+<li><strong>C&amp;W 损失</strong>：$\max(0,1-s(w,c)+s(w&#x27;,c))$。</li>
+<li><strong>GloVe</strong>：$J=\sum f(X_{ij})(v_i^\top v_j+b_i+b_j-\log X_{ij})^2$。</li>
+<li><strong>BM25</strong>：$\sum IDF(q_i)\frac{f(q_i,D)(k_1+1)}{f(q_i,D)+k_1(1-b+b|D|/\text{avgdl})}$。</li>
+<li><strong>查询似然</strong>：$P(D\mid Q)\propto\prod_{q\in Q}P(q\mid D)^{tf}$。</li>
+<li><strong>P@k/R@k</strong>：$P@k=Y_k/k$，$R@k=G_k/N$。</li>
+<li><strong>MAP/MRR</strong>：$MAP=\sum P@r_i/G$，$MRR=1/r_1$。</li>
+<li><strong>NDCG</strong>：$DCG=rel_1+\sum_{i=2}^N rel_i/\log_2(i+1)$，$NDCG=DCG/IDCG$。</li>
+<li><strong>HMM</strong>：$P(O\mid\lambda)=\sum_I \pi_{i_1}b_{i_1}(o_1)\prod a_{i_t i_{t+1}}b_{i_{t+1}}(o_{t+1})$。</li>
+<li><strong>CRF</strong>：$P(y\mid x)=\exp(\text{score})/\sum_{y&#x27;}\exp(\text{score})$。</li>
+<li><strong>注意力</strong>：$\text{Attention}(Q,K,V)=\text{softmax}(QK^\top/\sqrt{d_k})V$。</li>
+<li><strong>TransE</strong>：$f_r(h,t)=-\|h+r-t\|$；$\mathcal L=\sum[\gamma+f_r(h,t)-f_r(h&#x27;,t&#x27;)]_+$。</li>
+</ol>
+<h3>5.2 高频易错点 20 条</h3>
+<ol>
+<li>大数据定义的关键是“<strong>可容忍时间内</strong>传统 IT 处理不了”，不是单纯“数据量大”。</li>
+<li>4V 是 Volume/Velocity/Variety/Veracity，<strong>Value 是目的</strong>，不是第五个“难”。</li>
+<li>描述性=发生了什么；诊断性=为什么；预测性=将会怎样；指导性=如何干预。</li>
+<li>中文分词是<strong>序列标注</strong>，不是逐字独立分类。</li>
+<li>RNN 的问题是长期记忆弱 + 梯度消失；LSTM 用门控缓解，不是完全消除。</li>
+<li>One-hot 的词向量两两正交，<strong>无法表达语义相似</strong>。</li>
+<li>分布式表示的核心假设是“<strong>上下文相似的词，语义相似</strong>”。</li>
+<li>LSI 用 SVD 低秩近似；PLSI 用概率模型 + EM，不要混。</li>
+<li>NPLM 输出层受词表大小影响，计算慢；Word2Vec 用负采样缓解。</li>
+<li>CBOW 是“上下文→中心词”，SG 是“中心词→上下文”。</li>
+<li>CBOW 快、省资源；SG 对低频词更友好、但更慢。</li>
+<li>GloVe 用<strong>全局共现矩阵</strong>，Word2Vec 用<strong>局部窗口</strong>。</li>
+<li>词集模型只看“有没有”，词袋模型还看“出现几次”。</li>
+<li>TF-IDF 的 IDF 分母要 +1，避免除零；常见词权重被压低。</li>
+<li>BM25 的 $b$ 控制文档长度惩罚，$k_1$ 控制词频饱和。</li>
+<li>P@k 分母是 $k$；R@k 分母是总相关文档数。</li>
+<li>MAP 只对相关文档位置求平均；MRR 只看第一个相关文档。</li>
+<li>NDCG 需要 IDCG 归一化，相关性可以分级。</li>
+<li>远程监督的关键假设是“<strong>至少一次</strong>”，不是“每个句子都对”。</li>
+<li>TransE 的 $h+r\approx t$ 是向量平移；1-to-N/N-to-N 是它的主要痛点，TransH/TransR 用关系空间/超平面改进。</li>
+</ol>
+<h3>5.3 自测题（含答案）</h3>
+<h4>计算题 1：TF-IDF</h4>
+<p>某文档共 100 个词，词 “数据” 出现 10 次；语料共 1000 篇文档，其中 100 篇含“数据”。求 tf、idf、tfidf。</p>
+<p><strong>解</strong>：</p>
+<p>$$
+tf=10/100=0.1,\quad idf=\log\frac{1000}{100+1}=\log 9.90
+$$</p>
+<p>$$
+tfidf=0.1\times\log 9.90
+$$</p>
+<blockquote>
+<p>课件公式未指定对数底：按自然对数约 $0.229$，按 $\log_{10}$ 约 $0.0996$；考试写公式即可，数值取决于题目约定的底。</p>
+</blockquote>
+<p>【依据：061 P23–P24】</p>
+<h4>计算题 2：P@k / R@k</h4>
+<p>某查询有 10 篇相关文档，系统返回前 5 篇中有 3 篇相关。求 P@5、R@5。</p>
+<p><strong>解</strong>：$P@5=3/5=0.6$；$R@5=3/10=0.3$。<br />
+【依据：061 P40】</p>
+<h4>计算题 3：MRR</h4>
+<p>第一个相关文档排在第 4 位，求 MRR。</p>
+<p><strong>解</strong>：$MRR=1/4=0.25$。<br />
+【依据：061 P41】</p>
+<h4>计算题 4：LSTM 门控</h4>
+<p>设 $f_t=0.8$，$c_{t-1}=2$，$i_t=0.5$，$\tilde c_t=1$，求 $c_t$。</p>
+<p><strong>解</strong>：$c_t=0.8\times2+0.5\times1=2.1$。<br />
+【依据：051 P13–P14】</p>
+<h4>计算题 5：TransE 得分</h4>
+<p>设 $h=(1,0)$，$r=(0,1)$，$t=(1,1)$，求 $f_r(h,t)$。</p>
+<p><strong>解</strong>：$h+r=(1,1)=t$，所以 $\|h+r-t\|=0$，$f_r(h,t)=0$（最大得分）。<br />
+【依据：071 P57】</p>
+<h4>简答题 1：One-hot 的缺点？</h4>
+<p><strong>答</strong>：维度随词表线性增长、稀疏；词向量两两正交，无法表达语义相似；每个词独立，无法共享统计强度。<br />
+【依据：061 P6】</p>
+<h4>简答题 2：CBOW 与 Skip-Gram 的区别？</h4>
+<p><strong>答</strong>：CBOW 用上下文预测中心词，训练快、省资源，对高频词稳定，但低频词较弱；SG 用中心词预测上下文，每个中心词可生成多个样本，对低频词更友好、语义细节更好，但训练慢、资源消耗大。<br />
+【依据：061 P20】</p>
+<h4>简答题 3：LSTM 三个门的作用？</h4>
+<p><strong>答</strong>：遗忘门控制旧记忆保留多少；输入门控制新信息写入多少；输出门控制当前记忆对外输出多少。<br />
+【依据：051 P12–P14】</p>
+<h4>简答题 4：远程监督的“至少一次”假设？</h4>
+<p><strong>答</strong>：若知识库中 (A,r,B) 成立，则语料中同时出现 A、B 的句子中至少有一句表达 r；这样把句子级标签松弛为包级标签，减少假阳性。<br />
+【依据：071 P19–P20】</p>
+<h4>简答题 5：TransE 为什么难以处理 1-to-N？</h4>
+<p><strong>答</strong>：TransE 给每个关系一个固定平移向量，1-to-N 中同一个头通过同一关系指向多个尾，模型会把多个尾压到相近位置，难以区分；TransH/TransR 通过关系超平面/关系空间缓解。<br />
+【依据：071 P58–P59】</p>
+<hr />
+<h2>6. 考前最后一页：30 秒回忆版</h2>
+<pre><code class="language-text">┌─────────────────────────────────────────────────────────────┐
+│ Part1 主线：                                                │
+│ 1. 大数据：1998 起源 → 三世界 → 4V+Value → 四层分析          │
+│ 2. NLP：词法(分词) → 句法 → 语义 → 内容 → 应用               │
+│ 3. 分词：词典/统计/ML → LSTM 两状态三门 → LSTM-CRF           │
+│ 4. 词表示：one-hot → LSI/PLSI → NPLM/C&amp;W/Word2Vec/GloVe       │
+│ 5. 句表示：词集/词袋/TF-IDF → CNN/RNN/RecNN/DAN               │
+│ 6. 匹配：BM25/QL → CCA → LTR → Siamese；P@k/MAP/MRR/NDCG     │
+│ 7. KG：本体+实体 → 三元组 → NER(HMM/CRF/BiLSTM) → RE(PCNN/BERT)│
+│ 8. 推理：TransE(h+r≈t) → TransH/TransR → TransA 自适应 margin│
+│ 9. 大模型：Transformer/多头/位置编码 → BERT(MLM/NSP) → R-BERT │
+│ 10. 评价：P/R/F1、P@k、MAP、MRR、NDCG、Hits@k                │
+└─────────────────────────────────────────────────────────────┘
+</code></pre>
+<blockquote>
+<p><strong>最后提醒</strong>：Part1 的复习重点是“<strong>概念对比 + 公式 + 任务流程</strong>”。不要只背名词，要能说清“解决什么问题、输入输出是什么、关键步骤是什么、和相邻方法有什么区别”。</p>
+</blockquote>
+<hr />
+<h2>附录 A：按串讲主题快速索引</h2>
+<blockquote>
+<p>Part1 串讲 PDF 为 68 页、每页常含 2 张幻灯片；不同主题在 PDF 中的页数并不均匀。为避免“按页号硬套”造成误差，本表按<strong>主题顺序</strong>索引，页码以原版课件为准。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>串讲主题</th>
+<th>核心考点</th>
+<th>本文对应</th>
+<th>原版课件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大数据起源与定义</td>
+<td>1998/2008/2011；可容忍时间；三个世界</td>
+<td>1.1–1.2</td>
+<td>012 P2–P3</td>
+</tr>
+<tr>
+<td>大数据的本源</td>
+<td>存储、算力、网络；摩尔定律；超算/PC/移动/带宽</td>
+<td>1.3</td>
+<td>012 P4–P9</td>
+</tr>
+<tr>
+<td>4V + Value</td>
+<td>Volume/Velocity/Variety/Veracity/Value</td>
+<td>1.4</td>
+<td>012 P10</td>
+</tr>
+<tr>
+<td>价值实现原理</td>
+<td>量变质变、关联聚合、分析出价值、效用倍增</td>
+<td>1.5</td>
+<td>012 P11</td>
+</tr>
+<tr>
+<td>数据分析流程</td>
+<td>数据→信息→知识→决策；反馈闭环</td>
+<td>1.6</td>
+<td>012 P24</td>
+</tr>
+<tr>
+<td>四个分析层次</td>
+<td>描述/诊断/预测/指导；交通、风电、Google 流感、剑桥分析</td>
+<td>1.7–1.8</td>
+<td>012 P25–P27</td>
+</tr>
+<tr>
+<td>NLP 技术体系</td>
+<td>词法/句法/语义/内容/应用；任务与输出</td>
+<td>2.1</td>
+<td>051 P3–P8、P15–P29</td>
+</tr>
+<tr>
+<td>中文分词</td>
+<td>难点、词典/统计/ML/DL；LSTM 两状态三门；LSTM 分词模型</td>
+<td>2.2</td>
+<td>051 P8–P15</td>
+</tr>
+<tr>
+<td>TextCNN</td>
+<td>Embedding→卷积→最大池化→全连接→Softmax</td>
+<td>2.3</td>
+<td>051 P28–P29</td>
+</tr>
+<tr>
+<td>词表示</td>
+<td>one-hot、分布式假设、LSI/PLSI、NPLM/C&amp;W/Word2Vec/GloVe、评价</td>
+<td>2.4</td>
+<td>061 P4–P22</td>
+</tr>
+<tr>
+<td>句子/文档表示</td>
+<td>词集/词袋/TF-IDF、主题模型、CNN/RNN/RecNN/DAN</td>
+<td>2.5</td>
+<td>061 P22–P28</td>
+</tr>
+<tr>
+<td>文本匹配</td>
+<td>BM25、查询似然、CCA、排序学习、Siamese</td>
+<td>2.6</td>
+<td>061 P28–P39</td>
+</tr>
+<tr>
+<td>匹配评价</td>
+<td>Accuracy、P@k、R@k、MAP、MRR、NDCG</td>
+<td>2.6</td>
+<td>061 P40–P41</td>
+</tr>
+<tr>
+<td>知识图谱基础</td>
+<td>本体/实体、三元组、生命周期</td>
+<td>3.1</td>
+<td>071 P2–P6</td>
+</tr>
+<tr>
+<td>实体抽取</td>
+<td>BIO/BIOES、HMM、CRF、BiLSTM-CRF</td>
+<td>3.2</td>
+<td>071 P9–P15</td>
+</tr>
+<tr>
+<td>关系抽取</td>
+<td>监督/半监督/主动/远程监督、PCNN、RecNN</td>
+<td>3.3</td>
+<td>071 P16–P21</td>
+</tr>
+<tr>
+<td>BERT 与关系抽取</td>
+<td>Transformer、多头、位置编码、MLM/NSP、R-BERT</td>
+<td>3.4</td>
+<td>071 P22–P30</td>
+</tr>
+<tr>
+<td>知识推理</td>
+<td>规则 vs 分布式；TransE/TransH/TransR/TransA</td>
+<td>3.6</td>
+<td>071 P53–P63</td>
+</tr>
+</tbody>
+</table>
+<h2>附录 B：按原版课件页快速索引</h2>
+<table>
+<thead>
+<tr>
+<th>课件</th>
+<th>页码</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>012</td>
+<td>P1</td>
+<td>课程提纲</td>
+</tr>
+<tr>
+<td>012</td>
+<td>P2–P3</td>
+<td>大数据起源（1998/2008/2011）+ 定义 + 三个世界</td>
+</tr>
+<tr>
+<td>012</td>
+<td>P4–P9</td>
+<td>摩尔定律、超算、PC/移动、存储、带宽、无线、互联网、设备数</td>
+</tr>
+<tr>
+<td>012</td>
+<td>P10</td>
+<td>4V + Value</td>
+</tr>
+<tr>
+<td>012</td>
+<td>P11</td>
+<td>价值实现四原理 + 与物联网/互联网/云/AI 关系</td>
+</tr>
+<tr>
+<td>012</td>
+<td>P12–P13</td>
+<td>互联网应用、政府治理、产业经济、科研范式</td>
+</tr>
+<tr>
+<td>012</td>
+<td>P14</td>
+<td>数据处理能力鸿沟、暗数据</td>
+</tr>
+<tr>
+<td>012</td>
+<td>P15–P18</td>
+<td>大数据技术发展、Gartner 曲线、技术内涵、工具</td>
+</tr>
+<tr>
+<td>012</td>
+<td>P19–P23</td>
+<td>管理技术（NoSQL/NewSQL/数据仓库/数据湖/处理框架）</td>
+</tr>
+<tr>
+<td>012</td>
+<td>P24</td>
+<td>大数据分析定义、数据→信息→知识→决策</td>
+</tr>
+<tr>
+<td>012</td>
+<td>P25</td>
+<td>四个分析层次 + 描述性案例</td>
+</tr>
+<tr>
+<td>012</td>
+<td>P26</td>
+<td>诊断性案例（风电/硬盘）</td>
+</tr>
+<tr>
+<td>012</td>
+<td>P27</td>
+<td>预测性（Google 流感）+ 指导性（剑桥分析）</td>
+</tr>
+<tr>
+<td>012</td>
+<td>P28–P30</td>
+<td>分析技术演进、深度学习、深度学习问题</td>
+</tr>
+<tr>
+<td>012</td>
+<td>P31</td>
+<td>治理现状与小结</td>
+</tr>
+<tr>
+<td>051</td>
+<td>P1–P8</td>
+<td>NLP 概述、任务层次、词法分析</td>
+</tr>
+<tr>
+<td>051</td>
+<td>P9</td>
+<td>中文分词传统方法、LSTM 分词引入</td>
+</tr>
+<tr>
+<td>051</td>
+<td>P10–P14</td>
+<td>RNN 问题、LSTM 两状态三门、公式</td>
+</tr>
+<tr>
+<td>051</td>
+<td>P15</td>
+<td>LSTM 中文分词模型</td>
+</tr>
+<tr>
+<td>051</td>
+<td>P15–P27</td>
+<td>句法分析、语义分析、指代消解、NER/RE/EE、MT/QA</td>
+</tr>
+<tr>
+<td>051</td>
+<td>P28–P29</td>
+<td>TextCNN 文本分类</td>
+</tr>
+<tr>
+<td>051</td>
+<td>P30–P42</td>
+<td>情感分析、文本表示、深度模型</td>
+</tr>
+<tr>
+<td>051</td>
+<td>P43–P50</td>
+<td>LLM/RAG/文本生成（串讲未展开）</td>
+</tr>
+<tr>
+<td>061</td>
+<td>P1–P3</td>
+<td>文本大数据分析提纲、文本表示</td>
+</tr>
+<tr>
+<td>061</td>
+<td>P4–P6</td>
+<td>词表示方法、局部 vs 分布式、one-hot</td>
+</tr>
+<tr>
+<td>061</td>
+<td>P6–P7</td>
+<td>分布式假设、横向组合/纵向聚合</td>
+</tr>
+<tr>
+<td>061</td>
+<td>P8–P10</td>
+<td>LSI、低秩近似、SVD</td>
+</tr>
+<tr>
+<td>061</td>
+<td>P10–P13</td>
+<td>PLSI、概率图模型、EM</td>
+</tr>
+<tr>
+<td>061</td>
+<td>P14–P16</td>
+<td>NPLM、C&amp;W</td>
+</tr>
+<tr>
+<td>061</td>
+<td>P16–P20</td>
+<td>Word2Vec（CBOW/SG）、负采样、对比</td>
+</tr>
+<tr>
+<td>061</td>
+<td>P20–P22</td>
+<td>GloVe、词表示评价</td>
+</tr>
+<tr>
+<td>061</td>
+<td>P22–P24</td>
+<td>句子表示、词集/词袋/TF-IDF</td>
+</tr>
+<tr>
+<td>061</td>
+<td>P25</td>
+<td>主题模型</td>
+</tr>
+<tr>
+<td>061</td>
+<td>P26–P28</td>
+<td>CNN/RNN/RecNN/DAN 句表示</td>
+</tr>
+<tr>
+<td>061</td>
+<td>P28–P30</td>
+<td>文本匹配应用、挑战、方法</td>
+</tr>
+<tr>
+<td>061</td>
+<td>P31–P33</td>
+<td>BM25、查询似然</td>
+</tr>
+<tr>
+<td>061</td>
+<td>P33–P34</td>
+<td>隐语义匹配、CCA</td>
+</tr>
+<tr>
+<td>061</td>
+<td>P35–P37</td>
+<td>排序学习（Pointwise/Pairwise/Listwise）</td>
+</tr>
+<tr>
+<td>061</td>
+<td>P37–P39</td>
+<td>表示学习、Siamese 框架</td>
+</tr>
+<tr>
+<td>061</td>
+<td>P40–P41</td>
+<td>Accuracy/P@k/R@k/MAP/MRR/NDCG</td>
+</tr>
+<tr>
+<td>061</td>
+<td>P42–P58</td>
+<td>文本生成、LLM、RAG（串讲未展开）</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P1–P2</td>
+<td>课程提纲、知识图谱引入</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P2–P3</td>
+<td>知识图谱定义、本体/实体、三元组</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P4–P6</td>
+<td>知识生命周期、建模/获取/融合/存储</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P7–P8</td>
+<td>知识计算、7.2 提纲</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P9–P11</td>
+<td>实体抽取、BIO/BIOES</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P11–P12</td>
+<td>HMM</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P12–P14</td>
+<td>CRF、线性链、特征/状态函数</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P15</td>
+<td>深度学习 NER、LSTM-CRF</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P16–P20</td>
+<td>关系抽取、监督/半监督/主动/远程监督</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P20–P21</td>
+<td>PCNN、RecNN/RNN</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P22–P27</td>
+<td>BERT 引入、Transformer、多头、位置编码</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P27–P29</td>
+<td>MLM/NSP、BERT 使用方式</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P30</td>
+<td>R-BERT</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P31–P36</td>
+<td>事件抽取、KnowCoder（串讲未展开）</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P37–P52</td>
+<td>知识融合、实体对齐（串讲未展开）</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P53–P56</td>
+<td>知识推理、规则 vs 分布式、知识计算</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P57–P58</td>
+<td>TransE、打分/损失、关系多样性</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P59</td>
+<td>TransH/TransR</td>
+</tr>
+<tr>
+<td>071</td>
+<td>P60–P63</td>
+<td>TransA：动机、边界超参、实体/关系依赖</td>
+</tr>
+</tbody>
+</table></body></html>
